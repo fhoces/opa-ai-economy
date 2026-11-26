@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where the Studies Stand</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root {
+  --bg: #f5f7f6; --surface: #ffffff; --ink: #18211e; --muted: #5a6964; --line: #d5dcd8;
+  --kept: #1d6b55; --gone: #a9b3c4; --gone-ink: #55617a; --open: #b47a1c; --lic: #c62828;
+  --display: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #101513; --surface: #171e1b; --ink: #e5ebe8; --muted: #9aa8a2; --line: #2b3632;
+  --kept: #58bd9b; --gone: #56617a; --gone-ink: #a9b6cf; --open: #dba64b; --lic: #ef6b6b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #101513; --surface: #171e1b; --ink: #e5ebe8; --muted: #9aa8a2; --line: #2b3632;
+  --kept: #58bd9b; --gone: #56617a; --gone-ink: #a9b6cf; --open: #dba64b; --lic: #ef6b6b; color-scheme: dark }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; }
+.wrap { max-width: 58rem; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, .eyebrow, th { font-family: var(--display); }
+h2 { font-size: 1.3rem; line-height: 1.2; font-weight: 700; margin: 2.5rem 0 0.6rem; }
+.defs { padding-left: 1.2rem; margin: 0; font-size: 0.98rem; }
+.defs li { margin-bottom: 0.6rem; }
+.kinds { list-style: none; margin: 0 0 1rem; padding: 0; font-size: 0.98rem; }
+.kinds li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.7rem; padding: 0.45rem 0; border-bottom: 1px dotted var(--line); }
+.kinds .num { font-family: var(--display); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+h1 { font-size: clamp(1.8rem, 4.5vw, 2.4rem); line-height: 1.12; font-weight: 700; letter-spacing: -0.01em; margin: 0.4rem 0 1rem; text-wrap: balance; }
+p { margin: 0 0 0.9rem; }
+.eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.col { max-width: 40rem; }
+
+:root { --level-1: #6dbda2; --level-2: #53ab8f; --level-3: #36967a; --level-4: #168064; --level-5: #006850; --level-6: #00513d; --level-7: #003b2b; --level-none: #a9b0ad; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --level-1: #215243; --level-2: #266854; --level-3: #2b7f67; --level-4: #36967a; --level-5: #46b191; --level-6: #5ccca9; --level-7: #80e9c6; --level-none: #4d5653; } }
+:root[data-theme="dark"] { --level-1: #215243; --level-2: #266854; --level-3: #2b7f67; --level-4: #36967a; --level-5: #46b191; --level-6: #5ccca9; --level-7: #80e9c6; --level-none: #4d5653; }
+.topnav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem 1.25rem; font-family: var(--display); border-bottom: 1px solid var(--line); margin-bottom: 1.6rem; }
+.topnav a { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.55rem; align-content: start; color: var(--muted); text-decoration: none; padding: 0.15rem 0 0.6rem; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.topnav a:hover { color: var(--ink); }
+.topnav .tn-n { grid-row: 1 / 3; font-size: 0.78rem; font-weight: 700; line-height: 1.5rem; width: 1.5rem; height: 1.5rem; text-align: center; border: 1px solid currentColor; border-radius: 50%; margin-top: 0.05rem; font-variant-numeric: tabular-nums; }
+.topnav .tn-t { font-size: 0.95rem; font-weight: 600; line-height: 1.3; }
+.topnav .tn-s { font-size: 0.78rem; line-height: 1.3; color: var(--muted); }
+.topnav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--kept); }
+.topnav a[aria-current="page"] .tn-n { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+@media (max-width: 640px) { .topnav { grid-template-columns: 1fr; gap: 0; border-bottom: 0; } .topnav a { padding: 0.45rem 0; border-bottom: 1px solid var(--line); margin-bottom: 0; }
+  .topnav a[aria-current="page"] { border-bottom-color: var(--line); } }
+footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; color: var(--muted); font-family: var(--display); font-size: 0.85rem; line-height: 1.5; }
+</style>
+<link rel="stylesheet" href="stand.css">
+<style>
+.topnav{grid-template-columns:repeat(4,minmax(0,1fr));max-width:60rem;margin-left:auto;margin-right:auto;padding:0 16px}
+@media (max-width:640px){.topnav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hero{max-width:60rem;margin:2.2rem auto 1rem;padding:0 16px}
+.hero h1{font-size:2.1rem;line-height:1.15;margin:0 0 .8rem}
+.hero p.q{font-size:1.15rem;margin:.3rem 0}
+.bignums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:60rem;margin:1.4rem auto;padding:0 16px}
+.bn{border:1px solid var(--line,#ccc);border-radius:8px;padding:12px 14px}
+.bn b{display:block;font-size:2rem;line-height:1.1}
+.bn span{font-size:.9rem;color:var(--muted,#666)}
+.viz{max-width:60rem;margin:2rem auto;padding:0 16px}
+.trend{width:100%;height:auto}
+.trend .tb{fill:var(--accent,#3a6ea5)}
+.trend .gl{stroke:var(--line,#ddd);stroke-width:1}
+.trend .ax{font-size:11px;fill:var(--muted,#666)}
+.tp{display:grid;grid-template-columns:minmax(0,16rem) 1fr 3rem;gap:8px;align-items:center;font-size:.92rem;margin:3px 0}
+.tbar{background:transparent}.tbar i{display:block;height:12px;background:var(--accent,#3a6ea5);border-radius:2px}
+.tn{text-align:right}
+.ph{border:2px dashed var(--line,#bbb);border-radius:8px;padding:28px;text-align:center;color:var(--muted,#666)}
+.note{font-size:.88rem;color:var(--muted,#666)}
+.hero-link{max-width:60rem;margin:.2rem auto 1rem;padding:0 16px}
+.hero-link a{color:var(--kept)}
+
+.st-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
+#st-q{flex:1 1 18rem;font:inherit;padding:.55rem .75rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+#st-cols{font-size:.88rem;line-height:1.9;margin:.4rem 0}
+#st-cols label{margin-right:.9rem;white-space:nowrap}
+#st-win{max-height:30rem;overflow:auto;border:1px solid var(--line);border-radius:8px}
+table.st{border-collapse:collapse;width:100%;font-size:.9rem}
+table.st thead th{position:sticky;top:0;background:var(--bg);z-index:1;text-align:left;border-bottom:1px solid var(--line);padding:.5rem .6rem}
+table.st thead th button{all:unset;cursor:pointer;font-weight:600}
+table.st{table-layout:fixed}
+table.st td{padding:.45rem .6rem;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.st thead th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.st th.c-title{width:34%}table.st th.c-n,table.st th.c-yr{width:5.5rem}table.st th.c-final{width:10rem}table.st th.c-chk{width:4.2rem}
+table.st td a{color:var(--kept);text-decoration:none}table.st td a:hover{text-decoration:underline}
+table.st td.st-n,table.st td.st-plc,table.st td.st-usd{text-align:right;font-variant-numeric:tabular-nums}
+#st-count{font-size:.88rem;color:var(--muted);margin:.4rem 0}
+#st-pages{display:flex;flex-wrap:wrap;gap:.3rem;margin:.7rem 0}
+#st-pages button{font:inherit;font-size:.88rem;min-width:2.2rem;padding:.3rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+#st-pages button[aria-current]{background:var(--ink);color:var(--bg)}
+#st-pages button:disabled{opacity:.4;cursor:default}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Pages, in reading order"><a href="index.html"><span class="tn-n">1</span><span class="tn-t">The census</span><span class="tn-s">what is in it, in numbers</span></a><a href="score.html" aria-current="page"><span class="tn-n">2</span><span class="tn-t">The score</span><span class="tn-s">seven levels, and every study</span></a><a href="improve.html"><span class="tn-n">3</span><span class="tn-t">Improvement</span><span class="tn-s">plans to raise the scores</span></a><a href="how-built.html"><span class="tn-n">4</span><span class="tn-t">How it is built</span><span class="tn-s">the search and the weekly update</span></a></nav>
+<main class="viz">
+<h2 id="scale">The score: seven levels, and where the studies are</h2>
+<div class="col">
+  <p>The score answers one question: how far does an outsider get in re-running the study with what its
+  authors published? It has seven levels, from 1 to 7, and a score is written as, for example, 4 out of 7. It describes the study as published. Nothing is written
+  in place of the authors' code, and the score says nothing about whether the numbers are right.</p>
+  <p>Levels 1 to 4 are settled by reading. Levels 5 to 7 are settled by a re-run: an AI agent runs the authors' own
+  code and data and compares the main result with the published one. The work has two stages. An <b>intake</b>
+  (called stage A) checks that a paper exists and looks for code and data. The <b>re-run stage</b> (called stage B)
+  reads each study in full and re-runs what can be re-run. Building an OPA comes after scoring, and is called
+  stage C.</p>
+</div>
+<div class="fn-steps">
+<div class="fn-step" id="level-7"><span class="s"><i class="st-sw l7"></i>Level 7</span><span class="w"><b>re-runs from raw data</b>The authors' own code ran from the raw data and gave the main result.<span class="ex">Example: <a href="#table" data-find="Evaluating the Impact of AI on the Labor Market: Current State of Affairs">Evaluating the Impact of AI on the Labor Market: Current State of Affairs</a></span></span><span class="fn-dots" data-level="7"></span><span class="c">3</span></div>
+<div class="fn-step" id="level-6"><span class="s"><i class="st-sw l6"></i>Level 6</span><span class="w"><b>re-runs from processed data</b>The authors' own materials ran and gave the main result, starting from data that were already processed.<span class="ex">Example: <a href="#table" data-find="GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models">GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models</a></span></span><span class="fn-dots" data-level="6"></span><span class="c">12</span></div>
+<div class="fn-step" id="level-5"><span class="s"><i class="st-sw l5"></i>Level 5</span><span class="w"><b>re-run does not match</b>The authors' code and data were run. The main result is not within 4 percent of the published one.<span class="ex">Example: <a href="#table" data-find="When Does Automating AI Research Produce Explosive Growth? Feedback Loops in Innovation Networks">When Does Automating AI Research Produce Explosive Growth? Feedback Loops in Innovation Networks</a></span></span><span class="fn-dots" data-level="5"></span><span class="c">1</span></div>
+<div class="fn-step" id="level-4"><span class="s"><i class="st-sw l4"></i>Level 4</span><span class="w"><b>materials cannot be re-run</b>Code or data are public, but cannot be run as published: the data are private, an input is missing, or the code needs paid software.<span class="ex">Example: <a href="#table" data-find="Generative AI at Work">Generative AI at Work</a></span></span><span class="fn-dots" data-level="4"></span><span class="c">60</span></div>
+<div class="fn-step" id="level-3"><span class="s"><i class="st-sw l3"></i>Level 3</span><span class="w"><b>documented, nothing to re-run</b>The method is described in detail. The authors published no code or data.<span class="ex">Example: <a href="#table" data-find="The Impact of AI on Developer Productivity: Evidence from GitHub Copilot">The Impact of AI on Developer Productivity: Evidence from GitHub Copilot</a></span></span><span class="fn-dots" data-level="3"></span><span class="c">108</span></div>
+<div class="fn-line">the line: above it, a study can be turned into an open policy analysis</div>
+<div class="fn-step" id="level-2"><span class="s"><i class="st-sw l2"></i>Level 2</span><span class="w"><b>broad description</b>A method is described, but not in enough detail to follow.<span class="ex">Example: <a href="#table" data-find="Measuring AI Uptake in the Workplace">Measuring AI Uptake in the Workplace</a></span></span><span class="fn-dots" data-level="2"></span><span class="c">4</span></div>
+<div class="fn-step zero" id="level-1"><span class="s"><i class="st-sw l1"></i>Level 1</span><span class="w"><b>number only</b>A number is published with no analysis behind it.</span><span class="fn-dots" data-level="1"></span><span class="c">0</span></div>
+<div class="fn-step none" id="level-none"><span class="s"><i class="st-sw"></i>No score</span><span class="w"><b>not scored yet</b>The re-run stage has not reached the study, or its paper is not in hand. 2 have been read and wait on a check or a decision. 8 are essays that put no number of their own on an effect of AI: they stay in the census and will keep no score.</span><span class="fn-dots" data-level="-1"></span><span class="c">681</span></div>
+</div>
+<p class="fn-key"><span><i class="fn-dot"></i>one study</span><span><i class="fn-dot ver"></i>ringed: a second, independent agent ran it again</span><span><i class="fn-dot lic"></i>thin red ring: held back only by a paid software licence (15)</span><span><i class="fn-dot sx"></i>small and grey: not scored yet</span></p>
+<div class="col"><p style="margin-top:1rem">The 869 studies one by one. Each dot is a study, placed at its level.
+A dot links to the study, and pointing at it shows its title. Each level has its own shade of green, and a higher
+level stands out more. The same shade marks the level in the chart and in the list below.</p>
+  <p><b>188 of the 869 studies have a score so far.</b> 3 were scored at the intake, at level 1
+  or level 2. 185 were scored at the next stage, the re-run stage, which has only begun: 3 with a score of 7 out of 7 (re-runs from raw data), 12 with a score of 6 out of 7 (re-runs from processed data), 1 with a score of 5 out of 7 (re-run does not match), 60 with a score of 4 out of 7 (materials cannot be re-run), 108 with a score of 3 out of 7 (documented, nothing to re-run), 1 with a score of 2 out of 7 (broad description).
+  681 are not scored yet. The score of each study is in the table below. 3 of the 185 have been checked by a second, independent agent that ran the work again.</p>
+</div>
+
+<h2 id="table">Every study in the census</h2>
+<p class="note">Search by title, author, topic or score. Click a column header to sort. Add or remove columns with the boxes. Point at a cell to read all of it.
+100 studies a page; the numbers under the table turn the pages.</p>
+<div class="st-bar"><input id="st-q" type="search" placeholder="Search title, author, topic, score" aria-label="Search the studies"></div>
+<p id="st-cols"></p>
+<p id="st-count" aria-live="polite"></p>
+<div id="st-win"><table class="st"><thead id="st-head"></thead><tbody id="st-body"></tbody></table>
+<div id="st-empty" class="note" hidden style="padding:1rem">No studies match.</div></div>
+<nav id="st-pages" aria-label="Pages of the table"></nav>
+</main>
+<script src="stand-data.js"></script>
+<script src="score.js"></script>
+</body></html>

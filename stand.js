@@ -1,0 +1,153 @@
+
+(function(){
+const P = window.STAND_DATA;
+const ALL=P.rows, VARS=P.vars, PAIRS=P.pairs, V={};
+let DATA=ALL, scope="all";
+VARS.forEach(v=>V[v.key]=v);
+if(V.trouble)V.trouble.note="Whether something went wrong getting or reading the paper: a site refused it, the saved copy was a different document, the paper was never obtained, or it was not read in full. A paper read in full counts as no trouble.";
+let rowK=PAIRS[0][0], colK=PAIRS[0][1], pct=false, cell=null, sortK="id", dir=1, q="";
+let conds=[], mode="and", VIEW=DATA;   /* filters on other variables: each {k, vals}; VIEW is DATA kept by all (AND) or any (OR) */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const safe=u=>/^https?:\/\//i.test(u)?u:"#";
+const levelOf=r=>r.final===8?-1:r.final<=2?[1,2,2][r.final]:r.final;   /* final: 0 level 1, 1 level 1 or 2 (drawn at 2), 2 level 2, then k for level k, 8 not scored */
+function counts(){
+ const R=V[rowK].values.length, C=V[colK].values.length, m=[];
+ for(let i=0;i<R;i++)m.push(new Array(C).fill(0));
+ VIEW.forEach(r=>m[r[rowK]][r[colK]]++);
+ return m;
+}
+function drawTable(){
+ const m=counts(), A=V[rowK], B=V[colK];
+ const rt=m.map(r=>r.reduce((a,b)=>a+b,0)), ct=B.values.map((_,j)=>m.reduce((a,r)=>a+r[j],0));
+ const rows=A.values.map((_,i)=>i).filter(i=>rt[i]>0), cols=B.values.map((_,j)=>j).filter(j=>ct[j]>0);
+ const top=Math.max(1,...rows.flatMap(i=>cols.map(j=>pct?m[i][j]/rt[i]:m[i][j])));
+ const show=(k,t)=>pct?(t?Math.round(100*k/t)+"%":""):String(k);
+ let h="<thead><tr><th scope=\"col\">"+esc(A.name)+"</th>"+cols.map(j=>"<th scope=\"col\">"+esc(B.values[j])+"</th>").join("")+"<th scope=\"col\">All</th></tr></thead><tbody>";
+ rows.forEach(i=>{
+  h+="<tr><th scope=\"row\">"+esc(A.values[i])+"</th>"+cols.map(j=>{
+   const k=m[i][j], on=cell&&cell[0]===i&&cell[1]===j, a=(pct?k/rt[i]:k)/top;
+   return "<td class=\""+(k?"":"zero")+(on?" on":"")+"\"><span class=\"shade\" style=\"opacity:"+(0.38*a).toFixed(3)+"\"></span><button type=\"button\" data-i=\""+i+"\" data-j=\""+j+"\""+(k?"":" disabled")+" aria-label=\""+esc(A.values[i]+", "+B.values[j]+": "+k+" studies")+"\">"+show(k,rt[i])+"</button></td>";
+  }).join("")+"<td class=\"tot"+(cell&&cell[0]===i&&cell[1]===-1?" on":"")+"\"><button type=\"button\" data-i=\""+i+"\" data-j=\"-1\">"+rt[i]+"</button></td></tr>";
+ });
+ h+="</tbody><tfoot><tr><th scope=\"row\">All</th>"+cols.map(j=>"<td class=\""+(cell&&cell[0]===-1&&cell[1]===j?"on":"")+"\"><button type=\"button\" data-i=\"-1\" data-j=\""+j+"\">"+(pct?Math.round(100*ct[j]/VIEW.length)+"%":ct[j])+"</button></td>").join("")+"<td><button type=\"button\" data-i=\"-1\" data-j=\"-1\">"+VIEW.length+"</button></td></tr></tfoot>";
+ $("#xt").innerHTML=h;
+ $("#xt-note").textContent=(active().length?"Filtered by "+active().map(c=>V[c.k].name.charAt(0).toLowerCase()+V[c.k].name.slice(1)+" ("+c.vals.size+" values)").join(mode==="and"?" and ":" or ")+". ":"")+"Rows: "+A.note+" Columns: "+B.note+(pct?" Each row adds to 100%. The last column is the number of studies in the row.":"");
+ document.querySelectorAll("#xt-presets button[data-a]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===rowK&&b.dataset.b===colK&&!active().length));
+ $("#xt-row").value=rowK; $("#xt-col").value=colK;
+}
+const EXTRA=[["yr","Year"],["topic","Primary topic"],["mo","Main output (triage)"],["t2","Second topic"],["usd","Cost (USD)"],["mdl","Model"],["eff","Effort"],["pl","Improvement plan"],["plc","Plan cost (USD)"],["ple","Est. cost to carry out (USD)"]];
+const SHOW=new Set();
+function xval(r,k){if(k==="topic")return r.topic<V.topic.values.length-1?V.topic.values[r.topic]:"";if(k==="usd")return r.usd==null?"":"$"+r.usd.toFixed(2);if(k==="plc")return r.plc==null?"":"$"+r.plc.toFixed(2);if(k==="ple")return r.pler||"";return r[k]||"";}
+function drawHead(){const tr=document.querySelector("table.sar thead tr");tr.querySelectorAll("th.sar-xh").forEach(t=>t.remove());
+ EXTRA.filter(e=>SHOW.has(e[0])).forEach(e=>{const th=document.createElement("th");th.className="sar-xh";th.innerHTML="<button data-k=\""+e[0]+"\">"+esc(e[1])+" <span></span></button>";
+  th.querySelector("button").addEventListener("click",()=>{if(sortK===e[0])dir=-dir;else{sortK=e[0];dir=e[0]==="usd"?-1:1;}drawList();});tr.appendChild(th);});}
+const CHK={D:"not verified",C:"checked by a second agent",B:"other numbers re-run too",A:"confirmed by the authors or a person"};
+const RANK={"":0,D:1,C:2,B:3,A:4};   /* checks D to A, A the best: letters do not sort in the right order */
+function cmp(a,b){const x=sortK==="chk"?RANK[a.chk]:a[sortK],y=sortK==="chk"?RANK[b.chk]:b[sortK];
+ if((x==null||x==="")!==(y==null||y===""))return (x==null||x==="")?1:-1;  /* empty values stay at the bottom */
+ if(sortK==="chk"&&(!x)!==(!y))return x?-1:1;  /* no check stays at the bottom */
+ if(sortK==="final"){const NS=V.final.values.length-1;if((x===NS)!==(y===NS))return x===NS?1:-1;}  /* not scored stays at the bottom in both directions */
+ if(typeof x==="string")return x.localeCompare(y,undefined,{sensitivity:"base"})*dir||(a.id-b.id);return (x-y)*dir||(a.id-b.id);}
+function drawList(){
+ const t=q.trim().toLowerCase();
+ const rows=VIEW.filter(r=>(!cell||((cell[0]<0||r[rowK]===cell[0])&&(cell[1]<0||r[colK]===cell[1])))&&(!t||(r.title+" "+r.who+" "+V.stage.values[r.stage]+" "+V.topic.values[r.topic]+" "+V.final.values[r.final]+" "+r.fnote+" "+r.tags.join(" ")+" "+r.id).toLowerCase().includes(t))).sort(cmp);
+ $("#sar-body").innerHTML=rows.map(r=>"<tr><td><a href=\""+esc(safe(r.link))+"\" target=\"_blank\" rel=\"noopener noreferrer\">"+esc(r.title)+"</a>"+(r.topic<V.topic.values.length-1?"<br><span class=\"sar-tag\">"+esc(V.topic.values[r.topic])+"</span>":"")+"</td><td class=\"sar-who sar-hide\">"+esc(r.who)+"</td><td class=\"sar-n\">"+r.n+"</td><td class=\"sar-st\">"+esc(V.stage.values[r.stage])+"<br>"+r.tags.map(x=>"<span class=\"sar-tag\">"+esc(x)+"</span>").join("")+"</td><td class=\"sar-sc"+(r.final===8?" sar-none":"")+"\">"+(r.final===8?"":"<i class=\"sar-stp l"+levelOf(r)+"\"></i>")+esc(V.final.values[r.final].replace(/^Level (.+) of 7$/,"$1"))+(r.fnote?" <button type=\"button\" class=\"sar-more\" aria-expanded=\"false\">more</button><br><span class=\"sar-why\" hidden>"+esc(r.fnote)+"</span>":"")+"</td><td class=\"sar-ver"+(r.chk?"":" sar-none")+"\">"+(r.chk?"<b>"+r.chk+"</b> "+esc(CHK[r.chk]):"")+"</td>"+EXTRA.filter(e=>SHOW.has(e[0])).map(e=>"<td class=\"sar-x sar-"+e[0]+"\">"+esc(xval(r,e[0]))+"</td>").join("")+"</tr>").join("");
+ $("#sar-empty").hidden=rows.length>0;
+ let what="";
+ if(cell&&(cell[0]>=0||cell[1]>=0))what=" · "+[cell[0]>=0?V[rowK].values[cell[0]]:null,cell[1]>=0?V[colK].values[cell[1]]:null].filter(Boolean).join(" · ");
+ $("#sar-count").textContent=rows.length+" of "+VIEW.length+" studies"+what;
+ $("#sar-clear").hidden=!(what||t);
+ document.querySelectorAll("table.sar th button").forEach(b=>{const on=b.dataset.k===sortK;b.querySelector("span").textContent=on?(dir>0?"▲":"▼"):"";b.closest("th").setAttribute("aria-sort",on?(dir>0?"ascending":"descending"):"none");});
+}
+function active(){return conds.filter(c=>c.k);}
+function keep(r){const A=active();if(!A.length)return true;return mode==="and"?A.every(c=>c.vals.has(r[c.k])):A.some(c=>c.vals.has(r[c.k]));}
+function drawFilter(){
+ const opts2="<option value=\"\">(choose a variable)</option>"+VARS.map(v=>"<option value=\""+v.key+"\">"+esc(v.name)+"</option>").join("");
+ $("#xt-conds").innerHTML=conds.map((c,ci)=>{
+  let h="<div class=\"xt-cond\" data-c=\""+ci+"\"><div class=\"xt-head\">"+(ci?(mode==="and"?"and":"or")+" ":"Only studies where ")+"<select aria-label=\"Variable of condition "+(ci+1)+"\">"+opts2+"</select> is one of the ticked values <button type=\"button\" data-rm=\"1\">remove</button></div>";
+  if(c.k){const n=V[c.k].values.map(()=>0);DATA.forEach(r=>n[r[c.k]]++);
+   h+="<div class=\"xt-filter\">"+V[c.k].values.map((v,i)=>n[i]?"<label class=\""+(c.vals.has(i)?"":"off")+"\"><input type=\"checkbox\" data-v=\""+i+"\""+(c.vals.has(i)?" checked":"")+"> "+esc(v)+" <span class=\"n\">"+n[i]+"</span></label>":"").join("")+"<button type=\"button\" data-all=\"1\">all</button><button type=\"button\" data-all=\"0\">none</button></div>";}
+  return h+"</div>";}).join("");
+ conds.forEach((c,ci)=>{$("#xt-conds").querySelector("[data-c=\""+ci+"\"] select").value=c.k;});
+ $("#xt-mode").hidden=active().length<2;
+ document.querySelectorAll("#xt-mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));
+ $("#xt-addc").textContent=conds.length?"+ add another condition":"+ filter by another variable";
+}
+function draw(){
+ VIEW=DATA.filter(keep);
+ drawFilter();
+ $("#xt-what").textContent=(scope==="clean"?"the "+DATA.length+" studies with no trouble recorded":"all "+DATA.length+" studies")+(active().length?" ("+VIEW.length+" after the filters below)":"");
+ document.querySelectorAll("#xt-scope button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===scope));
+ drawTable();drawList();}
+$("#xt-scope").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;scope=b.dataset.s;DATA=scope==="clean"?ALL.filter(r=>r.trouble===0):ALL;cell=null;draw();});
+let SAVED=[], DB=null, CANSAVE=false;   /* named tables saved by the owner or an editor, in the page's shared database */
+function renderPresets(){
+ $("#xt-presets").innerHTML=PAIRS.map(p=>"<button type=\"button\" class=\"sar-chip\" data-a=\""+p[0]+"\" data-b=\""+p[1]+"\">"+esc(V[p[0]].name)+" by "+esc(V[p[1]].name.charAt(0).toLowerCase()+V[p[1]].name.slice(1))+"</button>").join("")
+  +SAVED.map(v=>"<button type=\"button\" class=\"sar-chip saved\" data-saved=\""+esc(v.id)+"\" title=\"A saved table\">"+esc(v.name)+(CANSAVE?"<span class=\"x\" data-del=\""+esc(v.id)+"\" role=\"button\" aria-label=\"Delete the saved table "+esc(v.name)+"\">×</span>":"")+"</button>").join("");
+ document.querySelectorAll("#xt-presets button[data-a]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===rowK&&b.dataset.b===colK&&!active().length));
+}
+function applySaved(v){
+ if(!V[v.rowK]||!V[v.colK])return;
+ rowK=v.rowK; colK=v.colK; pct=!!v.pct; $("#xt-pct").checked=pct; mode=v.mode==="or"?"or":"and";
+ scope="all"; DATA=ALL;
+ conds=(v.conds||[]).filter(c=>V[c.k]).map(c=>({k:c.k,vals:new Set((c.vals||[]).filter(i=>i>=0&&i<V[c.k].values.length))}));
+ cell=null; draw();
+}
+renderPresets();
+const opts=VARS.map(v=>"<option value=\""+v.key+"\">"+esc(v.name)+"</option>").join("");
+$("#xt-row").innerHTML=opts; $("#xt-col").innerHTML=opts;
+$("#xt-presets").addEventListener("click",e=>{
+ const del=e.target.closest("[data-del]");
+ if(del){e.stopPropagation();if(DB&&CANSAVE)DB.collection("views").doc(del.dataset.del).delete().catch(()=>{$("#xt-savemsg").textContent=" Could not delete.";});return;}
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.saved){const v=SAVED.find(x=>x.id===b.dataset.saved);if(v)applySaved(v);return;}
+ rowK=b.dataset.a;colK=b.dataset.b;cell=null;conds=[];draw();});
+$("#xt-savebtn").addEventListener("click",()=>{
+ const name=$("#xt-name").value.trim();const msg=$("#xt-savemsg");
+ if(!name){msg.textContent=" Type a name first.";return;}
+ if(!DB||!CANSAVE)return;
+ const doc={name:name.slice(0,60),rowK,colK,pct,scope,mode,conds:active().map(c=>({k:c.k,vals:[...c.vals]})),created:Date.now()};
+ msg.textContent=" Saving...";
+ DB.collection("views").add(doc).then(()=>{msg.textContent=" Saved.";$("#xt-name").value="";}).catch(()=>{msg.textContent=" Could not save.";});
+});
+(async()=>{
+ try{
+  if(!window.claude||!claude.use)return;
+  const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+  if(!db)return;
+  DB=db; CANSAVE=user?await user.canEdit():false;
+  $("#xt-save").hidden=!CANSAVE;
+  db.collection("views").orderBy("created").onSnapshot(snap=>{
+   SAVED=snap.docs.map(d=>{const x=d.data()||{};return {id:d.id,name:String(x.name||"Saved table"),rowK:x.rowK,colK:x.colK,pct:x.pct,scope:x.scope,mode:x.mode,conds:Array.isArray(x.conds)?x.conds:[]};});
+   renderPresets();
+  },()=>{});
+ }catch(e){}
+})();
+$("#xt-row").addEventListener("change",e=>{rowK=e.target.value;cell=null;draw();});
+$("#xt-col").addEventListener("change",e=>{colK=e.target.value;cell=null;draw();});
+$("#xt-pct").addEventListener("change",e=>{pct=e.target.checked;drawTable();});
+$("#xt-addc").addEventListener("click",()=>{conds.push({k:"",vals:new Set()});draw();});
+$("#xt-mode").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;mode=b.dataset.m;cell=null;draw();});
+$("#xt-conds").addEventListener("change",e=>{const box=e.target.closest(".xt-cond");if(!box)return;const c=conds[+box.dataset.c];
+ if(e.target.tagName==="SELECT"){c.k=e.target.value;c.vals=new Set(c.k?V[c.k].values.map((_,i)=>i):[]);}
+ else if(e.target.dataset.v!==undefined){const i=+e.target.dataset.v;if(e.target.checked)c.vals.add(i);else c.vals.delete(i);}
+ cell=null;draw();});
+$("#xt-conds").addEventListener("click",e=>{const box=e.target.closest(".xt-cond");if(!box)return;const ci=+box.dataset.c,c=conds[ci];
+ if(e.target.closest("button[data-rm]")){conds.splice(ci,1);cell=null;draw();return;}
+ const b=e.target.closest("button[data-all]");if(!b||!c.k)return;c.vals=new Set(b.dataset.all==="1"?V[c.k].values.map((_,i)=>i):[]);cell=null;draw();});
+$("#xt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const i=+b.dataset.i,j=+b.dataset.j;
+ cell=(i<0&&j<0)||(cell&&cell[0]===i&&cell[1]===j)?null:[i,j];draw();});
+document.querySelectorAll("table.sar th button").forEach(b=>b.addEventListener("click",()=>{if(sortK===b.dataset.k)dir=-dir;else{sortK=b.dataset.k;dir=(b.dataset.k==="n"||b.dataset.k==="final"||b.dataset.k==="chk")?-1:1;}drawList();}));
+$("#sar-q").addEventListener("input",e=>{q=e.target.value;drawList();});
+(function(){const t=document.querySelector("table.sar"),box=$("#sar-hidecols");let H=[];try{H=JSON.parse(localStorage.getItem("sar-hide")||"[]");}catch(e){H=[];}box.querySelectorAll("input[data-h]").forEach(c=>{if(H.includes(c.dataset.h)){c.checked=true;t.classList.add("h"+c.dataset.h);}});box.addEventListener("change",e=>{const c=e.target.closest("input[data-h]");if(!c)return;t.classList.toggle("h"+c.dataset.h,c.checked);const now=[...box.querySelectorAll("input[data-h]:checked")].map(x=>x.dataset.h);try{localStorage.setItem("sar-hide",JSON.stringify(now));}catch(e){}});})();
+$("#sar-cols").addEventListener("change",e=>{const c=e.target.closest("input[data-c]");if(!c)return;if(c.checked)SHOW.add(c.dataset.c);else{SHOW.delete(c.dataset.c);if(sortK===c.dataset.c){sortK="id";dir=1;}}drawHead();drawList();});
+$("#sar-body").addEventListener("click",e=>{const b=e.target.closest("button.sar-more");if(!b)return;const w=b.parentNode.querySelector(".sar-why");const open=w.hidden;w.hidden=!open;b.setAttribute("aria-expanded",open);b.textContent=open?"less":"more";});
+$("#sar-clear").addEventListener("click",()=>{cell=null;q="";$("#sar-q").value="";draw();});
+draw();
+/* the figure "the scale and where the analyses are": one dot per analysis, drawn into the row of its level */
+document.querySelectorAll(".fn-dots[data-level]").forEach(box=>{const lv=+box.dataset.level;
+ box.innerHTML=ALL.filter(r=>levelOf(r)===lv).map(r=>"<a class=\"fn-dot "+(lv<0?"sx":"l"+lv)+(RANK[r.chk]>RANK.D?" ver":"")+(r.lic?" lic":"")+"\" href=\""+esc(safe(r.link))+"\" target=\"_blank\" rel=\"noopener noreferrer\" title=\""+esc(r.title)+(RANK[r.chk]>RANK.D?" (checked by a second agent)":"")+(r.lic?" (needs a paid software licence)":"")+"\" aria-label=\""+esc(r.title)+(lv<0?", not scored yet":", a score of "+lv+" out of 7")+"\"></a>").join("");});
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-find]");if(!a)return;e.preventDefault();
+ scope="all";DATA=ALL;conds=[];cell=null;q=a.dataset.find;$("#sar-q").value=q;draw();$("#list").scrollIntoView();});
+})();
