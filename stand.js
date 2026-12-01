@@ -4,8 +4,11 @@ const P = window.STAND_DATA;
 const ALL=P.rows, VARS=P.vars, PAIRS=P.pairs, V={};
 let DATA=ALL, scope="all";
 VARS.forEach(v=>V[v.key]=v);
+// his word, 1 December 2026: the four variables of the old first scoring prompt (the intake) leave the tables; the
+// scoring stage will bring that information back. They stay in the data: the list of studies still reads V.stage.
+const OFF=new Set(["trouble","stage","paper","mat"]);
 if(V.trouble)V.trouble.note="Whether something went wrong getting or reading the paper: a site refused it, the saved copy was a different document, the paper was never obtained, or it was not read in full. A paper read in full counts as no trouble.";
-let rowK=PAIRS[0][0], colK=PAIRS[0][1], pct=false, cell=null, sortK="id", dir=1, q="";
+let rowK="topic", colK="read", pct=false, cell=null, sortK="id", dir=1, q="";
 let conds=[], mode="and", VIEW=DATA;   /* filters on other variables: each {k, vals}; VIEW is DATA kept by all (AND) or any (OR) */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -63,7 +66,7 @@ function drawList(){
 function active(){return conds.filter(c=>c.k);}
 function keep(r){const A=active();if(!A.length)return true;return mode==="and"?A.every(c=>c.vals.has(r[c.k])):A.some(c=>c.vals.has(r[c.k]));}
 function drawFilter(){
- const opts2="<option value=\"\">(choose a variable)</option>"+VARS.map(v=>"<option value=\""+v.key+"\">"+esc(v.name)+"</option>").join("");
+ const opts2="<option value=\"\">(choose a variable)</option>"+VARS.filter(v=>!OFF.has(v.key)).map(v=>"<option value=\""+v.key+"\">"+esc(v.name)+"</option>").join("");
  $("#xt-conds").innerHTML=conds.map((c,ci)=>{
   let h="<div class=\"xt-cond\" data-c=\""+ci+"\"><div class=\"xt-head\">"+(ci?(mode==="and"?"and":"or")+" ":"Only studies where ")+"<select aria-label=\"Variable of condition "+(ci+1)+"\">"+opts2+"</select> is one of the ticked values <button type=\"button\" data-rm=\"1\">remove</button></div>";
   if(c.k){const n=V[c.k].values.map(()=>0);DATA.forEach(r=>n[r[c.k]]++);
@@ -95,7 +98,7 @@ function applySaved(v){
  cell=null; draw();
 }
 renderPresets();
-const opts=VARS.map(v=>"<option value=\""+v.key+"\">"+esc(v.name)+"</option>").join("");
+const opts=VARS.filter(v=>!OFF.has(v.key)).map(v=>"<option value=\""+v.key+"\">"+esc(v.name)+"</option>").join("");
 $("#xt-row").innerHTML=opts; $("#xt-col").innerHTML=opts;
 $("#xt-presets").addEventListener("click",e=>{
  const del=e.target.closest("[data-del]");
