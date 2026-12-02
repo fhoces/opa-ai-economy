@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where the Studies Stand</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root {
+  --bg: #f5f7f6; --surface: #ffffff; --ink: #18211e; --muted: #5a6964; --line: #d5dcd8;
+  --kept: #1d6b55; --gone: #a9b3c4; --gone-ink: #55617a; --open: #b47a1c; --lic: #c62828;
+  --display: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #101513; --surface: #171e1b; --ink: #e5ebe8; --muted: #9aa8a2; --line: #2b3632;
+  --kept: #58bd9b; --gone: #56617a; --gone-ink: #a9b6cf; --open: #dba64b; --lic: #ef6b6b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #101513; --surface: #171e1b; --ink: #e5ebe8; --muted: #9aa8a2; --line: #2b3632;
+  --kept: #58bd9b; --gone: #56617a; --gone-ink: #a9b6cf; --open: #dba64b; --lic: #ef6b6b; color-scheme: dark }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; }
+.wrap { max-width: 58rem; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, .eyebrow, th { font-family: var(--display); }
+h2 { font-size: 1.3rem; line-height: 1.2; font-weight: 700; margin: 2.5rem 0 0.6rem; }
+.defs { padding-left: 1.2rem; margin: 0; font-size: 0.98rem; }
+.defs li { margin-bottom: 0.6rem; }
+.kinds { list-style: none; margin: 0 0 1rem; padding: 0; font-size: 0.98rem; }
+.kinds li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.7rem; padding: 0.45rem 0; border-bottom: 1px dotted var(--line); }
+.kinds .num { font-family: var(--display); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+h1 { font-size: clamp(1.8rem, 4.5vw, 2.4rem); line-height: 1.12; font-weight: 700; letter-spacing: -0.01em; margin: 0.4rem 0 1rem; text-wrap: balance; }
+p { margin: 0 0 0.9rem; }
+.eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.col { max-width: 40rem; }
+
+:root { --level-1: #6dbda2; --level-2: #53ab8f; --level-3: #36967a; --level-4: #168064; --level-5: #006850; --level-6: #00513d; --level-7: #003b2b; --level-none: #a9b0ad; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --level-1: #215243; --level-2: #266854; --level-3: #2b7f67; --level-4: #36967a; --level-5: #46b191; --level-6: #5ccca9; --level-7: #80e9c6; --level-none: #4d5653; } }
+:root[data-theme="dark"] { --level-1: #215243; --level-2: #266854; --level-3: #2b7f67; --level-4: #36967a; --level-5: #46b191; --level-6: #5ccca9; --level-7: #80e9c6; --level-none: #4d5653; }
+.topnav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem 1.25rem; font-family: var(--display); border-bottom: 1px solid var(--line); margin-bottom: 1.6rem; }
+.topnav a { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.55rem; align-content: start; color: var(--muted); text-decoration: none; padding: 0.15rem 0 0.6rem; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.topnav a:hover { color: var(--ink); }
+.topnav .tn-n { grid-row: 1 / 3; font-size: 0.78rem; font-weight: 700; line-height: 1.5rem; width: 1.5rem; height: 1.5rem; text-align: center; border: 1px solid currentColor; border-radius: 50%; margin-top: 0.05rem; font-variant-numeric: tabular-nums; }
+.topnav .tn-t { font-size: 0.95rem; font-weight: 600; line-height: 1.3; }
+.topnav .tn-s { font-size: 0.78rem; line-height: 1.3; color: var(--muted); }
+.topnav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--kept); }
+.topnav a[aria-current="page"] .tn-n { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+@media (max-width: 640px) { .topnav { grid-template-columns: 1fr; gap: 0; border-bottom: 0; } .topnav a { padding: 0.45rem 0; border-bottom: 1px solid var(--line); margin-bottom: 0; }
+  .topnav a[aria-current="page"] { border-bottom-color: var(--line); } }
+footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; color: var(--muted); font-family: var(--display); font-size: 0.85rem; line-height: 1.5; }
+</style>
+<link rel="stylesheet" href="stand.css">
+<style>
+.topnav{grid-template-columns:repeat(5,minmax(0,1fr));max-width:60rem;margin-left:auto;margin-right:auto;padding:0 16px}
+@media (max-width:640px){.topnav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hero{max-width:60rem;margin:2.2rem auto 1rem;padding:0 16px}
+.hero h1{font-size:2.1rem;line-height:1.15;margin:0 0 .8rem}
+.hero p.q{font-size:1.15rem;margin:.3rem 0}
+.bignums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:60rem;margin:1.4rem auto;padding:0 16px}
+.bn{border:1px solid var(--line,#ccc);border-radius:8px;padding:12px 14px}
+.bn b{display:block;font-size:2rem;line-height:1.1}
+.bn span{font-size:.9rem;color:var(--muted,#666)}
+.viz{max-width:60rem;margin:2rem auto;padding:0 16px}
+.trend{width:100%;height:auto}
+.trend .tb{fill:var(--accent,#3a6ea5)}
+.trend .gl{stroke:var(--line,#ddd);stroke-width:1}
+.trend .ax{font-size:11px;fill:var(--muted,#666)}
+.tp{display:grid;grid-template-columns:minmax(0,16rem) 1fr 3rem;gap:8px;align-items:center;font-size:.92rem;margin:3px 0}
+.tbar{background:transparent}.tbar i{display:block;height:12px;background:var(--accent,#3a6ea5);border-radius:2px}
+.tn{text-align:right}
+.ph{border:2px dashed var(--line,#bbb);border-radius:8px;padding:28px;text-align:center;color:var(--muted,#666)}
+.note{font-size:.88rem;color:var(--muted,#666)}
+.hero-link{max-width:60rem;margin:.2rem auto 1rem;padding:0 16px}
+.hero-link a{color:var(--kept)}
+.fig-score .h1{ font-size: 24px; font-weight: 700; fill: #1c2321; }
+.fig-score .sub{ font-size: 14px; fill: #4a5552; }
+.fig-score .tb{ font-size: 15.5px; font-weight: 700; fill: #1c2321; }
+.fig-score .ts{ font-size: 13.5px; fill: #4a5552; }
+.fig-score .w{ fill: #ffffff; }
+.fig-score .w2{ fill: #e3f2ec; }
+.fig-score .foot{ font-size: 13px; fill: #4a5552; }
+.fig-score .lane{ font-size: 13.5px; font-weight: 700; letter-spacing: .06em; }
+.fig-score .lane.s1{ fill: #2f6f9e; }
+.fig-score .lane.s2{ fill: #b0651a; }
+.fig-score .lane.s3{ fill: #1d6b55; }
+.fig-score .box{ fill: #ffffff; stroke: #9aa7a3; stroke-width: 1; }
+.fig-score .box.s1{ stroke: #2f6f9e; stroke-width: 1.6; }
+.fig-score .box.s2{ stroke: #b0651a; stroke-width: 1.6; }
+.fig-score .box.in{ fill: #1d6b55; stroke: none; }
+.fig-score .ln{ stroke: #4a5552; stroke-width: 1.3; fill: none; }
+.fig-score .ar{ stroke: #4a5552; stroke-width: 1.3; fill: none; marker-end: url(#a); }
+.fig-method .h1{ font-size: 24px; font-weight: 700; fill: #1c2321; }
+.fig-method .sub{ font-size: 14px; fill: #4a5552; }
+.fig-method .tb{ font-size: 15.5px; font-weight: 700; fill: #1c2321; }
+.fig-method .ts{ font-size: 13.5px; fill: #4a5552; }
+.fig-method .w{ fill: #ffffff; }
+.fig-method .w2{ fill: #e3f2ec; }
+.fig-method .foot{ font-size: 13px; fill: #4a5552; }
+.fig-method .lane{ font-size: 13.5px; font-weight: 700; letter-spacing: .06em; }
+.fig-method .lane.s0{ fill: #4a5552; }
+.fig-method .lane.s1{ fill: #2f6f9e; }
+.fig-method .lane.s2{ fill: #b0651a; }
+.fig-method .lane.s3{ fill: #1d6b55; }
+.fig-method .box{ fill: #ffffff; stroke: #9aa7a3; stroke-width: 1; }
+.fig-method .box.s0{ stroke: #4a5552; stroke-width: 1.3; }
+.fig-method .box.s1{ stroke: #2f6f9e; stroke-width: 1.6; }
+.fig-method .box.s2{ stroke: #b0651a; stroke-width: 1.6; }
+.fig-method .box.in{ fill: #1d6b55; stroke: none; }
+.fig-method .ar{ stroke: #4a5552; stroke-width: 1.3; fill: none; marker-end: url(#am); }
+.vars{border-collapse:collapse;font-size:.92rem;margin:.6rem 0 1.4rem;max-width:60rem}
+.vars th,.vars td{border-bottom:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+.vars td:first-child{white-space:nowrap;font-weight:600}
+.tablewrap{overflow-x:auto}
+.steps{counter-reset:s;list-style:none;padding:0;max-width:46rem}
+.steps li{counter-increment:s;position:relative;padding:0 0 .9rem 2.4rem}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.6rem;height:1.6rem;border-radius:50%;
+  border:1px solid var(--line);text-align:center;line-height:1.6rem;font-size:.85rem;font-weight:700}
+.figpanel{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1c2321;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin:1rem 0 .4rem;overflow-x:auto}
+.figpanel svg{display:block;width:100%;min-width:760px;height:auto}
+.figcap{font-size:.88rem;color:var(--muted);margin:.2rem 0 1.2rem}
+.prose{max-width:46rem}
+.prose a{color:var(--kept)}
+.notes{max-width:46rem;font-size:.95rem}
+.notes ul{padding-left:1.2rem}
+.notes li{margin:.25rem 0}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Pages, in reading order"><a href="index.html"><span class="tn-n">1</span><span class="tn-t">The census</span><span class="tn-s">what is in it, in numbers</span></a><a href="score.html"><span class="tn-n">2</span><span class="tn-t">The score</span><span class="tn-s">seven levels, and every study</span></a><a href="improve.html"><span class="tn-n">3</span><span class="tn-t">Improvement</span><span class="tn-s">plans to raise the scores</span></a><a href="how-built.html"><span class="tn-n">4</span><span class="tn-t">How it is built</span><span class="tn-s">the search and the weekly update</span></a><a href="how-scored.html" aria-current="page"><span class="tn-n">5</span><span class="tn-t">How it is scored</span><span class="tn-s">the flow of studies through scoring</span></a></nav>
+<main class="viz">
+<h1>How the scoring is carried out</h1>
+<div class="prose">
+<p>A score says how far an outsider gets in re-running a study with what its authors published. This page explains
+how a score is reached, where every study of the census stands, what happens to a study that enters the census
+later, and what is written down at each step. The seven levels are on <a href="score.html">the score page</a>.</p>
+<p>The project has four stages: building the census, scoring, improvement, and Open Policy Analyses. This page is
+about the second. When a study enters the census, an agent loads its text to answer nine specific questions and to
+take out its reference list. Scoring is the first time a study is read in full.</p>
+</div>
+
+<h2 id="method">The method</h2>
+<div class="figpanel fig-method"><svg viewBox="0 0 1056 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How one study is scored">
+<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5552"/></marker></defs>
+<text class="h1" x="24" y="40">How one study is scored</text>
+<text class="sub" x="24" y="64">Two AI agents at most, one after the other. Nothing is written in place of the authors' code; the score describes the study as published.</text>
+<text class="lane s0" x="24" y="100">THE STUDY</text>
+<rect class="box s0" x="24" y="188" width="170" height="104" rx="6"/>
+<text class="tb" x="36" y="209">A study on the list</text>
+<text class="ts" x="36" y="228">in the order of the</text>
+<text class="ts" x="36" y="245">list: topic, then</text>
+<text class="ts" x="36" y="262">most cited first</text>
+<path class="ar" d="M194,240 H224"/>
+<text class="lane s1" x="224" y="100">1 · READING (ONE AGENT)</text>
+<rect class="box s1" x="224" y="128" width="280" height="224" rx="6"/>
+<text class="tb" x="236" y="149">Read the study</text>
+<text class="ts" x="236" y="168">Does the paper state its data and</text>
+<text class="ts" x="236" y="185">sample, how its variables are built,</text>
+<text class="ts" x="236" y="202">the calculation, and which cases</text>
+<text class="ts" x="236" y="219">are kept?</text>
+<text class="ts" x="236" y="236"></text>
+<text class="ts" x="236" y="253">Find the authors' files, list what</text>
+<text class="ts" x="236" y="270">each one holds, and find the file</text>
+<text class="ts" x="236" y="287">the main number comes from.</text>
+<text class="lane s2" x="534" y="100">2 · WHAT IS PUBLISHED</text>
+<path class="ar" d="M504,180 H534"/>
+<path class="ar" d="M504,300 H534"/>
+<rect class="box s2" x="534" y="128" width="230" height="104" rx="6"/>
+<text class="tb" x="546" y="149">Nothing that runs</text>
+<text class="ts" x="546" y="168">no code or data, data private</text>
+<text class="ts" x="546" y="185">or missing, inputs not public,</text>
+<text class="ts" x="546" y="202">or paid software</text>
+<rect class="box s2" x="534" y="268" width="230" height="104" rx="6"/>
+<text class="tb" x="546" y="289">Code and data, free</text>
+<text class="ts" x="546" y="308">a second agent runs the</text>
+<text class="ts" x="546" y="325">authors' own code and data,</text>
+<text class="ts" x="546" y="342">as published</text>
+<text class="lane s3" x="794" y="100">3 · THE SCORE</text>
+<path class="ar" d="M764,180.0 H794"/>
+<path class="ar" d="M764,320.0 H794"/>
+<rect class="box in" x="794" y="128" width="238" height="104" rx="6"/>
+<text class="tb w" x="806" y="149">Levels 1 to 4, by reading</text>
+<text class="ts w2" x="806" y="168">from a number alone (1) to</text>
+<text class="ts w2" x="806" y="185">materials that cannot be</text>
+<text class="ts w2" x="806" y="202">re-run as published (4)</text>
+<rect class="box in" x="794" y="268" width="238" height="104" rx="6"/>
+<text class="tb w" x="806" y="289">Levels 5 to 7, by a re-run</text>
+<text class="ts w2" x="806" y="308">main result not matched (5),</text>
+<text class="ts w2" x="806" y="325">matched from processed data (6),</text>
+<text class="ts w2" x="806" y="342">matched from raw data (7)</text>
+<text class="foot" x="24" y="406">Matched: within 4 percent of the published main result. Every edit to the authors' files (a path, a package version) is recorded with the run.</text>
+<text class="foot" x="24" y="424">Check D: one agent settled the score. Check C: a second agent, in its own session, reached the same main output and level.</text>
+</svg></div>
+<p class="figcap">How one study is scored. On a narrow screen, the figure scrolls sideways.</p>
+<div class="prose">
+<p><b>Reading.</b> One AI agent reads the study: its method sections and, where needed, its appendix. It asks four
+questions of the method: does the paper state its data and sample, how its variables are built, the calculation, and
+which cases are kept. It names the main output, the one number, table or figure the study leans on. Then it looks for
+the authors' files, lists what each one holds, and traces the main output to the script that makes it. It does not
+run anything. A study with nothing that can run as published gets a level from 1 to 4 here.</p>
+<p><b>Running.</b> When the authors published code and data, and the code needs no paid software, a second agent
+runs the authors' own code on their own data, as published, and compares its main output with the published one.
+Nothing is written in place of the authors' code. The edits a run needs (a path on the authors' machine, a package
+version) are recorded. The result is a level from 5 to 7.</p>
+<p><b>Checks.</b> Check D means one agent settled the score. Check C means a second agent, in its own session,
+reached the same main output and the same level. Checks B and A, the two higher levels of
+verification, are not used yet.</p>
+</div>
+
+<h2 id="flow">The flow, with counts</h2>
+<div class="prose">
+<p>Not every study in the census is scored yet. Studies are put on a list for scoring in a fixed order: first by
+topic, then by how many census studies cite them, most cited first. The figure follows 890 studies through
+that order, and shows where each one stands on 1 December 2026.</p>
+</div>
+<div class="figpanel fig-score"><svg viewBox="0 0 1056 850" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The flow of census studies through scoring">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5552"/></marker></defs>
+<text class="h1" x="24" y="40">Scoring the census: where every study stands</text>
+<text class="sub" x="24" y="64">Counted on 1 December 2026 by script, from the census, topic, list, score and cost tables. Studies go on the list by topic, then most cited first.</text>
+<text class="lane s1" x="24" y="100">STEP 1 · TOPIC</text>
+<rect class="box s1" x="24" y="114" width="200" height="70" rx="6"/>
+<text class="tb" x="36" y="135">The census: 890</text>
+<text class="ts" x="36" y="154">every study listed</text>
+<path class="ar" d="M224,149 H252"/>
+<rect class="box s1" x="252" y="114" width="520" height="70" rx="6"/>
+<text class="tb" x="264" y="135">Six topics on output and employment: 555</text>
+<text class="ts" x="264" y="154">jobs and hiring 162, growth of the economy 101, use and adoption 85</text>
+<text class="ts" x="264" y="171">productivity of workers and firms 82, exposure of jobs 78, wages and inequality 47</text>
+<path class="ar" d="M772,149 H800"/>
+<rect class="box " x="800" y="114" width="232" height="70" rx="6"/>
+<text class="tb" x="812" y="135">Other topics: 335</text>
+<text class="ts" x="812" y="154">electricity, investment, ...</text>
+<text class="ts" x="812" y="171">not on the list</text>
+<text class="lane s2" x="24" y="214">STEP 2 · CITATIONS, MOST CITED FIRST</text>
+<path class="ln" d="M512,184 V226"/>
+<path class="ln" d="M182.66666666666666,226 H873.3333333333333"/>
+<path class="ar" d="M182.66666666666666,226 V242"/>
+<rect class="box s2" x="24.0" y="242" width="317.3333333333333" height="70" rx="6"/>
+<text class="tb" x="36.0" y="263">Cited by 10 or more: 102</text>
+<text class="ts" x="36.0" y="282">on the triage list: 102</text>
+<text class="ts" x="36.0" y="299">not on the list yet: 0</text>
+<path class="ar" d="M528.0,226 V242"/>
+<rect class="box s2" x="369.3333333333333" y="242" width="317.3333333333333" height="70" rx="6"/>
+<text class="tb" x="381.3333333333333" y="263">Cited by 5 to 9: 74</text>
+<text class="ts" x="381.3333333333333" y="282">on the triage list: 49</text>
+<text class="ts" x="381.3333333333333" y="299">not on the list yet: 25</text>
+<path class="ar" d="M873.3333333333333,226 V242"/>
+<rect class="box s2" x="714.6666666666666" y="242" width="317.3333333333333" height="70" rx="6"/>
+<text class="tb" x="726.6666666666666" y="263">Cited by 0 to 4: 379</text>
+<text class="ts" x="726.6666666666666" y="282">on the triage list: 73</text>
+<text class="ts" x="726.6666666666666" y="299">not on the list yet: 306</text>
+<text class="lane s1" x="24" y="342">STEP 3 · TRIAGE: AN AGENT READS EACH STUDY</text>
+<path class="ln" d="M182.66666666666666,312 V324"/>
+<path class="ln" d="M528.0,312 V324"/>
+<path class="ln" d="M873.3333333333333,312 V324"/>
+<path class="ln" d="M182.66666666666666,324 H873.3333333333333"/>
+<path class="ar" d="M528.0,324 V370"/>
+<rect class="box s1" x="378.0" y="370" width="300" height="70" rx="6"/>
+<text class="tb" x="390.0" y="391">On the triage list: 224</text>
+<text class="ts" x="390.0" y="410">102 + 49 + 73, one band after the other</text>
+<text class="ts" x="390.0" y="427">what the reading writes: note 1</text>
+<path class="ar" d="M378.0,405 H314"/>
+<rect class="box " x="24" y="370" width="290" height="70" rx="6"/>
+<text class="tb" x="36" y="391">Not scored: 13</text>
+<text class="ts" x="36" y="410">essays with no number of their own: 11</text>
+<text class="ts" x="36" y="427">on hold: 2</text>
+<path class="ar" d="M678.0,405 H706.0"/>
+<rect class="box s1" x="706.0" y="370" width="326.0" height="70" rx="6"/>
+<text class="tb" x="718.0" y="391">Scored: 211</text>
+<text class="ts" x="718.0" y="410">each sorted by what its authors</text>
+<text class="ts" x="718.0" y="427">published (step 4)</text>
+<text class="lane s2" x="24" y="470">STEP 4 · WHAT THE AUTHORS PUBLISHED (NOTHING IS RUN)</text>
+<path class="ln" d="M869.0,440 V482"/>
+<path class="ln" d="M144.0,482 H912.0"/>
+<path class="ar" d="M144.0,482 V498"/>
+<rect class="box s2" x="24.0" y="498" width="240.0" height="74" rx="6"/>
+<text class="tb" x="36.0" y="519">No code or data: 124</text>
+<text class="ts" x="36.0" y="539">nothing to run</text>
+<path class="ar" d="M400.0,482 V498"/>
+<rect class="box s2" x="280.0" y="498" width="240.0" height="74" rx="6"/>
+<text class="tb" x="292.0" y="519">Data or results, no code: 32</text>
+<text class="ts" x="292.0" y="539">nothing to run</text>
+<path class="ar" d="M656.0,482 V498"/>
+<rect class="box s2" x="536.0" y="498" width="240.0" height="74" rx="6"/>
+<text class="tb" x="548.0" y="519">Code, data private</text>
+<text class="tb" x="548.0" y="537">or missing: 17</text>
+<text class="ts" x="548.0" y="557">cannot be run as published</text>
+<path class="ar" d="M912.0,482 V498"/>
+<rect class="box s2" x="792.0" y="498" width="240.0" height="74" rx="6"/>
+<text class="tb" x="804.0" y="519">Code and data: 38</text>
+<text class="ts" x="804.0" y="539">goes to a second agent</text>
+<text class="lane s3" x="24" y="602">STEP 5 · THE SCORE</text>
+<path class="ar" d="M224.0,572 V630"/>
+<path class="ar" d="M480.0,572 V630"/>
+<path class="ar" d="M736.0,572 V630"/>
+<path class="ar" d="M992.0,572 V630"/>
+<rect class="box in" x="24.0" y="630" width="240.0" height="126" rx="6"/>
+<text class="tb w" x="36.0" y="651">Scored by reading</text>
+<text class="ts w2" x="36.0" y="670">level 2: 2</text>
+<text class="ts w2" x="36.0" y="687">level 3: 122</text>
+<text class="ts w2" x="36.0" y="704"></text>
+<text class="ts w2" x="36.0" y="721">cost a study 2.97 dollars</text>
+<rect class="box in" x="280.0" y="630" width="240.0" height="126" rx="6"/>
+<text class="tb w" x="292.0" y="651">Scored by reading</text>
+<text class="ts w2" x="292.0" y="670">level 4: 32</text>
+<text class="ts w2" x="292.0" y="687"></text>
+<text class="ts w2" x="292.0" y="704"></text>
+<text class="ts w2" x="292.0" y="721">cost a study 3.10 dollars</text>
+<rect class="box in" x="536.0" y="630" width="240.0" height="126" rx="6"/>
+<text class="tb w" x="548.0" y="651">Scored by reading</text>
+<text class="ts w2" x="548.0" y="670">level 4: 17</text>
+<text class="ts w2" x="548.0" y="687"></text>
+<text class="ts w2" x="548.0" y="704"></text>
+<text class="ts w2" x="548.0" y="721">cost a study 3.36 dollars</text>
+<rect class="box in" x="792.0" y="630" width="240.0" height="126" rx="6"/>
+<text class="tb w" x="804.0" y="651">Run by a second agent: 18</text>
+<text class="ts w2" x="804.0" y="670">level 5: 1, level 6: 13, level 7: 4</text>
+<text class="ts w2" x="804.0" y="687">paid software, level 4: 20</text>
+<text class="ts w2" x="804.0" y="704"></text>
+<text class="ts w2" x="804.0" y="721">cost a study 8.20; the 20: 4.12</text>
+<text class="foot" x="24" y="786">Checks: 208 at check D (one agent), 3 at check C (a second agent, in its own session, reached the same main output and level).</text>
+<text class="foot" x="24" y="804">Cost a study: what the AI agents used, the reading and the run together. One of the 20 studies that need paid software had a run tried in a free program</text>
+<text class="foot" x="24" y="822">(8.57 dollars, stopped at install). One study, scored from an OPA built before the list, has no scoring cost and is left out of the averages.</text>
+</svg></div>
+<p class="figcap">The flow of the census through scoring. Each box says how many studies reach it and how many stop
+there. The cost of a study is what the AI agents used, in dollars, for every agent that worked on it. On a narrow
+screen, the figure scrolls sideways.</p>
+
+<div class="notes">
+<p id="note1"><b>Note 1. What the reading writes down, for every study.</b></p>
+<ul>
+<li>Version read: the copy scored (the most recent one with the authors' files, for example the journal article
+over the working paper).</li>
+<li>Main output: the one number, table or figure the study leans on, where it is, and who named it (the authors or
+the agent).</li>
+<li>Four questions on the method, each stated in full, in part or not: the data and sample, how the variables are
+built, the calculation, which cases are kept.</li>
+<li>What the authors published: no code or data; data or results, no code; code with private data; code and data
+(step 4).</li>
+<li>Level 1 to 4, or "run": the code can be tried (step 5).</li>
+<li>Reason, for level 4: data private, inputs not published, paid software (named), or code not published.</li>
+<li>Flags: anything a reader should know (another version scored, scored on a secondary output, and so on).</li>
+</ul>
+<p>And for studies with code or data:</p>
+<ul>
+<li>Trace: the script and lines that make the main output, or where the chain breaks.</li>
+<li>Data: raw or already processed (this later decides level 7 against level 6), and what the code reads that is
+missing.</li>
+<li>What a run needs: data, software and versions, web addresses, paths of the authors' machine.</li>
+<li>Easy or hard, which decides the agent that runs it.</li>
+<li>Differences between the paper and the code, noted, not fixed.</li>
+</ul>
+<p><b>Note 2. Two counts of citations.</b> A study that was drawn onto a list keeps the band of that list, placed
+by the count of citing census studies used when the lists were drawn: the 224 on the list, and
+109 drawn but not reached yet. The other 222 are placed by the count of
+1 December 2026, which covers every study. One count for all would move some studies between bands.</p>
+</div>
+
+<h2 id="new">What happens to a study that enters later</h2>
+<ol class="steps">
+<li><b>It enters the census</b> in a weekly update, with its topic and its month, each coded by two independent
+readers.</li>
+<li><b>Its citations are counted.</b> Every week, the count of census studies that cite it is computed again, for
+every study.</li>
+<li><b>It goes on the list, or not.</b> A study on one of the six topics on output and employment goes on the
+scoring list in the band of its citation count (10 or more, 5 to 9, 0 to 4), after the studies of that band already
+on the list. A study on another topic does not go on the list. The order never changes for studies already on it.</li>
+<li><b>Older studies can move up.</b> When new studies raise an older study's count into a higher band, the older
+study, if it is not scored yet, moves to the end of the higher band. A study already scored keeps its score.</li>
+<li><b>It is scored</b> when the list reaches it, by the method above.</li>
+</ol>
+
+<h2 id="variables">What is written down at each step, and where it is kept</h2>
+<div class="prose"><p>"Report" means the study's own written report of the reading, or the log of its run, not a
+table. The tables are the project's working files.</p></div>
+<div class="tablewrap"><table class="vars">
+<tr><th>Step</th><th>What is written down</th><th>Where it is kept</th></tr>
+<tr><td>1. Topic</td><td>Nothing new: the main topic each study got when it entered the census.</td><td>topic table</td></tr>
+<tr><td>2. Citations</td><td>Nothing new for the study: the count of census studies that cite it. The order of the
+list: one list per topic or band, in an order fixed by a stated seed.</td><td>citation counts; the list files</td></tr>
+<tr><td>3. Reading</td><td>Version read; the four method questions (in full, in part, or not stated); level 1 to 4,
+or "run"; the reason for a level 4; flags.</td><td>scores table</td></tr>
+<tr><td></td><td>Main output, where it is, and who named it; for studies with code or data: the trace, the data raw or
+processed, easy or hard, and the agent it goes to.</td><td>triage table</td></tr>
+<tr><td></td><td>What a run needs; differences between the paper and the code.</td><td>report</td></tr>
+<tr><td></td><td>Not scored: essays with no number of their own, with the reason; studies on hold.</td><td>two short
+tables</td></tr>
+<tr><td>4. What the authors published</td><td>One of four groups: no code or data; data or results, no code; code,
+data private or missing; code and data.</td><td>scores table</td></tr>
+<tr><td>5. Score</td><td>Level 1 to 7, the date, and who settled it; check D to A.</td><td>scores table</td></tr>
+<tr><td></td><td>For a run: the main output as published and as re-run; what was public, with versions; every input
+fetched, with its date and checksum; every edit to the authors' files; raw or processed data at the start; the result
+"level N of 7".</td><td>run log</td></tr>
+<tr><td></td><td>Cost of a study, by step and model.</td><td>cost table</td></tr>
+</table></div>
+</main>
+</body></html>

@@ -6,9 +6,9 @@ let DATA=ALL, scope="all";
 VARS.forEach(v=>V[v.key]=v);
 // his word, 1 December 2026: the four variables of the old first scoring prompt (the intake) leave the tables; the
 // scoring stage will bring that information back. They stay in the data: the list of studies still reads V.stage.
-const OFF=new Set(["trouble","stage","paper","mat"]);
+const OFF=new Set(["trouble","stage","paper","mat","read"]);  // "read" too, his word of 1 December 2026, night
 if(V.trouble)V.trouble.note="Whether something went wrong getting or reading the paper: a site refused it, the saved copy was a different document, the paper was never obtained, or it was not read in full. A paper read in full counts as no trouble.";
-let rowK="topic", colK="read", pct=false, cell=null, sortK="id", dir=1, q="";
+let rowK="topic", colK="doc", pct=false, cell=null, sortK="id", dir=1, q="";
 let conds=[], mode="and", VIEW=DATA;   /* filters on other variables: each {k, vals}; VIEW is DATA kept by all (AND) or any (OR) */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -143,7 +143,7 @@ $("#xt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
  cell=(i<0&&j<0)||(cell&&cell[0]===i&&cell[1]===j)?null:[i,j];draw();});
 document.querySelectorAll("table.sar th button").forEach(b=>b.addEventListener("click",()=>{if(sortK===b.dataset.k)dir=-dir;else{sortK=b.dataset.k;dir=(b.dataset.k==="n"||b.dataset.k==="final"||b.dataset.k==="chk")?-1:1;}drawList();}));
 $("#sar-q").addEventListener("input",e=>{q=e.target.value;drawList();});
-(function(){const t=document.querySelector("table.sar"),box=$("#sar-hidecols");let H=[];try{H=JSON.parse(localStorage.getItem("sar-hide")||"[]");}catch(e){H=[];}box.querySelectorAll("input[data-h]").forEach(c=>{if(H.includes(c.dataset.h)){c.checked=true;t.classList.add("h"+c.dataset.h);}});box.addEventListener("change",e=>{const c=e.target.closest("input[data-h]");if(!c)return;t.classList.toggle("h"+c.dataset.h,c.checked);const now=[...box.querySelectorAll("input[data-h]:checked")].map(x=>x.dataset.h);try{localStorage.setItem("sar-hide",JSON.stringify(now));}catch(e){}});})();
+(function(){const t=document.querySelector("table.sar"),box=$("#sar-hidecols");let H=[];try{H=JSON.parse(localStorage.getItem("sar-hide")||"[\"4\"]");}catch(e){H=[];}box.querySelectorAll("input[data-h]").forEach(c=>{if(H.includes(c.dataset.h)){c.checked=true;t.classList.add("h"+c.dataset.h);}});box.addEventListener("change",e=>{const c=e.target.closest("input[data-h]");if(!c)return;t.classList.toggle("h"+c.dataset.h,c.checked);const now=[...box.querySelectorAll("input[data-h]:checked")].map(x=>x.dataset.h);try{localStorage.setItem("sar-hide",JSON.stringify(now));}catch(e){}});})();
 $("#sar-cols").addEventListener("change",e=>{const c=e.target.closest("input[data-c]");if(!c)return;if(c.checked)SHOW.add(c.dataset.c);else{SHOW.delete(c.dataset.c);if(sortK===c.dataset.c){sortK="id";dir=1;}}drawHead();drawList();});
 $("#sar-body").addEventListener("click",e=>{const b=e.target.closest("button.sar-more");if(!b)return;const w=b.parentNode.querySelector(".sar-why");const open=w.hidden;w.hidden=!open;b.setAttribute("aria-expanded",open);b.textContent=open?"less":"more";});
 $("#sar-clear").addEventListener("click",()=>{cell=null;q="";$("#sar-q").value="";draw();});
