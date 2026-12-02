@@ -13,7 +13,7 @@ let conds=[], mode="and", VIEW=DATA;   /* filters on other variables: each {k, v
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const safe=u=>/^https?:\/\//i.test(u)?u:"#";
-const levelOf=r=>r.final===8?-1:r.final<=2?[1,2,2][r.final]:r.final;   /* final: 0 level 1, 1 level 1 or 2 (drawn at 2), 2 level 2, then k for level k, 8 not scored */
+const levelOf=r=>r.final>=8?-1:r.final<=2?[1,2,2][r.final]:r.final;   /* final: 0 level 1, 1 level 1 or 2 (drawn at 2), 2 level 2, then k for level k, 8 not scored yet, 9 essay (no score) */
 function counts(){
  const R=V[rowK].values.length, C=V[colK].values.length, m=[];
  for(let i=0;i<R;i++)m.push(new Array(C).fill(0));
@@ -50,7 +50,7 @@ const RANK={"":0,D:1,C:2,B:3,A:4};   /* checks D to A, A the best: letters do no
 function cmp(a,b){const x=sortK==="chk"?RANK[a.chk]:a[sortK],y=sortK==="chk"?RANK[b.chk]:b[sortK];
  if((x==null||x==="")!==(y==null||y===""))return (x==null||x==="")?1:-1;  /* empty values stay at the bottom */
  if(sortK==="chk"&&(!x)!==(!y))return x?-1:1;  /* no check stays at the bottom */
- if(sortK==="final"){const NS=V.final.values.length-1;if((x===NS)!==(y===NS))return x===NS?1:-1;}  /* not scored stays at the bottom in both directions */
+ if(sortK==="final"){const NS=8;if((x>=NS)!==(y>=NS))return x>=NS?1:-1;}  /* not scored and essays stay at the bottom in both directions */
  if(typeof x==="string")return x.localeCompare(y,undefined,{sensitivity:"base"})*dir||(a.id-b.id);return (x-y)*dir||(a.id-b.id);}
 function drawList(){
  const t=q.trim().toLowerCase();
@@ -67,15 +67,16 @@ function active(){return conds.filter(c=>c.k);}
 function keep(r){const A=active();if(!A.length)return true;return mode==="and"?A.every(c=>c.vals.has(r[c.k])):A.some(c=>c.vals.has(r[c.k]));}
 function drawFilter(){
  const opts2="<option value=\"\">(choose a variable)</option>"+VARS.filter(v=>!OFF.has(v.key)).map(v=>"<option value=\""+v.key+"\">"+esc(v.name)+"</option>").join("");
- $("#xt-conds").innerHTML=conds.map((c,ci)=>{
+ const FH=conds.map((c,ci)=>{
   let h="<div class=\"xt-cond\" data-c=\""+ci+"\"><div class=\"xt-head\">"+(ci?(mode==="and"?"and":"or")+" ":"Only studies where ")+"<select aria-label=\"Variable of condition "+(ci+1)+"\">"+opts2+"</select> is one of the ticked values <button type=\"button\" data-rm=\"1\">remove</button></div>";
   if(c.k){const n=V[c.k].values.map(()=>0);DATA.forEach(r=>n[r[c.k]]++);
    h+="<div class=\"xt-filter\">"+V[c.k].values.map((v,i)=>n[i]?"<label class=\""+(c.vals.has(i)?"":"off")+"\"><input type=\"checkbox\" data-v=\""+i+"\""+(c.vals.has(i)?" checked":"")+"> "+esc(v)+" <span class=\"n\">"+n[i]+"</span></label>":"").join("")+"<button type=\"button\" data-all=\"1\">all</button><button type=\"button\" data-all=\"0\">none</button></div>";}
   return h+"</div>";}).join("");
- conds.forEach((c,ci)=>{$("#xt-conds").querySelector("[data-c=\""+ci+"\"] select").value=c.k;});
- $("#xt-mode").hidden=active().length<2;
- document.querySelectorAll("#xt-mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));
- $("#xt-addc").textContent=conds.length?"+ add another condition":"+ filter by another variable";
+ ["#xt","#sar"].forEach(p=>{const box=$(p+"-conds");if(!box)return;box.innerHTML=FH;   /* one state, drawn above the tables and above the list */
+  conds.forEach((c,ci)=>{box.querySelector("[data-c=\""+ci+"\"] select").value=c.k;});
+  $(p+"-mode").hidden=active().length<2;
+  document.querySelectorAll(p+"-mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));
+  $(p+"-addc").textContent=conds.length?"+ add another condition":"+ filter by another variable";});
 }
 function draw(){
  VIEW=DATA.filter(keep);
@@ -130,15 +131,15 @@ $("#xt-savebtn").addEventListener("click",()=>{
 $("#xt-row").addEventListener("change",e=>{rowK=e.target.value;cell=null;draw();});
 $("#xt-col").addEventListener("change",e=>{colK=e.target.value;cell=null;draw();});
 $("#xt-pct").addEventListener("change",e=>{pct=e.target.checked;drawTable();});
-$("#xt-addc").addEventListener("click",()=>{conds.push({k:"",vals:new Set()});draw();});
-$("#xt-mode").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;mode=b.dataset.m;cell=null;draw();});
-$("#xt-conds").addEventListener("change",e=>{const box=e.target.closest(".xt-cond");if(!box)return;const c=conds[+box.dataset.c];
+["#xt-addc","#sar-addc"].forEach(s=>$(s).addEventListener("click",()=>{conds.push({k:"",vals:new Set()});draw();}));
+["#xt-mode","#sar-mode"].forEach(s=>$(s).addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;mode=b.dataset.m;cell=null;draw();}));
+["#xt-conds","#sar-conds"].forEach(s=>$(s).addEventListener("change",e=>{const box=e.target.closest(".xt-cond");if(!box)return;const c=conds[+box.dataset.c];
  if(e.target.tagName==="SELECT"){c.k=e.target.value;c.vals=new Set(c.k?V[c.k].values.map((_,i)=>i):[]);}
  else if(e.target.dataset.v!==undefined){const i=+e.target.dataset.v;if(e.target.checked)c.vals.add(i);else c.vals.delete(i);}
- cell=null;draw();});
-$("#xt-conds").addEventListener("click",e=>{const box=e.target.closest(".xt-cond");if(!box)return;const ci=+box.dataset.c,c=conds[ci];
+ cell=null;draw();}));
+["#xt-conds","#sar-conds"].forEach(s=>$(s).addEventListener("click",e=>{const box=e.target.closest(".xt-cond");if(!box)return;const ci=+box.dataset.c,c=conds[ci];
  if(e.target.closest("button[data-rm]")){conds.splice(ci,1);cell=null;draw();return;}
- const b=e.target.closest("button[data-all]");if(!b||!c.k)return;c.vals=new Set(b.dataset.all==="1"?V[c.k].values.map((_,i)=>i):[]);cell=null;draw();});
+ const b=e.target.closest("button[data-all]");if(!b||!c.k)return;c.vals=new Set(b.dataset.all==="1"?V[c.k].values.map((_,i)=>i):[]);cell=null;draw();}));
 $("#xt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const i=+b.dataset.i,j=+b.dataset.j;
  cell=(i<0&&j<0)||(cell&&cell[0]===i&&cell[1]===j)?null:[i,j];draw();});
 document.querySelectorAll("table.sar th button").forEach(b=>b.addEventListener("click",()=>{if(sortK===b.dataset.k)dir=-dir;else{sortK=b.dataset.k;dir=(b.dataset.k==="n"||b.dataset.k==="final"||b.dataset.k==="chk")?-1:1;}drawList();}));

@@ -6,7 +6,7 @@ P.vars.forEach(v=>V[v.key]=v);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const safe=u=>/^https?:\/\//i.test(u)?u:"#";
-const levelOf=r=>r.final===8?-1:r.final<=2?[1,2,2][r.final]:r.final;
+const levelOf=r=>r.final>=8?-1:r.final<=2?[1,2,2][r.final]:r.final;
 const RANK={"":0,D:1,C:2,B:3,A:4};
 const CHK={D:"not verified",C:"checked by a second agent",B:"other numbers re-run too",A:"confirmed by the authors or a person"};
 const NOTOPIC=V.topic.values.length-1;
@@ -19,7 +19,7 @@ const COLS=[
  ["topic","Primary topic",1,r=>r.topic<NOTOPIC?esc(V.topic.values[r.topic]):"",r=>r.topic<NOTOPIC?V.topic.values[r.topic]:""],
  ["n","Cited by",1,r=>String(r.n),r=>r.n],
  ["stage","What the intake has in hand",0,r=>esc(V.stage.values[r.stage])+(r.tags.length?"<br>"+r.tags.map(x=>"<span class=\"sar-tag\">"+esc(x)+"</span>").join(""):""),r=>r.stage],
- ["final","Score (out of 7)",1,r=>r.final===8?"<span class=\"sar-none\">not scored yet</span>":"<i class=\"sar-stp l"+levelOf(r)+"\"></i>"+esc(V.final.values[r.final].replace(/^Level (.+) of 7$/,"$1"))+(r.fnote?"<span hidden> · "+esc(r.fnote)+"</span>":""),r=>r.final===8?"":levelOf(r)],
+ ["final","Score (out of 7)",1,r=>r.final>=8?"<span class=\"sar-none\">"+(r.final===9?"essay":"not scored yet")+"</span>":"<i class=\"sar-stp l"+levelOf(r)+"\"></i>"+esc(V.final.values[r.final].replace(/^Level (.+) of 7$/,"$1"))+(r.fnote?"<span hidden> · "+esc(r.fnote)+"</span>":""),r=>r.final>=8?"":levelOf(r)],
  ["chk","Check",1,r=>r.chk?"<b>"+r.chk+"</b>":"",r=>r.chk?RANK[r.chk]:""],
  ["mo","Main output (from the triage)",0,r=>esc(r.mo),r=>r.mo],
  ["t2","Second topic",0,r=>esc(r.t2),r=>r.t2],

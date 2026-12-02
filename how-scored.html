@@ -120,6 +120,8 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem;
 .figcap{font-size:.88rem;color:var(--muted);margin:.2rem 0 1.2rem}
 .prose{max-width:46rem}
 .prose a{color:var(--kept)}
+.nw-fold{margin:.4rem 0 1.4rem;max-width:46rem}
+.nw-fold>summary{cursor:pointer;font-weight:600;color:var(--accent,#3a6ea5);padding:.3rem 0}
 .notes{max-width:46rem;font-size:.95rem}
 .notes ul{padding-left:1.2rem}
 .notes li{margin:.25rem 0}
@@ -192,12 +194,26 @@ take out its reference list. Scoring is the first time a study is read in full.<
 </svg></div>
 <p class="figcap">How one study is scored. On a narrow screen, the figure scrolls sideways.</p>
 <div class="prose">
-<p><b>Reading.</b> One AI agent reads the study: its method sections and, where needed, its appendix. It asks four
+<p>Scoring a study takes two AI agents, one after the other. Nothing is run until both are done, and the second
+starts from what the first leaves.</p>
+<p><b>The first prompt (an Opus agent).</b> It gets the study ready to be read. The census holds only a short record of
+each study, so this agent saves the paper itself and looks for the authors' files: a repository, a replication package,
+a data page. It saves what it can open on an external disk. For every address it could not open, it writes down why,
+for example a data archive that asks for a sign-in. It ends with a one-page summary: what is saved, what was refused,
+what is missing. For the study <i>The Growth of Low-Skill Service Jobs and the Polarization of the US Labor Market</i>
+(Autor and Dorn), this agent found the authors' replication package on a data archive, which needs a sign-in, and
+noted that the saved paper was an earlier working paper and not the journal version.</p>
+<p><b>The reading (a Sonnet agent, with an Opus adviser).</b> It reads the study: its method sections and, where needed, its appendix. It asks four
 questions of the method: does the paper state its data and sample, how its variables are built, the calculation, and
 which cases are kept. It names the main output, the one number, table or figure the study leans on. Then it looks for
 the authors' files, lists what each one holds, and traces the main output to the script that makes it. It does not
 run anything. A study with nothing that can run as published gets a level from 1 to 4 here.</p>
-<p><b>Running.</b> When the authors published code and data, and the code needs no paid software, a second agent
+<p><b>Which models, and since when.</b> Since 2 December 2026, a new study is scored with the first prompt on Opus
+and the reading on Sonnet. The Sonnet agent can ask an Opus agent for a second opinion before it settles a level.
+The 213 scores made before that mostly used a Sonnet first prompt and an Opus
+reading (about 30 of the earliest readings used Fable). The choice follows a test of cheaper ways to score, described
+in <a href="#note3">Note 3</a>.</p>
+<p><b>Running.</b> When the authors published code and data, and the code needs no paid software, a further agent
 runs the authors' own code on their own data, as published, and compares its main output with the published one.
 Nothing is written in place of the authors' code. The edits a run needs (a path on the authors' machine, a package
 version) are recorded. The result is a level from 5 to 7.</p>
@@ -273,11 +289,11 @@ that order, and shows where each one stands on 1 December 2026.</p>
 <path class="ln" d="M144.0,482 H912.0"/>
 <path class="ar" d="M144.0,482 V498"/>
 <rect class="box s2" x="24.0" y="498" width="240.0" height="74" rx="6"/>
-<text class="tb" x="36.0" y="519">No code or data: 125</text>
+<text class="tb" x="36.0" y="519">No code or data: 124</text>
 <text class="ts" x="36.0" y="539">nothing to run</text>
 <path class="ar" d="M400.0,482 V498"/>
 <rect class="box s2" x="280.0" y="498" width="240.0" height="74" rx="6"/>
-<text class="tb" x="292.0" y="519">Data or results, no code: 32</text>
+<text class="tb" x="292.0" y="519">Data or results, no code: 33</text>
 <text class="ts" x="292.0" y="539">nothing to run</text>
 <path class="ar" d="M656.0,482 V498"/>
 <rect class="box s2" x="536.0" y="498" width="240.0" height="74" rx="6"/>
@@ -296,15 +312,15 @@ that order, and shows where each one stands on 1 December 2026.</p>
 <rect class="box in" x="24.0" y="630" width="240.0" height="126" rx="6"/>
 <text class="tb w" x="36.0" y="651">Scored by reading</text>
 <text class="ts w2" x="36.0" y="670">level 2: 2</text>
-<text class="ts w2" x="36.0" y="687">level 3: 123</text>
+<text class="ts w2" x="36.0" y="687">level 3: 122</text>
 <text class="ts w2" x="36.0" y="704"></text>
-<text class="ts w2" x="36.0" y="721">cost a study 2.99 dollars</text>
+<text class="ts w2" x="36.0" y="721">cost a study 3.00 dollars</text>
 <rect class="box in" x="280.0" y="630" width="240.0" height="126" rx="6"/>
 <text class="tb w" x="292.0" y="651">Scored by reading</text>
-<text class="ts w2" x="292.0" y="670">level 4: 32</text>
+<text class="ts w2" x="292.0" y="670">level 4: 33</text>
 <text class="ts w2" x="292.0" y="687"></text>
 <text class="ts w2" x="292.0" y="704"></text>
-<text class="ts w2" x="292.0" y="721">cost a study 3.10 dollars</text>
+<text class="ts w2" x="292.0" y="721">cost a study 3.05 dollars</text>
 <rect class="box in" x="536.0" y="630" width="240.0" height="126" rx="6"/>
 <text class="tb w" x="548.0" y="651">Scored by reading</text>
 <text class="ts w2" x="548.0" y="670">level 4: 17</text>
@@ -354,6 +370,43 @@ by the count of citing census studies used when the lists were drawn: the 224 on
 109 drawn but not reached yet. The other 222 are placed by the count of
 1 December 2026, which covers every study. One count for all would move some studies between bands.</p>
 </div>
+
+<details class="nw-fold" id="note3"><summary>Note 3. A test of cheaper ways to score (2 December 2026)</summary>
+<div class="notes">
+<p><b>The question.</b> Could scoring cost less? We tried two ideas: a cheaper agent for the reading, and a first
+prompt that also chooses who reads.</p>
+<p><b>What was run.</b> Five studies that already had a score were scored again, blind: the agents did not see the
+earlier verdict. Each study went through three setups, with today's reading instructions in all three.</p>
+<ul>
+<li>A. The first prompt as before (Sonnet), then an Opus agent reads.</li>
+<li>B. The same first prompt, then a Sonnet agent reads. Only the model changes.</li>
+<li>C. An Opus agent does the first prompt and then chooses the reader. It chose Sonnet twice and Sonnet with an Opus
+adviser three times. It never chose the cheapest model, Haiku.</li>
+</ul>
+<p><b>Levels.</b> The last column is the level the project now holds to be right.</p>
+<div class="tablewrap"><table class="vars">
+<tr><th>Study</th><th>Score before</th><th>A</th><th>B</th><th>C</th><th>Right</th></tr>
+<tr><td>Still Waters, Rapid Currents (Humlum and Vestergaard)</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr><tr><td>The Impact of AI on Developer Productivity: Evidence from GitHub Copilot (Peng and others)</td><td>3</td><td>4</td><td>4</td><td>3</td><td>4</td></tr><tr><td>AI Adoption in America: Who, What, and Where (McElheran and others)</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr><tr><td>The Growth of Low-Skill Service Jobs and the Polarization of the US Labor Market (Autor and Dorn)</td><td>4</td><td>4</td><td>2</td><td>4</td><td>4</td></tr><tr><td>Young workers' employment drops in occupations with high AI exposure (Atkinson and Yamco)</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td></tr>
+</table></div>
+<p>Matching the right level: A on 5 of 5 studies, B on 4, C on
+4.</p>
+<p><b>Cost.</b> What the agents used, priced from their own records, over the five studies: A 15.29 dollars,
+B 14.53, C 15.16. A and B do not include the first prompt, which costs about 20 to 30 cents a study on
+Sonnet. C includes its own. With that added, the three setups cost about the same.</p>
+<p><b>What it showed.</b></p>
+<ul>
+<li>One earlier score was a level too low. For the GitHub Copilot study, the first author's own page posts the
+experiment's data file. The earlier reading had not opened the authors' pages. Published data and no code is level 4,
+so the score is now 4, not 3. Setups A and B found the file. Setup C did not.</li>
+<li>The Sonnet reading in B left the authors' package for the Autor and Dorn study unread and wrote a placeholder
+level 2. The other two read it, found Stata code, and wrote level 4.</li>
+<li>No setup was cheaper by enough to matter. The test did not show the Opus first prompt with a Sonnet reading to be
+cheaper or more accurate than the other two. It is the setup the project chose, with an Opus adviser behind the Sonnet
+agent, as setup C used for three of its five studies.</li>
+</ul>
+<p><b>Limits.</b> Five studies can only show large failures. A check of the authors' pages for the other studies
+scored level 3 is planned, because of the Copilot case.</p>
+</div></details>
 
 <h2 id="new">What happens to a study that enters later</h2>
 <ol class="steps">
