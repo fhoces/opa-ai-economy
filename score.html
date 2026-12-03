@@ -51,7 +51,7 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem;
 </style>
 <link rel="stylesheet" href="stand.css">
 <style>
-.topnav{grid-template-columns:repeat(5,minmax(0,1fr));max-width:60rem;margin-left:auto;margin-right:auto;padding:0 16px}
+.topnav{grid-template-columns:repeat(4,minmax(0,1fr));max-width:60rem;margin-left:auto;margin-right:auto;padding:0 16px}
 @media (max-width:640px){.topnav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hero{max-width:60rem;margin:2.2rem auto 1rem;padding:0 16px}
 .hero h1{font-size:2.1rem;line-height:1.15;margin:0 0 .8rem}
@@ -72,6 +72,11 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem;
 .note{font-size:.88rem;color:var(--muted,#666)}
 .hero-link{max-width:60rem;margin:.2rem auto 1rem;padding:0 16px}
 .hero-link a{color:var(--kept)}
+@media (max-width:640px){table.sar th{white-space:normal}table.sar th button{display:inline;white-space:normal}table.sar th,table.sar td{padding:.5rem .4rem}html table.sar td.sar-sc{min-width:4.5rem}html table.sar td.sar-ver{min-width:3.5rem}}   /* his answer, 2 December 2026: the list fits a phone */
+.sitefoot{max-width:60rem;margin:3rem auto 1.5rem;padding:1rem 16px 0;border-top:1px solid var(--line,#ddd);font-size:.92rem}
+.sitefoot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
+.sitefoot a{color:var(--muted,#555)}
+.sitefoot a[aria-current]{color:var(--ink,#111);font-weight:600;text-decoration:none}
 
 .st-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
 #st-q{flex:1 1 18rem;font:inherit;padding:.55rem .75rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
@@ -92,18 +97,20 @@ table.st td.st-n,table.st td.st-plc,table.st td.st-usd{text-align:right;font-var
 #st-pages button{font:inherit;font-size:.88rem;min-width:2.2rem;padding:.3rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
 #st-pages button[aria-current]{background:var(--ink);color:var(--bg)}
 #st-pages button:disabled{opacity:.4;cursor:default}
+main .hero-link{padding:0;margin:.2rem 0 1rem}
 </style>
 </head>
 <body>
-<nav class="topnav" aria-label="Pages, in reading order"><a href="index.html"><span class="tn-n">1</span><span class="tn-t">The census</span><span class="tn-s">what is in it, in numbers</span></a><a href="score.html" aria-current="page"><span class="tn-n">2</span><span class="tn-t">The score</span><span class="tn-s">seven levels, and every study</span></a><a href="improve.html"><span class="tn-n">3</span><span class="tn-t">Improvement</span><span class="tn-s">plans to raise the scores</span></a><a href="how-built.html"><span class="tn-n">4</span><span class="tn-t">How it is built</span><span class="tn-s">the search and the weekly update</span></a><a href="how-scored.html"><span class="tn-n">5</span><span class="tn-t">How it is scored</span><span class="tn-s">the flow of studies through scoring</span></a></nav>
+<nav class="topnav" aria-label="Pages, in reading order"><a href="index.html"><span class="tn-n">1</span><span class="tn-t">The census</span><span class="tn-s">what is in it, in numbers</span></a><a href="score.html" aria-current="page"><span class="tn-n">2</span><span class="tn-t">The score</span><span class="tn-s">seven levels, and every study</span></a><a href="improve.html"><span class="tn-n">3</span><span class="tn-t">Improvement</span><span class="tn-s">plans to raise the scores</span></a><a href="opas.html"><span class="tn-n">4</span><span class="tn-t">Open policy analyses</span><span class="tn-s">studies turned into OPAs</span></a></nav>
 <main class="viz">
 <h2 id="scale">The score: seven levels, and where the studies are</h2>
 <div class="col">
   <p>The score answers one question: how far does an outsider get in re-running the study with what its
   authors published? It has seven levels, from 1 to 7, and a score is written as, for example, 4 out of 7. It describes the study as published. Nothing is written
   in place of the authors' code, and the score says nothing about whether the numbers are right.</p>
+<p class="hero-link"><a href="how-scored.html">How it is scored</a>: the intake and the reading of each study, and the flow of studies through scoring.</p>
   <p>Levels 1 to 4 are settled by reading. Levels 5 to 7 are settled by a re-run: an AI agent runs the authors' own
-  code and data and compares the main result with the published one. Scoring, stage 2 of the project, has two steps for each study. An <b>intake</b> checks that a paper exists, and finds and saves the authors' code and data. A <b>reading</b> goes through the study in full; where the code and data can run, a second agent re-runs them. Building an OPA is stage 4. <a href="how-scored.html">How it is scored</a> explains each step.</p>
+  code and data and compares the main result with the published one. Scoring, stage 2 of the project, has two steps for each study. An <b>intake</b> checks that a paper exists, and finds and saves the authors' code and data. A <b>reading</b> goes through the study in full; where the code and data can run, a second agent re-runs them. Building an OPA is stage 4.</p>
 </div>
 <div class="fn-steps">
 <div class="fn-step" id="level-7"><span class="s"><i class="st-sw l7"></i>Level 7</span><span class="w"><b>re-runs from raw data</b>The authors' own code ran from the raw data and gave the main result.<span class="ex">Example: <a href="#table" data-find="Evaluating the Impact of AI on the Labor Market: Current State of Affairs">Evaluating the Impact of AI on the Labor Market: Current State of Affairs</a></span></span><span class="fn-dots" data-level="7"></span><span class="c">4</span></div>
@@ -136,4 +143,5 @@ level stands out more. The same shade marks the level in the chart and in the li
 </main>
 <script src="stand-data.js"></script>
 <script src="score.js"></script>
+<footer class="sitefoot"><nav aria-label="All pages"><ul><li><a href="index.html">The census</a></li><li><a href="score.html" aria-current="page">The score</a></li><li><a href="improve.html">Improvement</a></li><li><a href="opas.html">Open policy analyses</a></li><li><a href="how-built.html">How it is built</a></li><li><a href="how-scored.html">How it is scored</a></li></ul></nav></footer>
 </body></html>

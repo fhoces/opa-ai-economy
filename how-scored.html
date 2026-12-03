@@ -51,7 +51,7 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem;
 </style>
 <link rel="stylesheet" href="stand.css">
 <style>
-.topnav{grid-template-columns:repeat(5,minmax(0,1fr));max-width:60rem;margin-left:auto;margin-right:auto;padding:0 16px}
+.topnav{grid-template-columns:repeat(4,minmax(0,1fr));max-width:60rem;margin-left:auto;margin-right:auto;padding:0 16px}
 @media (max-width:640px){.topnav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hero{max-width:60rem;margin:2.2rem auto 1rem;padding:0 16px}
 .hero h1{font-size:2.1rem;line-height:1.15;margin:0 0 .8rem}
@@ -72,6 +72,11 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem;
 .note{font-size:.88rem;color:var(--muted,#666)}
 .hero-link{max-width:60rem;margin:.2rem auto 1rem;padding:0 16px}
 .hero-link a{color:var(--kept)}
+@media (max-width:640px){table.sar th{white-space:normal}table.sar th button{display:inline;white-space:normal}table.sar th,table.sar td{padding:.5rem .4rem}html table.sar td.sar-sc{min-width:4.5rem}html table.sar td.sar-ver{min-width:3.5rem}}   /* his answer, 2 December 2026: the list fits a phone */
+.sitefoot{max-width:60rem;margin:3rem auto 1.5rem;padding:1rem 16px 0;border-top:1px solid var(--line,#ddd);font-size:.92rem}
+.sitefoot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
+.sitefoot a{color:var(--muted,#555)}
+.sitefoot a[aria-current]{color:var(--ink,#111);font-weight:600;text-decoration:none}
 .fig-score .h1{ font-size: 24px; font-weight: 700; fill: #1c2321; }
 .fig-score .sub{ font-size: 14px; fill: #4a5552; }
 .fig-score .tb{ font-size: 15.5px; font-weight: 700; fill: #1c2321; }
@@ -128,7 +133,7 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem;
 </style>
 </head>
 <body>
-<nav class="topnav" aria-label="Pages, in reading order"><a href="index.html"><span class="tn-n">1</span><span class="tn-t">The census</span><span class="tn-s">what is in it, in numbers</span></a><a href="score.html"><span class="tn-n">2</span><span class="tn-t">The score</span><span class="tn-s">seven levels, and every study</span></a><a href="improve.html"><span class="tn-n">3</span><span class="tn-t">Improvement</span><span class="tn-s">plans to raise the scores</span></a><a href="how-built.html"><span class="tn-n">4</span><span class="tn-t">How it is built</span><span class="tn-s">the search and the weekly update</span></a><a href="how-scored.html" aria-current="page"><span class="tn-n">5</span><span class="tn-t">How it is scored</span><span class="tn-s">the flow of studies through scoring</span></a></nav>
+<nav class="topnav" aria-label="Pages, in reading order"><a href="index.html"><span class="tn-n">1</span><span class="tn-t">The census</span><span class="tn-s">what is in it, in numbers</span></a><a href="score.html"><span class="tn-n">2</span><span class="tn-t">The score</span><span class="tn-s">seven levels, and every study</span></a><a href="improve.html"><span class="tn-n">3</span><span class="tn-t">Improvement</span><span class="tn-s">plans to raise the scores</span></a><a href="opas.html"><span class="tn-n">4</span><span class="tn-t">Open policy analyses</span><span class="tn-s">studies turned into OPAs</span></a></nav>
 <main class="viz">
 <h1>How the scoring is carried out</h1>
 <div class="prose">
@@ -446,4 +451,5 @@ fetched, with its date and checksum; every edit to the authors' files; raw or pr
 <tr><td></td><td>Cost of a study, by step and model.</td><td>cost table</td></tr>
 </table></div>
 </main>
+<footer class="sitefoot"><nav aria-label="All pages"><ul><li><a href="index.html">The census</a></li><li><a href="score.html">The score</a></li><li><a href="improve.html">Improvement</a></li><li><a href="opas.html">Open policy analyses</a></li><li><a href="how-built.html">How it is built</a></li><li><a href="how-scored.html" aria-current="page">How it is scored</a></li></ul></nav></footer>
 </body></html>
