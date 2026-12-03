@@ -8,7 +8,7 @@ VARS.forEach(v=>V[v.key]=v);
 // scoring stage will bring that information back. They stay in the data: the list of studies still reads V.stage.
 const OFF=new Set(["trouble","stage","paper","mat","read"]);  // "read" too, his word of 1 December 2026, night
 if(V.trouble)V.trouble.note="Whether something went wrong getting or reading the paper: a site refused it, the saved copy was a different document, the paper was never obtained, or it was not read in full. A paper read in full counts as no trouble.";
-let rowK="topic", colK="doc", pct=false, cell=null, sortK="id", dir=1, q="";
+let rowK="topic", colK="cited", pct=false, cell=null, sortK="id", dir=1, q="";
 let conds=[], mode="and", VIEW=DATA;   /* filters on other variables: each {k, vals}; VIEW is DATA kept by all (AND) or any (OR) */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
