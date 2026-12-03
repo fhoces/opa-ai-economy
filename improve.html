@@ -73,9 +73,13 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem;
 .hero-link{max-width:60rem;margin:.2rem auto 1rem;padding:0 16px}
 .hero-link a{color:var(--kept)}
 @media (max-width:640px){table.sar th{white-space:normal}table.sar th button{display:inline;white-space:normal}table.sar th,table.sar td{padding:.5rem .4rem}html table.sar td.sar-sc{min-width:4.5rem}html table.sar td.sar-ver{min-width:3.5rem}}   /* his answer, 2 December 2026: the list fits a phone */
-.sitefoot{max-width:60rem;margin:3rem auto 1.5rem;padding:1rem 16px 0;border-top:1px solid var(--line,#ddd);font-size:.92rem}
-.sitefoot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
+.sitefoot{max-width:min(60rem,100vw);box-sizing:border-box;margin:3rem auto 1.5rem;padding:1rem 16px 0;border-top:1px solid var(--line,#ddd);font-size:.92rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.8rem 2rem}
+.sitefoot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem 3.2rem;align-items:flex-start}   /* wide gaps: a how-to link reads as part of the page above it (his note, 3 December) */
+.sitefoot ul ul{display:block;margin:.35rem 0 0;padding-left:.5rem;font-size:.86rem}
+.sitefoot ul ul li::before{content:"↳ ";color:var(--muted,#666)}   /* a square-angle arrow before the how-to link */
 .sitefoot a{color:var(--muted,#555)}
+.sitefoot .madeby{margin:0;font-size:.8rem;color:var(--muted,#666);line-height:1.6}
+@media (min-width:700px){.sitefoot{position:relative}.sitefoot .madeby{position:absolute;right:16px;bottom:0}}   /* on the second row, at the right */
 .sitefoot a[aria-current]{color:var(--ink,#111);font-weight:600;text-decoration:none}
 
 :root{--o-m-left:#002547;--o-m-right:#002b54;--o-d-left:#126f99;--o-d-right:#1582b9;--o-g-top:#fcb415;--o-g-right:#eea616;--o-g-left:#df9617;--g-opa:#1d6b52;--g-rep:#1d6b52;--g-plan:#c98a1b;--g-none:#b5523b;--g-pool:#8fbfa8;--g-other:#b9cfc4;--g-ns:#cfd3d1;--ring:#111}
@@ -133,5 +137,5 @@ not improvable in reproducibility with the materials as they stand). Carrying ou
 <p>One study has been turned into an open policy analysis: see <a href="opas.html">Open policy analyses</a>.</p>
 
 </main>
-<footer class="sitefoot"><nav aria-label="All pages"><ul><li><a href="index.html">The census</a></li><li><a href="score.html">The score</a></li><li><a href="improve.html" aria-current="page">Improvement</a></li><li><a href="opas.html">Open policy analyses</a></li><li><a href="how-built.html">How it is built</a></li><li><a href="how-scored.html">How it is scored</a></li></ul></nav></footer>
+<footer class="sitefoot"><nav aria-label="All pages"><ul><li><a href="index.html">The census</a><ul><li><a href="how-built.html">How it is built</a></li></ul></li><li><a href="score.html">The score</a><ul><li><a href="how-scored.html">How it is scored</a></li></ul></li><li><a href="improve.html" aria-current="page">Improvement</a></li><li><a href="opas.html">Open policy analyses</a></li></ul></nav><p class="madeby">Made by <a href="https://fhoces.github.io/" target="_blank" rel="noopener">Fernando Hoces de la Guardia</a></p></footer>
 </body></html>
