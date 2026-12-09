@@ -101,7 +101,7 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem;
 <p class="q">Want to know what academics, policy researchers and practitioners say about the role of artificial intelligence in the US economy?</p>
 <p class="q">How reproducible are those studies? Can their reproducibility be improved?</p>
 </header>
-<p class="hero-link"><a href="how-built.html">How it is built</a>: the search for studies, and the weekly update that keeps the census current.</p>
+<p class="hero-link"><a href="how-built.html">How it is built</a>: the search for studies, and the monthly update that keeps the census current.</p>
 <section class="bignums" aria-label="The census in five numbers"><div class="bn"><b>1768</b><span>studies in the census</span></div><div class="bn"><b>213</b><span>scored so far</span></div><div class="bn"><b>17</b><span>re-run and matched (levels 6 and 7)</span></div><div class="bn"><b>1</b><span>turned into an open policy analysis</span></div><div class="bn"><b>…</b><span>added last week (placeholder: from the first weekly run, 30 November)</span></div></section>
 <p class="hero-link">New here? <a href="https://fhoces.github.io/one-study-to-the-field/" target="_blank" rel="noopener noreferrer">A short animation</a> shows the idea, from one open study to the whole field.</p>
 
@@ -175,7 +175,7 @@ f.addEventListener("submit",function(e){e.preventDefault();
   if(!F.action||document.getElementById("missed-hp").value)return;
   var v=t.value.trim(); if(v.length<8){m.textContent="Please enter a full reference.";return;}
   var d=new FormData(); d.append(F.entry,v); b.disabled=true; m.textContent="Sending...";
-  fetch(F.action,{method:"POST",mode:"no-cors",body:d}).then(function(){t.value="";m.textContent="Thank you. We will look at it this week.";})
+  fetch(F.action,{method:"POST",mode:"no-cors",body:d}).then(function(){t.value="";m.textContent="Thank you. We will look at it at the next monthly update.";})
   .catch(function(){m.textContent="It did not send. Please try again later.";}).finally(function(){b.disabled=false;});
 });
 })();</script>
