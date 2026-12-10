@@ -50,7 +50,7 @@ table.sar.h2 tr>:nth-child(2){display:none}table.sar.h3 tr>:nth-child(3){display
 table.sar td.sar-n{text-align:right;font-variant-numeric:tabular-nums}
 table.sar td.sar-t{width:22rem;max-width:22rem}table.sar td.sar-t a.sar-ttl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:break-word}table.sar td.sar-t a.sar-ttl+br{display:none}table.sar td.sar-t .sar-tag{margin-top:.3rem}
 table.sar td.sar-st{min-width:11rem}
-table.sar td.sar-sc{min-width:8rem;font-weight:600}table.sar td.sar-none{color:var(--muted);font-weight:400}
+table.sar td.sar-sc{min-width:8rem;font-weight:600}table.sar td.sar-up{min-width:7rem;font-weight:600}.sar-saved{font-size:.85rem;margin:.4rem 0;display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}.sar-saved input{font:inherit;padding:.15rem .4rem;border:1px solid var(--line);border-radius:4px}.sar-sv-note{color:var(--muted);font-size:.78rem}table.sar td.sar-none{color:var(--muted);font-weight:400}
 .sar-why{font-weight:400;font-size:.8rem;color:var(--muted)}
 .sar-tag{display:inline-block;margin:.25rem .3rem 0 0;padding:0 .45rem;border-radius:4px;font-size:.75rem;color:var(--muted);border:1px solid var(--line)}
 .sar-empty{padding:1.2rem;text-align:center;color:var(--muted);font-family:var(--display)}

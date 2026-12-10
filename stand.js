@@ -55,7 +55,7 @@ function cmp(a,b){const x=sortK==="chk"?RANK[a.chk]:a[sortK],y=sortK==="chk"?RAN
 function drawList(){
  const t=q.trim().toLowerCase();
  const rows=VIEW.filter(r=>(!cell||((cell[0]<0||r[rowK]===cell[0])&&(cell[1]<0||r[colK]===cell[1])))&&(!t||(r.title+" "+r.who+" "+V.stage.values[r.stage]+" "+V.topic.values[r.topic]+" "+V.final.values[r.final]+" "+r.fnote+" "+r.tags.join(" ")+" "+r.id).toLowerCase().includes(t))).sort(cmp);
- $("#sar-body").innerHTML=rows.map(r=>"<tr><td class=\"sar-t\"><a class=\"sar-ttl\" href=\""+esc(safe(r.link))+"\" target=\"_blank\" rel=\"noopener noreferrer\" title=\""+esc(r.title)+"\">"+esc(r.title)+"</a>"+(r.topic<V.topic.values.length-1?"<br><span class=\"sar-tag\">"+esc(V.topic.values[r.topic])+"</span>":"")+"</td><td class=\"sar-who sar-hide\">"+esc(r.who)+"</td><td class=\"sar-n\">"+r.n+"</td><td class=\"sar-st\">"+esc(V.stage.values[r.stage])+"<br>"+r.tags.map(x=>"<span class=\"sar-tag\">"+esc(x)+"</span>").join("")+"</td><td class=\"sar-sc"+(r.final===8?" sar-none":"")+"\">"+(r.final===8?"":"<i class=\"sar-stp l"+levelOf(r)+"\"></i>")+esc(V.final.values[r.final].replace(/^Level (.+) of 7$/,"$1"))+(r.fnote?" <button type=\"button\" class=\"sar-more\" aria-expanded=\"false\">more</button><br><span class=\"sar-why\" hidden>"+esc(r.fnote)+"</span>":"")+"</td><td class=\"sar-ver"+(r.chk?"":" sar-none")+"\">"+(r.chk?"<b>"+r.chk+"</b> "+esc(CHK[r.chk]):"")+"</td>"+EXTRA.filter(e=>SHOW.has(e[0])).map(e=>"<td class=\"sar-x sar-"+e[0]+"\">"+esc(xval(r,e[0]))+"</td>").join("")+"</tr>").join("");
+ $("#sar-body").innerHTML=rows.map(r=>"<tr><td class=\"sar-t\"><a class=\"sar-ttl\" href=\""+esc(safe(r.link))+"\" target=\"_blank\" rel=\"noopener noreferrer\" title=\""+esc(r.title)+"\">"+esc(r.title)+"</a>"+(r.topic<V.topic.values.length-1?"<br><span class=\"sar-tag\">"+esc(V.topic.values[r.topic])+"</span>":"")+"</td><td class=\"sar-who sar-hide\">"+esc(r.who)+"</td><td class=\"sar-n\">"+r.n+"</td><td class=\"sar-st\">"+esc(V.stage.values[r.stage])+"<br>"+r.tags.map(x=>"<span class=\"sar-tag\">"+esc(x)+"</span>").join("")+"</td><td class=\"sar-sc"+(r.final===8?" sar-none":"")+"\">"+(r.final===8?"":"<i class=\"sar-stp l"+levelOf(r)+"\"></i>")+esc(V.final.values[r.final].replace(/^Level (.+) of 7$/,"$1"))+(r.fnote?" <button type=\"button\" class=\"sar-more\" aria-expanded=\"false\">more</button><br><span class=\"sar-why\" hidden>"+esc(r.fnote)+"</span>":"")+"</td><td class=\"sar-up"+(r.up?"":" sar-none")+"\">"+(r.up?"<i class=\"sar-stp l"+r.up+"\"></i>"+r.up+(r.upm?"<br><span class=\"sar-tag\">"+esc(r.upm)+"</span>":""):"")+"</td><td class=\"sar-ver"+(r.chk?"":" sar-none")+"\">"+(r.chk?"<b>"+r.chk+"</b> "+esc(CHK[r.chk]):"")+"</td>"+EXTRA.filter(e=>SHOW.has(e[0])).map(e=>"<td class=\"sar-x sar-"+e[0]+"\">"+esc(xval(r,e[0]))+"</td>").join("")+"</tr>").join("");
  $("#sar-empty").hidden=rows.length>0;
  let what="";
  if(cell&&(cell[0]>=0||cell[1]>=0))what=" · "+[cell[0]>=0?V[rowK].values[cell[0]]:null,cell[1]>=0?V[colK].values[cell[1]]:null].filter(Boolean).join(" · ");
@@ -148,6 +148,25 @@ $("#sar-q").addEventListener("input",e=>{q=e.target.value;drawList();});
 $("#sar-cols").addEventListener("change",e=>{const c=e.target.closest("input[data-c]");if(!c)return;if(c.checked)SHOW.add(c.dataset.c);else{SHOW.delete(c.dataset.c);if(sortK===c.dataset.c){sortK="id";dir=1;}}drawHead();drawList();});
 $("#sar-body").addEventListener("click",e=>{const b=e.target.closest("button.sar-more");if(!b)return;const w=b.parentNode.querySelector(".sar-why");const open=w.hidden;w.hidden=!open;b.setAttribute("aria-expanded",open);b.textContent=open?"less":"more";});
 $("#sar-clear").addEventListener("click",()=>{cell=null;q="";$("#sar-q").value="";draw();});
+/* saved filters of the list, under a tag, in this browser only (his ask, 2026-12-09) */
+(function(){const KEY="sar-filters";let F=[];try{F=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(F))F=[];}catch(e){F=[];}
+ const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(F));return true;}catch(e){return false;}};
+ const render=()=>{$("#sar-sv-list").innerHTML=F.length?F.map((f,i)=>"<button type=\"button\" class=\"sar-chip saved\" data-f=\""+i+"\" title=\"Apply the saved filter "+esc(f.tag)+"\">"+esc(f.tag)+"<span class=\"x\" data-fdel=\""+i+"\" role=\"button\" aria-label=\"Delete the saved filter "+esc(f.tag)+"\">×</span></button>").join(""):"<span class=\"sar-none\">none yet</span>";};
+ const apply=f=>{scope=f.scope==="all"?"all":"clean";DATA=scope==="clean"?ALL.filter(r=>r.trouble===0):ALL;mode=f.mode==="or"?"or":"and";
+  conds=(f.conds||[]).filter(c=>V[c.k]).map(c=>({k:c.k,vals:new Set((c.vals||[]).filter(i=>i>=0&&i<V[c.k].values.length))}));
+  if(V[f.rowK]&&V[f.colK]){rowK=f.rowK;colK=f.colK;}cell=Array.isArray(f.cell)?f.cell:null;
+  q=String(f.q||"");$("#sar-q").value=q;sortK=f.sortK||"id";dir=f.dir===-1?-1:1;
+  SHOW.clear();(f.show||[]).forEach(k=>{if(EXTRA.some(e=>e[0]===k))SHOW.add(k);});
+  document.querySelectorAll("#sar-cols input[data-c]").forEach(c=>{c.checked=SHOW.has(c.dataset.c);});
+  drawHead();draw();};
+ $("#sar-sv-btn").addEventListener("click",()=>{const tag=$("#sar-sv-name").value.trim().slice(0,40),msg=$("#sar-sv-msg");
+  if(!tag){msg.textContent="Type a tag first.";return;}
+  const f={tag,scope,mode,conds:active().map(c=>({k:c.k,vals:[...c.vals]})),rowK,colK,cell,q,sortK,dir,show:[...SHOW]};
+  const i=F.findIndex(x=>x.tag===tag);if(i>=0)F[i]=f;else F.push(f);
+  msg.textContent=store()?(i>=0?"Replaced.":"Saved."):"Could not save in this browser.";$("#sar-sv-name").value="";render();});
+ $("#sar-sv-list").addEventListener("click",e=>{const d=e.target.closest("[data-fdel]");if(d){e.stopPropagation();F.splice(+d.dataset.fdel,1);store();render();$("#sar-sv-msg").textContent="Deleted.";return;}
+  const b=e.target.closest("button[data-f]");if(!b)return;const f=F[+b.dataset.f];if(f){apply(f);$("#sar-sv-msg").textContent="";}});
+ render();})();
 draw();
 /* the figure "the scale and where the analyses are": one dot per analysis, drawn into the row of its level */
 document.querySelectorAll(".fn-dots[data-level]").forEach(box=>{const lv=+box.dataset.level;
