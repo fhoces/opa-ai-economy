@@ -75,9 +75,15 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem;
 .trend .tb{fill:var(--accent,#3a6ea5)}
 .trend .gl{stroke:var(--line,#ddd);stroke-width:1}
 .trend .ax{font-size:11px;fill:var(--muted,#666)}
+.trend{cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none}.trend .tb.off{opacity:.25}
+.trend .tw-win{fill:var(--accent,#3a6ea5);fill-opacity:.12;stroke:var(--accent,#3a6ea5);stroke-width:1;cursor:grab}
+.trend .tw-h{fill:var(--accent,#3a6ea5);fill-opacity:.55;cursor:ew-resize}
+.tw-ctl{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;font-family:var(--display);font-size:.9rem;margin:.2rem 0 .4rem}
+.tw-ctl button{font:inherit;padding:.2rem .8rem;border-radius:999px;border:1px solid var(--line,#ccc);background:transparent;color:var(--ink);cursor:pointer}
+.tbar{position:relative}.tbar i.tsel{position:absolute;left:0;top:0;background:#2a6fdb}.tw-on .tbar i:not(.tsel){opacity:.3}
 .tp{display:grid;grid-template-columns:minmax(0,16rem) 1fr 3rem;gap:8px;align-items:center;font-size:.92rem;margin:3px 0}
 .tbar{background:transparent}.tbar i{display:block;height:12px;background:var(--accent,#3a6ea5);border-radius:2px}
-.tn{text-align:right}
+.tn{text-align:right;white-space:nowrap}.tw-on .tp{grid-template-columns:minmax(0,16rem) 1fr 5.5rem}
 .ph{border:2px dashed var(--line,#bbb);border-radius:8px;padding:28px;text-align:center;color:var(--muted,#666)}
 .note{font-size:.88rem;color:var(--muted,#666)}
 .hero-link{max-width:60rem;margin:.2rem auto 1rem;padding:0 16px}

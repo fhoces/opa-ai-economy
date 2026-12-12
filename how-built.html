@@ -75,9 +75,15 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem;
 .trend .tb{fill:var(--accent,#3a6ea5)}
 .trend .gl{stroke:var(--line,#ddd);stroke-width:1}
 .trend .ax{font-size:11px;fill:var(--muted,#666)}
+.trend{cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none}.trend .tb.off{opacity:.25}
+.trend .tw-win{fill:var(--accent,#3a6ea5);fill-opacity:.12;stroke:var(--accent,#3a6ea5);stroke-width:1;cursor:grab}
+.trend .tw-h{fill:var(--accent,#3a6ea5);fill-opacity:.55;cursor:ew-resize}
+.tw-ctl{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;font-family:var(--display);font-size:.9rem;margin:.2rem 0 .4rem}
+.tw-ctl button{font:inherit;padding:.2rem .8rem;border-radius:999px;border:1px solid var(--line,#ccc);background:transparent;color:var(--ink);cursor:pointer}
+.tbar{position:relative}.tbar i.tsel{position:absolute;left:0;top:0;background:#2a6fdb}.tw-on .tbar i:not(.tsel){opacity:.3}
 .tp{display:grid;grid-template-columns:minmax(0,16rem) 1fr 3rem;gap:8px;align-items:center;font-size:.92rem;margin:3px 0}
 .tbar{background:transparent}.tbar i{display:block;height:12px;background:var(--accent,#3a6ea5);border-radius:2px}
-.tn{text-align:right}
+.tn{text-align:right;white-space:nowrap}.tw-on .tp{grid-template-columns:minmax(0,16rem) 1fr 5.5rem}
 .ph{border:2px dashed var(--line,#bbb);border-radius:8px;padding:28px;text-align:center;color:var(--muted,#666)}
 .note{font-size:.88rem;color:var(--muted,#666)}
 .hero-link{max-width:60rem;margin:.2rem auto 1rem;padding:0 16px}
@@ -368,7 +374,7 @@ by census studies, green for what is in the census, grey for the rest.</p>
   <text class="stg" x="40" y="684">WHAT COUNTS AS NEW</text>
   <text class="t" x="40" y="706">A study is new the first time the census sees it, whatever its date.</text>
   <text class="t" x="40" y="724">Its year and its country do not keep it out.</text>
-  <text class="stg" x="40" y="752">THE BUILD TO DATE, COUNTED ON 11 DECEMBER 2026</text>
+  <text class="stg" x="40" y="752">THE BUILD TO DATE, COUNTED ON 12 DECEMBER 2026</text>
   <text class="ts" x="40" y="772">every document recorded, counted once; the full flow is below</text>
   <text class="num" x="40" y="798">9,111</text><text class="ts" x="40" y="812">recorded</text>
   <text class="num" x="140" y="798">8,993</text><text class="ts" x="140" y="812">not duplicates</text>
@@ -413,7 +419,7 @@ round after another, until a round brings no new work.</p>
   <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
     <path d="M0,0 L10,5 L0,10 z" fill="#4a5552"/></marker></defs>
   <text class="h1" x="24" y="40">The census of AI and the US economy: every document, from found to included</text>
-  <text class="sub" x="24" y="62">Everything built until 11 Dec. 2026: 9,111 documents, each counted once by script. Layout after the PRISMA 2020 flow diagram.</text>
+  <text class="sub" x="24" y="62">Everything built until 12 Dec. 2026: 9,111 documents, each counted once by script. Layout after the PRISMA 2020 flow diagram.</text>
     <text class="lane s1" x="24" y="92">THE SEARCHES AND SOURCES</text>
   <rect class="box s1" x="24" y="108" width="230" height="66" rx="6"/>
   <text class="tb" x="34" y="127">Found: 2,926</text>
@@ -526,7 +532,7 @@ round after another, until a round brings no new work.</p>
   <text class="ts" x="24" y="784">Automation in general, robots only, or no estimate: cited by 2 or more census studies. A cited work is followed once 2 census studies cite it. Country and year do not count.</text>
 </svg></div>
 <p class="figcap">Every document the census has recorded, counted once, in the box where it stopped: 9,111
-documents, of which 1,777 are in the census. Counted by script on 11 December 2026. The layout follows the
+documents, of which 1,777 are in the census. Counted by script on 12 December 2026. The layout follows the
 PRISMA 2020 flow diagram used for systematic reviews.</p>
 <div class="prose">
 <p>How to read it. The left column starts from what the searches and sources found. The

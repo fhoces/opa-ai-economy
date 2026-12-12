@@ -75,9 +75,15 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem;
 .trend .tb{fill:var(--accent,#3a6ea5)}
 .trend .gl{stroke:var(--line,#ddd);stroke-width:1}
 .trend .ax{font-size:11px;fill:var(--muted,#666)}
+.trend{cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none}.trend .tb.off{opacity:.25}
+.trend .tw-win{fill:var(--accent,#3a6ea5);fill-opacity:.12;stroke:var(--accent,#3a6ea5);stroke-width:1;cursor:grab}
+.trend .tw-h{fill:var(--accent,#3a6ea5);fill-opacity:.55;cursor:ew-resize}
+.tw-ctl{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;font-family:var(--display);font-size:.9rem;margin:.2rem 0 .4rem}
+.tw-ctl button{font:inherit;padding:.2rem .8rem;border-radius:999px;border:1px solid var(--line,#ccc);background:transparent;color:var(--ink);cursor:pointer}
+.tbar{position:relative}.tbar i.tsel{position:absolute;left:0;top:0;background:#2a6fdb}.tw-on .tbar i:not(.tsel){opacity:.3}
 .tp{display:grid;grid-template-columns:minmax(0,16rem) 1fr 3rem;gap:8px;align-items:center;font-size:.92rem;margin:3px 0}
 .tbar{background:transparent}.tbar i{display:block;height:12px;background:var(--accent,#3a6ea5);border-radius:2px}
-.tn{text-align:right}
+.tn{text-align:right;white-space:nowrap}.tw-on .tp{grid-template-columns:minmax(0,16rem) 1fr 5.5rem}
 .ph{border:2px dashed var(--line,#bbb);border-radius:8px;padding:28px;text-align:center;color:var(--muted,#666)}
 .note{font-size:.88rem;color:var(--muted,#666)}
 .hero-link{max-width:60rem;margin:.2rem auto 1rem;padding:0 16px}
@@ -229,7 +235,7 @@ the authors' files, lists what each one holds, and traces the main output to the
 run anything. A study with nothing that can run as published gets a level from 1 to 4 here.</p>
 <p><b>Which models, and since when.</b> Since 2 December 2026, a new study is scored with the first prompt on Opus
 and the reading on Sonnet. The Sonnet agent can ask an Opus agent for a second opinion before it settles a level.
-The 220 scores made before that mostly used a Sonnet first prompt and an Opus
+The 241 scores made before that mostly used a Sonnet first prompt and an Opus
 reading (about 30 of the earliest readings used Fable). The choice follows a test of cheaper ways to score, described
 in <a href="#note3">Note 3</a>.</p>
 <p><b>Running.</b> When the authors published code and data, and the code needs no paid software, a further agent
@@ -271,8 +277,8 @@ that order, and shows where each one stands on 11 December 2026.</p>
 <path class="ar" d="M182.66666666666666,226 V242"/>
 <rect class="box s2" x="24.0" y="242" width="317.3333333333333" height="70" rx="6"/>
 <text class="tb" x="36.0" y="263">Cited by 10 or more: 200</text>
-<text class="ts" x="36.0" y="282">on the triage list: 169</text>
-<text class="ts" x="36.0" y="299">not on the list yet: 31</text>
+<text class="ts" x="36.0" y="282">on the triage list: 200</text>
+<text class="ts" x="36.0" y="299">not on the list yet: 0</text>
 <path class="ar" d="M528.0,226 V242"/>
 <rect class="box s2" x="369.3333333333333" y="242" width="317.3333333333333" height="70" rx="6"/>
 <text class="tb" x="381.3333333333333" y="263">Cited by 5 to 9: 120</text>
@@ -290,17 +296,17 @@ that order, and shows where each one stands on 11 December 2026.</p>
 <path class="ln" d="M182.66666666666666,324 H873.3333333333333"/>
 <path class="ar" d="M528.0,324 V370"/>
 <rect class="box s1" x="378.0" y="370" width="300" height="70" rx="6"/>
-<text class="tb" x="390.0" y="391">On the triage list: 231</text>
-<text class="ts" x="390.0" y="410">169 + 33 + 29, one band after the other</text>
+<text class="tb" x="390.0" y="391">On the triage list: 262</text>
+<text class="ts" x="390.0" y="410">200 + 33 + 29, one band after the other</text>
 <text class="ts" x="390.0" y="427">what the reading writes: note 1</text>
 <path class="ar" d="M378.0,405 H314"/>
 <rect class="box " x="24" y="370" width="290" height="70" rx="6"/>
-<text class="tb" x="36" y="391">Not scored: 11</text>
-<text class="ts" x="36" y="410">essays with no number of their own: 11</text>
-<text class="ts" x="36" y="427">on hold: 0</text>
+<text class="tb" x="36" y="391">Not scored: 21</text>
+<text class="ts" x="36" y="410">essays with no number of their own: 13</text>
+<text class="ts" x="36" y="427">on hold: 8</text>
 <path class="ar" d="M678.0,405 H706.0"/>
 <rect class="box s1" x="706.0" y="370" width="326.0" height="70" rx="6"/>
-<text class="tb" x="718.0" y="391">Scored: 220</text>
+<text class="tb" x="718.0" y="391">Scored: 241</text>
 <text class="ts" x="718.0" y="410">each sorted by what its authors</text>
 <text class="ts" x="718.0" y="427">published (step 4)</text>
 <text class="lane s2" x="24" y="470">STEP 4 · WHAT THE AUTHORS PUBLISHED (NOTHING IS RUN)</text>
@@ -308,16 +314,16 @@ that order, and shows where each one stands on 11 December 2026.</p>
 <path class="ln" d="M144.0,482 H912.0"/>
 <path class="ar" d="M144.0,482 V498"/>
 <rect class="box s2" x="24.0" y="498" width="240.0" height="74" rx="6"/>
-<text class="tb" x="36.0" y="519">No code or data: 120</text>
+<text class="tb" x="36.0" y="519">No code or data: 136</text>
 <text class="ts" x="36.0" y="539">nothing to run</text>
 <path class="ar" d="M400.0,482 V498"/>
 <rect class="box s2" x="280.0" y="498" width="240.0" height="74" rx="6"/>
-<text class="tb" x="292.0" y="519">Data or results, no code: 38</text>
+<text class="tb" x="292.0" y="519">Data or results, no code: 40</text>
 <text class="ts" x="292.0" y="539">nothing to run</text>
 <path class="ar" d="M656.0,482 V498"/>
 <rect class="box s2" x="536.0" y="498" width="240.0" height="74" rx="6"/>
 <text class="tb" x="548.0" y="519">Code, data private</text>
-<text class="tb" x="548.0" y="537">or missing: 21</text>
+<text class="tb" x="548.0" y="537">or missing: 24</text>
 <text class="ts" x="548.0" y="557">cannot be run as published</text>
 <path class="ar" d="M912.0,482 V498"/>
 <rect class="box s2" x="792.0" y="498" width="240.0" height="74" rx="6"/>
@@ -331,28 +337,28 @@ that order, and shows where each one stands on 11 December 2026.</p>
 <rect class="box in" x="24.0" y="630" width="240.0" height="126" rx="6"/>
 <text class="tb w" x="36.0" y="651">Scored by reading</text>
 <text class="ts w2" x="36.0" y="670">level 2: 2</text>
-<text class="ts w2" x="36.0" y="687">level 3: 118</text>
+<text class="ts w2" x="36.0" y="687">level 3: 134</text>
 <text class="ts w2" x="36.0" y="704"></text>
-<text class="ts w2" x="36.0" y="721">cost a study 5.59 dollars</text>
+<text class="ts w2" x="36.0" y="721">cost a study 5.34 dollars</text>
 <rect class="box in" x="280.0" y="630" width="240.0" height="126" rx="6"/>
 <text class="tb w" x="292.0" y="651">Scored by reading</text>
-<text class="ts w2" x="292.0" y="670">level 4: 38</text>
+<text class="ts w2" x="292.0" y="670">level 4: 40</text>
 <text class="ts w2" x="292.0" y="687"></text>
 <text class="ts w2" x="292.0" y="704"></text>
-<text class="ts w2" x="292.0" y="721">cost a study 5.70 dollars</text>
+<text class="ts w2" x="292.0" y="721">cost a study 5.66 dollars</text>
 <rect class="box in" x="536.0" y="630" width="240.0" height="126" rx="6"/>
 <text class="tb w" x="548.0" y="651">Scored by reading</text>
-<text class="ts w2" x="548.0" y="670">level 4: 21</text>
+<text class="ts w2" x="548.0" y="670">level 4: 24</text>
 <text class="ts w2" x="548.0" y="687"></text>
 <text class="ts w2" x="548.0" y="704"></text>
-<text class="ts w2" x="548.0" y="721">cost a study 6.24 dollars</text>
+<text class="ts w2" x="548.0" y="721">cost a study 6.20 dollars</text>
 <rect class="box in" x="792.0" y="630" width="240.0" height="126" rx="6"/>
 <text class="tb w" x="804.0" y="651">Run by a second agent: 20</text>
 <text class="ts w2" x="804.0" y="670">level 5: 1, level 6: 14, level 7: 5</text>
 <text class="ts w2" x="804.0" y="687">paid software, level 4: 21</text>
 <text class="ts w2" x="804.0" y="704"></text>
 <text class="ts w2" x="804.0" y="721">cost a study 14.56; the 21: 7.71</text>
-<text class="foot" x="24" y="786">Checks: 217 at check D (one agent), 3 at check C (a second agent, in its own session, reached the same main output and level).</text>
+<text class="foot" x="24" y="786">Checks: 238 at check D (one agent), 3 at check C (a second agent, in its own session, reached the same main output and level).</text>
 <text class="foot" x="24" y="804">Cost a study: what the AI agents used, the reading and the run together. One of the 21 studies that need paid software had a run tried in a free program</text>
 <text class="foot" x="24" y="822">(10.45 dollars, stopped at install). One study, scored from an OPA built before the list, has no scoring cost and is left out of the averages.</text>
 </svg></div>
