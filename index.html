@@ -52,6 +52,10 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem;
 <link rel="stylesheet" href="stand.css">
 <script>(function(){var m=/^#(score|improve|opas|how-built|how-scored)(?:\/([A-Za-z0-9_-]+))?$/.exec(location.hash);if(m)location.replace(m[1]+".html"+(m[2]?"#"+m[2]:""));})();</script>
 <style>
+#sar-pages{display:flex;flex-wrap:wrap;gap:.3rem;margin:.7rem 0}
+#sar-pages button{font:inherit;font-size:.88rem;min-width:2.2rem;padding:.3rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+#sar-pages button[aria-current]{background:var(--ink);color:var(--bg)}
+#sar-pages button:disabled{opacity:.4;cursor:default}
 .missed{border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.4rem;background:var(--surface);margin-top:2rem}
 .missed .missed-h{font-family:var(--display);font-size:1.5rem;font-weight:700;margin:0 0 .4rem;color:var(--ink)}
 .missed p{margin:0 0 .8rem}
@@ -177,6 +181,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")clear();});}
 <th><button data-k="up">Updated score <span></span></button></th>
 <th><button data-k="chk">Check <span></span></button></th>
 </tr></thead><tbody id="sar-body"></tbody></table><div class="sar-empty" id="sar-empty" hidden>No studies match.</div></div>
+<nav id="sar-pages" aria-label="Pages of the list"></nav>
 </div>
 </section>
 <section class="viz missed" id="missed">
