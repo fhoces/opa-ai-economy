@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Where the Studies Stand</title>
+<title>The score | Where the Studies Stand</title>
+<meta name="description" content="The scale from 1 to 7 of how far an outsider gets in re-running a study, and the 321 studies scored so far out of 1,666.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Where the Studies Stand">
+<meta property="og:title" content="The score | Where the Studies Stand">
+<meta property="og:description" content="The scale from 1 to 7 of how far an outsider gets in re-running a study, and the 321 studies scored so far out of 1,666.">
+<meta property="og:url" content="https://fhoces.github.io/opa-ai-economy/score.html">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
 :root {
@@ -55,6 +62,7 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem;
 #sar-pages button{font:inherit;font-size:.88rem;min-width:2.2rem;padding:.3rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
 #sar-pages button[aria-current]{background:var(--ink);color:var(--bg)}
 #sar-pages button:disabled{opacity:.4;cursor:default}
+.viz.missed{padding:1.2rem 1.4rem}   /* .viz, further down, took the space at the top and bottom away */
 .missed{border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.4rem;background:var(--surface);margin-top:2rem}
 .missed .missed-h{font-family:var(--display);font-size:1.5rem;font-weight:700;margin:0 0 .4rem;color:var(--ink)}
 .missed p{margin:0 0 .8rem}
@@ -72,6 +80,13 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem;
 .hero p.q{font-size:1.15rem;margin:.3rem 0}
 .bignums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:60rem;margin:1.4rem auto;padding:0 16px}
 .bn{border:1px solid var(--line,#ccc);border-radius:8px;padding:12px 14px}
+a.bn{display:block;color:inherit;text-decoration:none}a.bn:hover{border-color:var(--ink)}a.bn:focus-visible{outline:2px solid var(--kept);outline-offset:2px}
+.bn span{display:block;line-height:1.4;margin-top:.3rem}.bn i,.bn em{font-style:normal}.bn .bw,.tw-on .bn .bo{display:none}.tw-on .bn .bw{display:inline}
+.bignums .bn .go{color:var(--kept);text-decoration:underline}   /* a sign that the tile is a link, on a phone too (21 December 2026) */
+.hero p.about{margin:.8rem 0 0}
+table.sar th:nth-child(3){white-space:normal;min-width:5.5rem}   /* "Cited by census studies" on more than one line */
+table.sar td.sar-ver{min-width:9rem}
+@media (max-width:640px){table.sar th:nth-child(3){min-width:4rem}.sar-ver .ver-w{display:none}}   /* a phone shows the letter; the note above the list says what it means */
 .bn b{display:block;font-size:2rem;line-height:1.1}
 .bn span{font-size:.9rem;color:var(--muted,#666)}
 .bn b small{font-size:.9rem;font-weight:400;color:var(--muted,#666)}
@@ -113,8 +128,11 @@ table.st thead th{position:sticky;top:0;background:var(--bg);z-index:1;text-alig
 table.st thead th button{all:unset;cursor:pointer;font-weight:600}
 table.st{table-layout:fixed}
 table.st td{padding:.45rem .6rem;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-table.st thead th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-table.st th.c-title{width:34%}table.st th.c-n,table.st th.c-yr{width:5.5rem}table.st th.c-final{width:10rem}table.st th.c-chk{width:4.2rem}
+table.st thead th{white-space:normal;overflow:hidden;vertical-align:bottom}   /* long column names on more than one line (21 December 2026) */
+/* 21 December 2026: every column has a width and the title takes the rest; with more columns ticked the table grows past its
+   box, which scrolls (--st-n is the number of columns shown, set by score.js). On a phone the title wraps. */
+table.st{min-width:calc(50.7rem + (var(--st-n,6) - 6)*8.5rem)}
+table.st thead th{width:8.5rem}table.st thead th.c-title{width:auto}table.st thead th.c-n,table.st thead th.c-yr{width:5.5rem}table.st thead th.c-final{width:10rem}table.st thead th.c-chk{width:4.2rem}
 table.st td a{color:var(--kept);text-decoration:none}table.st td a:hover{text-decoration:underline}
 table.st td.st-n,table.st td.st-plc,table.st td.st-usd{text-align:right;font-variant-numeric:tabular-nums}
 #st-count{font-size:.88rem;color:var(--muted);margin:.4rem 0}
@@ -122,43 +140,47 @@ table.st td.st-n,table.st td.st-plc,table.st td.st-usd{text-align:right;font-var
 #st-pages button{font:inherit;font-size:.88rem;min-width:2.2rem;padding:.3rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
 #st-pages button[aria-current]{background:var(--ink);color:var(--bg)}
 #st-pages button:disabled{opacity:.4;cursor:default}
+@media (max-width:640px){table.st{min-width:calc(22rem + (var(--st-n,4) - 4)*7rem)}
+table.st thead th{width:7rem}table.st th,table.st thead th{padding:.5rem .35rem}table.st td{padding:.45rem .35rem}
+table.st thead th.c-n{width:3.9rem}table.st thead th.c-final{width:4.6rem}table.st thead th.c-chk{width:3.4rem}
+table.st td.st-title,table.st td.st-final{white-space:normal;overflow-wrap:break-word}}
 main .hero-link{padding:0;margin:.2rem 0 1rem}
+.fn-step .c{white-space:nowrap}@media (min-width:641px){.fn-step{grid-template-columns:5.2rem 17rem minmax(0,1fr) 2.8rem}}@media (max-width:640px){.fn-step{grid-template-columns:minmax(0,1fr) 2.8rem}}   /* room for "1,345" */
 </style>
 </head>
 <body>
 <nav class="topnav" aria-label="Pages, in reading order"><span class="tn-site">Studies regarding AI and the economy</span><a href="index.html"><span class="tn-n">1</span><span class="tn-t">How many?</span><span class="tn-s">The census</span></a><a href="score.html" aria-current="page"><span class="tn-n">2</span><span class="tn-t">How reproducible?</span><span class="tn-s">The score</span></a><a href="improve.html"><span class="tn-n">3</span><span class="tn-t">Can we improve them?</span><span class="tn-s">Improvement</span></a><a href="opas.html"><span class="tn-n">4</span><span class="tn-t">Radically transparent?</span><span class="tn-s">Open policy analyses</span></a></nav>
 <main class="viz">
-<h2 id="scale">The score: seven levels, and where the studies are</h2>
+<h1 id="scale">The score: seven levels, and where the studies are</h1>
 <div class="col">
   <p>The score answers one question: how far does an outsider get in re-running the study with what its
   authors published? It has seven levels, from 1 to 7, and a score is written as, for example, 4 out of 7. It describes the study as published. Nothing is written
   in place of the authors' code, and the score says nothing about whether the numbers are right.</p>
-<p class="hero-link"><a href="how-scored.html">How it is scored</a>: the intake and the reading of each study, and the flow of studies through scoring.</p>
-  <p>Levels 1 to 4 are settled by reading. Levels 5 to 7 are settled by a re-run: an AI agent runs the authors' own
-  code and data and compares the main result with the published one. Scoring, stage 2 of the project, has two steps for each study. An <b>intake</b> checks that a paper exists, and finds and saves the authors' code and data. A <b>reading</b> goes through the study in full; where the code and data can run, a second agent re-runs them. Building an OPA is stage 4.</p>
+<p class="hero-link"><a href="how-scored.html">How it is scored</a> explains each step, and shows how many studies have reached it.</p>
+  <p>Scores of 1 to 4 come from reading the study and its files. Scores of 5 to 7 come from a re-run: an AI agent runs the authors' own code and data and compares the main result with the published one. A result within 4 percent of the published one counts as a match.</p>
 </div>
 <div class="fn-steps">
-<div class="fn-step" id="level-7"><span class="s"><i class="st-sw l7"></i>Level 7</span><span class="w"><b>re-runs from raw data</b>The authors' own code ran from the raw data and gave the main result.<span class="ex">Example: <a href="#table" data-find="Evaluating the Impact of AI on the Labor Market: Current State of Affairs">Evaluating the Impact of AI on the Labor Market: Current State of Affairs</a></span></span><span class="fn-dots" data-level="7"></span><span class="c">6</span></div>
-<div class="fn-step" id="level-6"><span class="s"><i class="st-sw l6"></i>Level 6</span><span class="w"><b>re-runs from processed data</b>The authors' own materials ran and gave the main result, starting from data that were already processed.<span class="ex">Example: <a href="#table" data-find="GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models">GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models</a></span></span><span class="fn-dots" data-level="6"></span><span class="c">16</span></div>
-<div class="fn-step" id="level-5"><span class="s"><i class="st-sw l5"></i>Level 5</span><span class="w"><b>re-run does not match</b>The authors' code and data were run. The main result is not within 4 percent of the published one.<span class="ex">Example: <a href="#table" data-find="When Does Automating AI Research Produce Explosive Growth? Feedback Loops in Innovation Networks">When Does Automating AI Research Produce Explosive Growth? Feedback Loops in Innovation Networks</a></span></span><span class="fn-dots" data-level="5"></span><span class="c">1</span></div>
-<div class="fn-step" id="level-4"><span class="s"><i class="st-sw l4"></i>Level 4</span><span class="w"><b>materials cannot be re-run</b>Code or data are public, but cannot be run as published: the data are private, an input is missing, or the code needs paid software.<span class="ex">Example: <a href="#table" data-find="Generative AI at Work">Generative AI at Work</a></span></span><span class="fn-dots" data-level="4"></span><span class="c">109</span></div>
-<div class="fn-step" id="level-3"><span class="s"><i class="st-sw l3"></i>Level 3</span><span class="w"><b>documented, nothing to re-run</b>The method is described in detail. The authors published no code or data.<span class="ex">Example: <a href="#table" data-find="The future of employment: How susceptible are jobs to computerisation?">The future of employment: How susceptible are jobs to computerisation?</a></span></span><span class="fn-dots" data-level="3"></span><span class="c">185</span></div>
+<div class="fn-step" id="level-7"><span class="s"><i class="st-sw l7"></i>Level 7</span><span class="w"><b>re-runs from raw data</b>The authors' own code ran from the raw data and gave the main result.<span class="ex">Example (shown in the table below): <a href="#table" data-find="Evaluating the Impact of AI on the Labor Market: Current State of Affairs">Evaluating the Impact of AI on the Labor Market: Current State of Affairs</a></span></span><span class="fn-dots" data-level="7"></span><span class="c">6</span></div>
+<div class="fn-step" id="level-6"><span class="s"><i class="st-sw l6"></i>Level 6</span><span class="w"><b>re-runs from processed data</b>The authors' own materials ran and gave the main result, starting from data that were already processed.<span class="ex">Example (shown in the table below): <a href="#table" data-find="GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models">GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models</a></span></span><span class="fn-dots" data-level="6"></span><span class="c">16</span></div>
+<div class="fn-step" id="level-5"><span class="s"><i class="st-sw l5"></i>Level 5</span><span class="w"><b>re-run does not match</b>The authors' code and data were run. The main result is not within 4 percent of the published one.<span class="ex">Example (shown in the table below): <a href="#table" data-find="When Does Automating AI Research Produce Explosive Growth? Feedback Loops in Innovation Networks">When Does Automating AI Research Produce Explosive Growth? Feedback Loops in Innovation Networks</a></span></span><span class="fn-dots" data-level="5"></span><span class="c">1</span></div>
+<div class="fn-step" id="level-4"><span class="s"><i class="st-sw l4"></i>Level 4</span><span class="w"><b>materials cannot be re-run</b>Code or data are public, but cannot be run as published: the data are private, an input is missing, or the code needs paid software.<span class="ex">Example (shown in the table below): <a href="#table" data-find="Generative AI at Work">Generative AI at Work</a></span></span><span class="fn-dots" data-level="4"></span><span class="c">109</span></div>
+<div class="fn-step" id="level-3"><span class="s"><i class="st-sw l3"></i>Level 3</span><span class="w"><b>documented, nothing to re-run</b>The method is described in detail. The authors published no code or data.<span class="ex">Example (shown in the table below): <a href="#table" data-find="Artificial intelligence and economic growth">Artificial intelligence and economic growth</a></span></span><span class="fn-dots" data-level="3"></span><span class="c">185</span></div>
 <div class="fn-line">the line: above it, a study can be turned into an open policy analysis</div>
-<div class="fn-step" id="level-2"><span class="s"><i class="st-sw l2"></i>Level 2</span><span class="w"><b>broad description</b>A method is described, but not in enough detail to follow.<span class="ex">Example: <a href="#table" data-find="Lousy and Lovely Jobs: The Rising Polarization of Work in Britain">Lousy and Lovely Jobs: The Rising Polarization of Work in Britain</a></span></span><span class="fn-dots" data-level="2"></span><span class="c">4</span></div>
+<div class="fn-step" id="level-2"><span class="s"><i class="st-sw l2"></i>Level 2</span><span class="w"><b>broad description</b>A method is described, but not in enough detail to follow.<span class="ex">Example (shown in the table below): <a href="#table" data-find="Measuring AI Uptake in the Workplace">Measuring AI Uptake in the Workplace</a></span></span><span class="fn-dots" data-level="2"></span><span class="c">4</span></div>
 <div class="fn-step zero" id="level-1"><span class="s"><i class="st-sw l1"></i>Level 1</span><span class="w"><b>number only</b>A number is published with no analysis behind it.</span><span class="fn-dots" data-level="1"></span><span class="c">0</span></div>
-<div class="fn-step none" id="level-none"><span class="s"><i class="st-sw"></i>No score</span><span class="w"><b>not scored yet</b>Scoring has not reached the study yet, or its paper is not in hand. 0 are on hold, waiting on a check or a decision. 29 are essays that put no number of their own on an effect of AI: they stay in the census and will keep no score.</span><span class="fn-dots" data-level="-1"></span><span class="c">1344</span></div>
+<div class="fn-step none" id="level-none"><span class="s"><i class="st-sw"></i>No score</span><span class="w"><b>without a score</b>629 are on topics that are not on the scoring list. 687 wait their turn. 29 are essays that put no number of their own on an effect of AI: they stay in the census and get no score.</span><span class="fn-dots" data-level="-1"></span><span class="c">1,345</span></div>
 </div>
-<p class="fn-key"><span><i class="fn-dot"></i>one study</span><span><i class="fn-dot ver"></i>ringed: a second, independent agent ran it again</span><span><i class="fn-dot lic"></i>thin red ring: held back only by a paid software licence (26)</span><span><i class="fn-dot sx"></i>small and grey: not scored yet</span></p>
-<div class="col"><p style="margin-top:1rem">The 1665 studies one by one. Each dot is a study, placed at its level.
-A dot links to the study, and pointing at it shows its title. Each level has its own shade of green, and a higher
+<p class="fn-key"><span><i class="fn-dot"></i>one study</span><span><i class="fn-dot ver"></i>thick ring: another agent, working apart, did the scoring again and agreed</span><span><i class="fn-dot lic"></i>thin red ring: held back only by a paid software licence (24)</span><span><i class="fn-dot sx"></i>small and grey: no score</span></p>
+<div class="col"><p style="margin-top:1rem">The 1,666 studies one by one. Each dot is a study, placed at its level.
+A click on a dot opens the paper in a new tab. Pointing at it shows its title. Each level has its own shade of green, and a higher
 level stands out more. The same shade marks the level in the chart and in the list below.</p>
-  <p><b>321 of the 1665 studies have a score so far.</b> Scoring has only begun: 6 with a score of 7 out of 7 (re-runs from raw data), 16 with a score of 6 out of 7 (re-runs from processed data), 1 with a score of 5 out of 7 (re-run does not match), 109 with a score of 4 out of 7 (materials cannot be re-run), 185 with a score of 3 out of 7 (documented, nothing to re-run), 4 with a score of 2 out of 7 (broad description).
-  1344 are not scored yet. The score of each study is in the table below. 3 of the 321 have been checked by a second, independent agent that ran the work again.</p>
+  <p><b>22 of the 321 studies scored so far re-ran and gave the published result.</b> One more re-ran and did not give it. The other 298 could not be re-run as published (scores of 4 or less), and 189 of those came with no code or data. Scoring started with the most cited studies on output and jobs, so these 321 are not a random sample of the 1,666. The score of each study is in the table below.</p>
 </div>
 
 <h2 id="table">Every study in the census</h2>
 <p class="note">Search by title, author, topic or score. Click a column header to sort. Add or remove columns with the boxes. Point at a cell to read all of it.
 100 studies a page; the numbers under the table turn the pages.</p>
+<p class="note">Check. <b>D</b>: one AI agent set the score, no second check yet. <b>C</b>: another agent, working apart, did the scoring again and agreed. <b>B</b> and <b>A</b> are stronger checks and are not used yet. So far 3 of the 321 scores are at C.</p>
 <div class="st-bar"><input id="st-q" type="search" placeholder="Search title, author, topic, score" aria-label="Search the studies"></div>
 <p id="st-cols"></p>
 <p id="st-count" aria-live="polite"></p>

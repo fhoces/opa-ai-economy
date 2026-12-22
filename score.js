@@ -8,8 +8,10 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 const safe=u=>/^https?:\/\//i.test(u)?u:"#";
 const levelOf=r=>r.final>=8?-1:r.final<=2?[1,2,2][r.final]:r.final;
 const RANK={"":0,D:1,C:2,B:3,A:4};
-const CHK={D:"not verified",C:"checked by a second agent",B:"other numbers re-run too",A:"confirmed by the authors or a person"};
+/* the words of build_landing.CHECK, one definition on every page (21 December 2026) */
+const CHK={D:"one AI agent set the score, no second check yet",C:"another agent, working apart, did the scoring again and agreed",B:"other numbers re-run too",A:"confirmed by the authors or a person"};
 const NOTOPIC=V.topic.values.length-1;
+const NUM=n=>n.toLocaleString("en-US");
 const money=x=>x==null?"":"$"+x.toFixed(2);
 /* every column: key, header, shown at first, cell html, sort value */
 const COLS=[
@@ -17,20 +19,21 @@ const COLS=[
  ["who","Authors",1,r=>esc(r.who),r=>r.who],
  ["yr","Year",0,r=>esc(r.yr),r=>r.yr],
  ["topic","Primary topic",1,r=>r.topic<NOTOPIC?esc(V.topic.values[r.topic]):"",r=>r.topic<NOTOPIC?V.topic.values[r.topic]:""],
- ["n","Cited by",1,r=>String(r.n),r=>r.n],
- ["stage","What the intake has in hand",0,r=>esc(V.stage.values[r.stage])+(r.tags.length?"<br>"+r.tags.map(x=>"<span class=\"sar-tag\">"+esc(x)+"</span>").join(""):""),r=>r.stage],
- ["final","Score (out of 7)",1,r=>r.final>=8?"<span class=\"sar-none\">"+(r.final===9?"essay":"not scored yet")+"</span>":"<i class=\"sar-stp l"+levelOf(r)+"\"></i>"+esc(V.final.values[r.final].replace(/^Level (.+) of 7$/,"$1"))+(r.fnote?"<span hidden> · "+esc(r.fnote)+"</span>":""),r=>r.final>=8?"":levelOf(r)],
+ ["n","Cited by census studies",1,r=>String(r.n),r=>r.n],
+ ["stage","Files found",0,r=>(r.stage===V.stage.values.length-1&&r.final<8?"":esc(V.stage.values[r.stage]))+(r.tags.length?"<br>"+r.tags.map(x=>"<span class=\"sar-tag\">"+esc(x)+"</span>").join(""):""),r=>r.stage],
+ ["final","Score (out of 7)",1,r=>r.final>=8?"<span class=\"sar-none\">"+(r.final===9?"essay":"no score")+"</span>":"<i class=\"sar-stp l"+levelOf(r)+"\"></i>"+esc(V.final.values[r.final].replace(/^Level (.+) of 7$/,"$1"))+(r.fnote?"<span hidden> · "+esc(r.fnote)+"</span>":""),r=>r.final>=8?"":levelOf(r)],
  ["chk","Check",1,r=>r.chk?"<b>"+r.chk+"</b>":"",r=>r.chk?RANK[r.chk]:""],
- ["mo","Main output (from the triage)",0,r=>esc(r.mo),r=>r.mo],
+ ["mo","Main result of the study",0,r=>esc(r.mo),r=>r.mo],
  ["t2","Second topic",0,r=>esc(r.t2),r=>r.t2],
  ["pl","Improvement plan",0,r=>esc(r.pl),r=>r.pl],
  ["plc","Cost of writing the plan (USD)",0,r=>money(r.plc),r=>r.plc],
  ["ple","Estimated cost to carry it out (USD)",0,r=>esc(r.pler||""),r=>r.ple],
  ["usd","Cost of scoring (USD)",0,r=>money(r.usd),r=>r.usd],
- ["mdl","Model",0,r=>esc(r.mdl),r=>r.mdl],
- ["eff","Effort",0,r=>esc(r.eff),r=>r.eff],
+ ["mdl","AI model that scored it",0,r=>esc(r.mdl),r=>r.mdl],
+ ["eff","Effort setting of the AI model",0,r=>esc(r.eff),r=>r.eff],
 ];
-const SHOW=new Set(COLS.filter(c=>c[2]).map(c=>c[0]));
+const PHONE=matchMedia("(max-width:640px)").matches;   /* a phone starts without the authors and the topic, so the title has room (21 December 2026) */
+const SHOW=new Set(COLS.filter(c=>c[2]&&!(PHONE&&(c[0]==="who"||c[0]==="topic"))).map(c=>c[0]));
 const PER=100;
 let q="", sortK="final", dir=-1, page=0;
 function cmp(a,b){const c=COLS.find(c=>c[0]===sortK),x=c[4](a),y=c[4](b);
@@ -42,19 +45,20 @@ function tip(r,c){const d=document.createElement("div");d.innerHTML=c[3](r).repl
  if(c[0]==="chk"&&r.chk)t=r.chk+": "+CHK[r.chk];return t;}
 /* the window shows ten rows: its height is set from the rows drawn */
 function fit(){const w=$("#st-win"),h=$("#st-head"),b=$("#st-body").rows;if(!b.length){w.style.maxHeight="";return;}
- let s=h.getBoundingClientRect().height;for(let i=0;i<Math.min(10,b.length);i++)s+=b[i].getBoundingClientRect().height;w.style.maxHeight=Math.ceil(s+2)+"px";}
+ let s=h.getBoundingClientRect().height;for(let i=0;i<Math.min(10,b.length);i++)s+=b[i].getBoundingClientRect().height;if(PHONE)s=Math.min(s,innerHeight*.75);w.style.maxHeight=Math.ceil(s+2)+"px";}
 window.addEventListener("resize",fit);
 function rows(){const t=q.trim().toLowerCase();
  return ALL.filter(r=>!t||(r.title+" "+r.who+" "+V.topic.values[r.topic]+" "+V.final.values[r.final]+" "+(r.fnote||"")+" "+r.tags.join(" ")+" "+r.id).toLowerCase().includes(t)).sort(cmp);}
 function draw(){
  const cols=COLS.filter(c=>SHOW.has(c[0])), R=rows(), pages=Math.max(1,Math.ceil(R.length/PER));
  if(page>=pages)page=pages-1;
+ document.querySelector("table.st").style.setProperty("--st-n",cols.length);
  $("#st-head").innerHTML="<tr>"+cols.map(c=>"<th class=\"c-"+c[0]+"\" scope=\"col\" aria-sort=\""+(c[0]===sortK?(dir>0?"ascending":"descending"):"none")+"\"><button data-k=\""+c[0]+"\">"+esc(c[1])+" <span>"+(c[0]===sortK?(dir>0?"▲":"▼"):"")+"</span></button></th>").join("")+"</tr>";
  const slice=R.slice(page*PER,page*PER+PER);
  $("#st-body").innerHTML=slice.map(r=>"<tr>"+cols.map(c=>"<td class=\"st-"+c[0]+"\" title=\""+esc(tip(r,c))+"\">"+c[3](r)+"</td>").join("")+"</tr>").join("");
  fit();
  $("#st-empty").hidden=R.length>0;
- $("#st-count").textContent=R.length?("Showing "+(page*PER+1)+" to "+(page*PER+slice.length)+" of "+R.length+" studies"+(R.length<ALL.length?" (of "+ALL.length+" in the census)":"")):"";
+ $("#st-count").textContent=R.length?("Showing "+NUM(page*PER+1)+" to "+NUM(page*PER+slice.length)+" of "+NUM(R.length)+" studies"+(R.length<ALL.length?" (of "+NUM(ALL.length)+" in the census)":"")):"";
  let p="";
  if(pages>1){p+="<button type=\"button\" data-p=\""+(page-1)+"\""+(page===0?" disabled":"")+">Previous</button>";
   for(let i=0;i<pages;i++)p+="<button type=\"button\" data-p=\""+i+"\""+(i===page?" aria-current=\"page\"":"")+">"+(i+1)+"</button>";
@@ -73,6 +77,6 @@ $("#st-body").addEventListener("click",e=>{const b=e.target.closest(".sar-more")
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-find]");if(!a)return;e.preventDefault();q=a.dataset.find;$("#st-q").value=q;page=0;draw();$("#table").scrollIntoView();});
 /* the dots: one per analysis, in the row of its level */
 document.querySelectorAll(".fn-dots[data-level]").forEach(box=>{const lv=+box.dataset.level;
- box.innerHTML=ALL.filter(r=>levelOf(r)===lv).map(r=>"<a class=\"fn-dot "+(lv<0?"sx":"l"+lv)+(RANK[r.chk]>RANK.D?" ver":"")+(r.lic?" lic":"")+"\" href=\""+esc(safe(r.link))+"\" target=\"_blank\" rel=\"noopener noreferrer\" title=\""+esc(r.title)+"\" aria-label=\""+esc(r.title)+(lv<0?", not scored yet":", a score of "+lv+" out of 7")+"\"></a>").join("");});
+ box.innerHTML=ALL.filter(r=>levelOf(r)===lv).map(r=>"<a class=\"fn-dot "+(lv<0?"sx":"l"+lv)+(RANK[r.chk]>RANK.D?" ver":"")+(r.lic?" lic":"")+"\" href=\""+esc(safe(r.link))+"\" target=\"_blank\" rel=\"noopener noreferrer\" title=\""+esc(r.title)+"\" aria-label=\""+esc(r.title)+(lv<0?", no score":", a score of "+lv+" out of 7")+"\"></a>").join("");});
 draw();
 })();
