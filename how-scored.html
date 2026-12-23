@@ -67,6 +67,8 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem;
 .missed .missed-h{font-family:var(--display);font-size:1.5rem;font-weight:700;margin:0 0 .4rem;color:var(--ink)}
 .missed p{margin:0 0 .8rem}
 .missed textarea{display:block;width:100%;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.6rem .7rem;resize:vertical}
+#wrong label{display:block;margin:.7rem 0 .25rem;font-family:var(--display);font-size:.95rem;color:var(--ink)}
+#wrong #wrong-study{display:block;width:100%;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.55rem .7rem}
 .missed .missed-row{display:flex;gap:1rem;align-items:center;margin-top:.6rem;font-family:var(--display);font-size:.9rem;color:var(--muted)}
 .missed button{font:inherit;font-family:var(--display);padding:.4rem 1.1rem;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--surface);cursor:pointer}
 .missed button[disabled]{opacity:.45;cursor:default}
@@ -269,7 +271,7 @@ and the same level.</p>
 <h2 id="flow">The flow, with counts</h2>
 <div class="prose">
 <p>Not every study in the census is scored yet. Studies are put on a list for scoring in a fixed order: first by
-topic, then by how many census studies cite them, most cited first. The figure follows 2,647 studies through
+topic, then by how many census studies cite them, most cited first. The figure follows 2,684 studies through
 that order, and shows where each one stands on 22 December 2026.</p>
 </div>
 <div class="figpanel fig-score"><svg viewBox="0 0 1056 850" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The flow of census studies through scoring">
@@ -278,16 +280,16 @@ that order, and shows where each one stands on 22 December 2026.</p>
 <text class="sub" x="24" y="64">Counted on 22 December 2026 by script, from the census, topic, list, score and cost tables. Studies go on the list by topic, then most cited first.</text>
 <text class="lane s1" x="24" y="100">STEP 1 · TOPIC</text>
 <rect class="box s1" x="24" y="114" width="200" height="70" rx="6"/>
-<text class="tb" x="36" y="135">The census: 2,647</text>
+<text class="tb" x="36" y="135">The census: 2,684</text>
 <text class="ts" x="36" y="154">every study listed</text>
 <path class="ar" d="M224,149 H252"/>
 <rect class="box s1" x="252" y="114" width="540" height="70" rx="6"/>
-<text class="tb" x="264" y="135">Six topics on output and employment: 1,532</text>
-<text class="ts" x="264" y="154">jobs and hiring 397, use and adoption 360, productivity of workers and firms 304</text>
-<text class="ts" x="264" y="171">growth of the economy 206, exposure of jobs 156, wages and inequality 109</text>
+<text class="tb" x="264" y="135">Six topics on output and employment: 1,546</text>
+<text class="ts" x="264" y="154">jobs and hiring 400, use and adoption 365, productivity of workers and firms 306</text>
+<text class="ts" x="264" y="171">growth of the economy 206, exposure of jobs 158, wages and inequality 111</text>
 <path class="ar" d="M792,149 H820"/>
 <rect class="box " x="820" y="114" width="212" height="70" rx="6"/>
-<text class="tb" x="832" y="135">Other topics: 1,115</text>
+<text class="tb" x="832" y="135">Other topics: 1,138</text>
 <text class="ts" x="832" y="154">electricity, investment, ...</text>
 <text class="ts" x="832" y="171">not on the list</text>
 <text class="lane s2" x="24" y="214">STEP 2 · CITED BY CENSUS STUDIES, MOST CITED FIRST</text>
@@ -295,19 +297,19 @@ that order, and shows where each one stands on 22 December 2026.</p>
 <path class="ln" d="M182.66666666666666,226 H873.3333333333333"/>
 <path class="ar" d="M182.66666666666666,226 V242"/>
 <rect class="box s2" x="24.0" y="242" width="317.3333333333333" height="70" rx="6"/>
-<text class="tb" x="36.0" y="263">Cited by census studies, 10 or more: 268</text>
-<text class="ts" x="36.0" y="282">read so far: 251</text>
-<text class="ts" x="36.0" y="299">not read yet: 17</text>
+<text class="tb" x="36.0" y="263">Cited by census studies, 10 or more: 279</text>
+<text class="ts" x="36.0" y="282">read so far: 256</text>
+<text class="ts" x="36.0" y="299">not read yet: 23</text>
 <path class="ar" d="M528.0,226 V242"/>
 <rect class="box s2" x="369.3333333333333" y="242" width="317.3333333333333" height="70" rx="6"/>
-<text class="tb" x="381.3333333333333" y="263">Cited by census studies, 5 to 9: 181</text>
-<text class="ts" x="381.3333333333333" y="282">read so far: 111</text>
-<text class="ts" x="381.3333333333333" y="299">not read yet: 70</text>
+<text class="tb" x="381.3333333333333" y="263">Cited by census studies, 5 to 9: 188</text>
+<text class="ts" x="381.3333333333333" y="282">read so far: 107</text>
+<text class="ts" x="381.3333333333333" y="299">not read yet: 81</text>
 <path class="ar" d="M873.3333333333333,226 V242"/>
 <rect class="box s2" x="714.6666666666666" y="242" width="317.3333333333333" height="70" rx="6"/>
-<text class="tb" x="726.6666666666666" y="263">Cited by census studies, 0 to 4: 1,083</text>
-<text class="ts" x="726.6666666666666" y="282">read so far: 38</text>
-<text class="ts" x="726.6666666666666" y="299">not read yet: 1,045</text>
+<text class="tb" x="726.6666666666666" y="263">Cited by census studies, 0 to 4: 1,079</text>
+<text class="ts" x="726.6666666666666" y="282">read so far: 37</text>
+<text class="ts" x="726.6666666666666" y="299">not read yet: 1,042</text>
 <text class="lane s1" x="24" y="342">STEP 3 · READING: AN AGENT READS EACH STUDY</text>
 <path class="ln" d="M182.66666666666666,312 V324"/>
 <path class="ln" d="M528.0,312 V324"/>
@@ -316,7 +318,7 @@ that order, and shows where each one stands on 22 December 2026.</p>
 <path class="ar" d="M528.0,324 V370"/>
 <rect class="box s1" x="378.0" y="370" width="300" height="70" rx="6"/>
 <text class="tb" x="390.0" y="391">Read so far: 400</text>
-<text class="ts" x="390.0" y="410">251 + 111 + 38, one band after the other</text>
+<text class="ts" x="390.0" y="410">256 + 107 + 37, one band after the other</text>
 <text class="ts" x="390.0" y="427">what the reading writes: note 1</text>
 <path class="ar" d="M378.0,405 H314"/>
 <rect class="box " x="24" y="370" width="290" height="70" rx="6"/>
