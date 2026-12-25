@@ -18,7 +18,7 @@ const COLS=[
  ["title","Title",1,r=>"<a href=\""+esc(safe(r.link))+"\" target=\"_blank\" rel=\"noopener noreferrer\">"+esc(r.title)+"</a>",r=>r.title],
  ["who","Authors",1,r=>esc(r.who),r=>r.who],
  ["yr","Year",0,r=>esc(r.yr),r=>r.yr],
- ["topic","Primary topic",1,r=>r.topic<NOTOPIC?esc(V.topic.values[r.topic]):"",r=>r.topic<NOTOPIC?V.topic.values[r.topic]:""],
+ ["topic","Main topic",1,r=>r.topic<NOTOPIC?esc(V.topic.values[r.topic]):"",r=>r.topic<NOTOPIC?V.topic.values[r.topic]:""],
  ["n","Cited by census studies",1,r=>String(r.n),r=>r.n],
  ["stage","Files found",0,r=>(r.stage===V.stage.values.length-1&&r.final<8?"":esc(V.stage.values[r.stage]))+(r.tags.length?"<br>"+r.tags.map(x=>"<span class=\"sar-tag\">"+esc(x)+"</span>").join(""):""),r=>r.stage],
  ["final","Score (out of 7)",1,r=>r.final>=8?"<span class=\"sar-none\">"+(r.final===9?"essay":"no score")+"</span>":"<i class=\"sar-stp l"+levelOf(r)+"\"></i>"+esc(V.final.values[r.final].replace(/^Level (.+) of 7$/,"$1"))+(r.fnote?"<span hidden> · "+esc(r.fnote)+"</span>":""),r=>r.final>=8?"":levelOf(r)],

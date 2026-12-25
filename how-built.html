@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How it is built | Where the Studies Stand</title>
-<meta name="description" content="How the census of 2,650 studies on AI and the economy is built: the search, the written rules, and the monthly update.">
+<meta name="description" content="How the census of 2,680 studies on AI and the economy is built: the search, the written rules, and the monthly update.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Where the Studies Stand">
 <meta property="og:title" content="How it is built | Where the Studies Stand">
-<meta property="og:description" content="How the census of 2,650 studies on AI and the economy is built: the search, the written rules, and the monthly update.">
+<meta property="og:description" content="How the census of 2,680 studies on AI and the economy is built: the search, the written rules, and the monthly update.">
 <meta property="og:url" content="https://fhoces.github.io/opa-ai-economy/how-built.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -95,15 +95,21 @@ table.sar td.sar-ver{min-width:9rem}
 .trend .tb{fill:var(--accent,#3a6ea5)}
 .trend .gl{stroke:var(--line,#ddd);stroke-width:1}
 .trend .ax{font-size:11px;fill:var(--muted,#666)}
+@media (max-width:640px){.trend{overflow:visible}.trend .ax{font-size:23px}.trend .ax.odd{display:none}.trend .yr{transform:translateY(9px)}}   /* the drawing shrinks to 0.4 on a phone: 23 there is 9 on the screen */
 .trend{cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none}.trend .tb.off{opacity:.25}
 .trend .tw-win{fill:var(--accent,#3a6ea5);fill-opacity:.12;stroke:var(--accent,#3a6ea5);stroke-width:1;cursor:grab}
 .trend .tw-h{fill:var(--accent,#3a6ea5);fill-opacity:.55;cursor:ew-resize}
+.sar-fold{margin:.5rem 0 .7rem;font-family:var(--display)}.sar-fold summary{cursor:pointer;font-size:.88rem;color:var(--muted);width:fit-content;padding:.2rem 0}.sar-fold summary:hover{color:var(--ink)}.sar-fold summary:focus-visible{outline:2px solid var(--kept);outline-offset:2px}
 .tw-ctl{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;font-family:var(--display);font-size:.9rem;margin:.2rem 0 .4rem}
 .tw-ctl button{font:inherit;padding:.2rem .8rem;border-radius:999px;border:1px solid var(--line,#ccc);background:transparent;color:var(--ink);cursor:pointer}
 .tbar{position:relative}.tbar i.tsel{position:absolute;left:0;top:0;background:#2a6fdb}.tw-on .tbar i:not(.tsel){opacity:.3}
 .tp{display:grid;grid-template-columns:minmax(0,16rem) 1fr 3rem;gap:8px;align-items:center;font-size:.92rem;margin:3px 0}
 .tbar{background:transparent}.tbar i{display:block;height:12px;background:var(--accent,#3a6ea5);border-radius:2px}
 .tn{text-align:right;white-space:nowrap}.tw-on .tp{grid-template-columns:minmax(0,16rem) 1fr 5.5rem}
+@media (max-width:640px){.tp{grid-template-columns:minmax(0,9.5rem) 1fr 3rem}.tw-on .tp{grid-template-columns:minmax(0,9.5rem) 1fr 5.5rem}.viz.missed{margin-left:16px;margin-right:16px}}
+@media (max-width:359px){.xt-pick label{max-width:100%}.xt-pick select{min-width:0;flex:1 1 0}}
+.narrow{display:none}@media (max-width:760px){.narrow{display:inline}}
+table.sar td.sar-who,table.sar th.sar-whoh{width:7.4rem;max-width:7.4rem}   /* "Congressional" fits on a line */
 .ph{border:2px dashed var(--line,#bbb);border-radius:8px;padding:28px;text-align:center;color:var(--muted,#666)}
 .note{font-size:.88rem;color:var(--muted,#666)}
 .hero-link{max-width:60rem;margin:.2rem auto 1rem;padding:0 16px}
@@ -209,13 +215,13 @@ table.nw th { text-align: left; font-size: 0.78rem; font-weight: 600; color: var
 table.nw td { border-bottom: 1px dotted var(--line); padding: 0.5rem 0.6rem 0.5rem 0; vertical-align: top; }
 
 #nw-mode { color: var(--muted); }
-.figpanel{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1c2321;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin:1rem 0 .4rem;overflow:hidden}
-.figpanel svg{display:block;width:100%;height:auto}
+.figpanel{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1c2321;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin:1rem 0 .4rem;overflow-x:auto}
+.figpanel svg{display:block;width:100%;min-width:760px;height:auto}
 .figpanel a{color:inherit}
 .figcap{font-size:.88rem;color:var(--muted);margin:.2rem 0 1.2rem}
 .steps{list-style:disc;padding:0 0 0 1.3rem;max-width:46rem}
 .nw-fold{margin:.4rem 0 1.4rem}
-.nw-fold>summary{cursor:pointer;font-weight:600;color:var(--accent,#3a6ea5);padding:.3rem 0}
+.nw-fold>summary{cursor:pointer;font-weight:600;color:var(--kept);padding:.3rem 0}
 .steps li{padding:0 0 .7rem 0}
 .prose{max-width:46rem}
 .weekly h3{margin-top:2rem}
@@ -229,14 +235,14 @@ table.nw td { border-bottom: 1px dotted var(--line); padding: 0.5rem 0.6rem 0.5r
 <h1>How the census is built, and how it is updated every month</h1>
 <div class="prose">
 <p>The census aims to list every study that puts a number on an effect of AI on the US economy. It holds
-2,650 studies today. This page explains how they were found, in three parts. First the method, in one
+2,680 studies today. This page explains how they were found, in three parts. First the method, in one
 diagram and a few paragraphs. Then the count of every document looked at so far, and where each one stopped. Then how
 the census is kept up to date: once a month, with the next update as the example. The last part, "The details",
 gives every rule in full.</p>
 <p>The project has four stages. Stage 1, building the census, ends when a study is in the census with its variables:
 the answers to nine coded questions, its topic, its month of publication, and its citation count (how many census
 studies cite it). Stage 2, scoring, looks for the authors' data and code, tries to run what they published, and ends
-with a score. Stage 3 writes a plan to improve a study's score. Stage 4 turns the study into an open policy analysis:
+with a score. Stage 3 writes a plan to improve a study's score, and carries it out. Stage 4 turns the study into an open policy analysis:
 a public site where a reader can change the inputs and assumptions of the analysis, see the result move, and trace
 each one into the code. This page is about stage 1.</p>
 <p>The colours mean the same in both diagrams: blue for what the searches and sources found, orange for works cited
@@ -298,7 +304,7 @@ by census studies, green for what is in the census, grey for the rest.</p>
 
   <rect class="box" x="306" y="228" width="190" height="52" rx="6"/>
   <text class="tb" x="318" y="250">Duplicates removed</text>
-  <text class="ts" x="318" y="268">against all rows ever seen</text>
+  <text class="ts" x="318" y="268">against every document ever seen</text>
   <path class="ar" d="M401,280 L401,304"/>
 
   <rect class="box" x="314" y="306" width="174" height="52" rx="6"/>
@@ -326,7 +332,7 @@ by census studies, green for what is in the census, grey for the rest.</p>
   <path class="ar" d="M673,202 L673,226"/>
 
   <rect class="box" x="568" y="228" width="210" height="52" rx="6"/>
-  <text class="tb" x="580" y="250">Database record</text>
+  <text class="tb" x="580" y="250">Record written</text>
   <text class="ts" x="580" y="268">headline numbers, each with a quote</text>
   <path class="ar" d="M673,280 L673,304"/>
 
@@ -342,7 +348,7 @@ by census studies, green for what is in the census, grey for the rest.</p>
 
   <rect class="in" x="568" y="462" width="210" height="62" rx="8"/>
   <text class="tb" x="580" y="486" style="fill:#fff">Enters the census</text>
-  <text class="ts" x="580" y="504" style="fill:#fff">no review mark, no waiting</text>
+  <text class="ts" x="580" y="504" style="fill:#fff">at once, with no review</text>
 
   <rect class="box" x="800" y="150" width="216" height="286" rx="6"/>
   <text class="tb" x="812" y="172">The four rules</text>
@@ -357,7 +363,7 @@ by census studies, green for what is in the census, grey for the rest.</p>
   <text class="ts" x="812" y="344">or no estimate: cited by 2+ census</text>
   <text class="ts" x="812" y="359">studies. Country and year do not</text>
   <text class="ts" x="812" y="374">count (since 27 Nov. 2026).</text>
-  <text class="ts" x="812" y="404">A row below a citation bar is</text>
+  <text class="ts" x="812" y="404">A study with too few citations is</text>
   <text class="ts" x="812" y="418">checked again every update.</text>
   <path class="ar" d="M800,410 L782,410"/>
 
@@ -371,12 +377,12 @@ by census studies, green for what is in the census, grey for the rest.</p>
   <path class="loop" d="M673,524 L673,570"/>
   <rect x="568" y="572" width="210" height="64" rx="6" fill="#fff" stroke="#b0651a" stroke-width="1.6"/>
   <text class="tb" x="580" y="592">Reference lists taken out</text>
-  <text class="ts" x="580" y="609">of the census studies, by group</text>
+  <text class="ts" x="580" y="609">of the census studies</text>
   <text class="ts" x="580" y="625" style="fill:#b0651a">every study that enters, same run</text>
   <path class="loop" d="M568,596 L524,596"/>
   <rect x="298" y="572" width="224" height="64" rx="6" fill="#fff" stroke="#b0651a" stroke-width="1.6"/>
   <text class="tb" x="310" y="592">Cited works matched</text>
-  <text class="ts" x="310" y="609">to every row the census has ever seen</text>
+  <text class="ts" x="310" y="609">to every document the census has seen</text>
   <text class="ts" x="310" y="625" style="fill:#b0651a">only works it has never seen go on</text>
   <path class="loop" d="M298,596 L256,596"/>
   <rect x="40" y="572" width="214" height="64" rx="6" fill="#fff8f0" stroke="#b0651a" stroke-width="1.6"/>
@@ -390,19 +396,19 @@ by census studies, green for what is in the census, grey for the rest.</p>
   <text class="ts" x="40" y="652" style="fill:#b0651a">Every study that enters has its reference list taken out in the same update. The loop repeats until a round brings no new work.</text>
 
   <!-- bottom: what new means, counts -->
-  <rect x="24" y="660" width="496" height="148" rx="10" fill="#f4f5f4"/>
+  <rect x="24" y="660" width="496" height="156" rx="10" fill="#f4f5f4"/>
   <text class="stg" x="40" y="684">WHAT COUNTS AS NEW</text>
   <text class="t" x="40" y="706">A study is new the first time the census sees it, whatever its date.</text>
   <text class="t" x="40" y="724">Its year and its country do not keep it out.</text>
   <text class="stg" x="40" y="752">THE BUILD TO DATE, COUNTED ON 24 DECEMBER 2026</text>
   <text class="ts" x="40" y="772">every document recorded, counted once; the full flow is below</text>
   <text class="num" x="40" y="798">26,811</text><text class="ts" x="40" y="812">recorded</text>
-  <text class="num" x="140" y="798">26,410</text><text class="ts" x="140" y="812">not duplicates</text>
-  <text class="num" x="250" y="798">4,093</text><text class="ts" x="250" y="812">loaded</text>
-  <text class="num" x="330" y="798">2,650</text><text class="ts" x="330" y="812">in the census</text>
+  <text class="num" x="140" y="798">26,402</text><text class="ts" x="140" y="812">not duplicates</text>
+  <text class="num" x="250" y="798">4,141</text><text class="ts" x="250" y="812">loaded</text>
+  <text class="num" x="330" y="798">2,680</text><text class="ts" x="330" y="812">in the census</text>
 
   <!-- bottom: checks -->
-  <rect x="540" y="660" width="492" height="148" rx="10" fill="#f4f5f4"/>
+  <rect x="540" y="660" width="492" height="156" rx="10" fill="#f4f5f4"/>
   <text class="stg" x="556" y="684">CHECKS EVERY RUN MUST PASS</text>
   <text class="t" x="556" y="708">The studies the census cites most are found</text>
   <text class="ts" x="556" y="722">all those cited by 5 or more census studies; a miss means a broken step</text>
@@ -412,7 +418,8 @@ by census studies, green for what is in the census, grey for the rest.</p>
   <text class="ts" x="556" y="794">every search, result and decision, with its date, so anyone can check each step</text>
 </svg></div>
 <p class="figcap">The method of the census. On the left, finding candidates in five sources. On the right, loading
-them and applying the written rules. The citation loop, at the bottom, follows the references of every study that enters.</p>
+them and applying the written rules. The citation loop, at the bottom, follows the references of every study that enters. On a narrow
+screen, the figure scrolls sideways.</p>
 <div class="prose">
 <p><b>Finding candidates.</b> A candidate is a document that might belong in the census. Candidates come from five
 sources: arXiv, the full listings of 32 publishers of working papers and reports, the sites of research institutions,
@@ -435,7 +442,7 @@ round after another, until a round brings no new work.</p>
 </div>
 
 <h2 id="flow">Everything built so far, document by document</h2>
-<div class="figpanel fig-flow"><svg role="img" aria-label="The flow of the 26,811 documents recorded, from found to the 2,650 studies in the census, with the count that stopped at each step" viewBox="0 0 1056 816" xmlns="http://www.w3.org/2000/svg">
+<div class="figpanel fig-flow"><svg role="img" aria-label="The flow of the 26,811 documents recorded, from found to the 2,680 studies in the census, with the count that stopped at each step" viewBox="0 0 1056 816" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
     <path d="M0,0 L10,5 L0,10 z" fill="#4a5552"/></marker></defs>
   <text class="h1" x="24" y="40">The census of AI and the US economy: every document, from found to included</text>
@@ -447,11 +454,11 @@ round after another, until a round brings no new work.</p>
   <text class="ts" x="34" y="157">arXiv: 9,124</text>
   <path class="ar" d="M254,141 H280"/>
   <rect class="box" x="280" y="116" width="232" height="50" rx="6"/>
-  <text class="tb" x="290" y="135">Duplicates removed: 227</text>
+  <text class="tb" x="290" y="135">Duplicates removed: 235</text>
   <text class="ts" x="290" y="150">second links and versions</text>
   <path class="ar" d="M139.0,174 V200"/>
   <rect class="box s1" x="24" y="200" width="230" height="50" rx="6"/>
-  <text class="tb" x="34" y="219">Title filter: 19,113</text>
+  <text class="tb" x="34" y="219">Title filter: 19,105</text>
   <text class="ts" x="34" y="234">titles checked before any document</text>
   <path class="ar" d="M254,225 H280"/>
   <rect class="box" x="280" y="200" width="232" height="50" rx="6"/>
@@ -459,23 +466,23 @@ round after another, until a round brings no new work.</p>
   <text class="ts" x="290" y="234">1,992 of them from the abstract</text>
   <path class="ar" d="M139.0,250 V352"/>
   <rect class="box s1" x="24" y="352" width="230" height="50" rx="6"/>
-  <text class="tb" x="34" y="371">Sought: 1,949</text>
+  <text class="tb" x="34" y="371">Sought: 1,941</text>
   <text class="ts" x="34" y="386">a link searched, a copy saved</text>
   <path class="ar" d="M254,377 H280"/>
   <rect class="box" x="280" y="352" width="232" height="50" rx="6"/>
-  <text class="tb" x="290" y="371">No link or no usable copy: 84</text>
+  <text class="tb" x="290" y="371">No link or no usable copy: 28</text>
   <text class="ts" x="290" y="386">nothing usable to load</text>
   <path class="ar" d="M139.0,402 V428"/>
   <rect class="box s1" x="24" y="428" width="230" height="50" rx="6"/>
-  <text class="tb" x="34" y="447">Saved and loaded: 1,865</text>
+  <text class="tb" x="34" y="447">Saved and loaded: 1,913</text>
   <text class="ts" x="34" y="462">then the rules, by script</text>
   <path class="ar" d="M254,453 H280"/>
   <rect class="box" x="280" y="428" width="232" height="140" rx="6"/>
-  <text class="tb" x="290" y="447">Excluded by the rules: 518</text>
+  <text class="tb" x="290" y="447">Excluded by the rules: 537</text>
   <text class="ts" x="290" y="462">A copy of a study already listed: 3</text>
-  <text class="ts" x="290" y="477">Not an analysis (news, opinion, speech): 73</text>
-  <text class="ts" x="290" y="492">AI is not the subject: 72</text>
-  <text class="ts" x="290" y="507">No number on an economic outcome: 358</text>
+  <text class="ts" x="290" y="477">Not an analysis (news, opinion, speech): 82</text>
+  <text class="ts" x="290" y="492">AI is not the subject: 75</text>
+  <text class="ts" x="290" y="507">No number on an economic outcome: 365</text>
   <text class="ts" x="290" y="522">Only a technique&#x27;s own performance: 12</text>
   <rect class="box" x="280" y="578" width="232" height="46" rx="6"/>
   <text class="tb" x="290" y="597">Waiting for a fuller copy: 26</text>
@@ -483,12 +490,12 @@ round after another, until a round brings no new work.</p>
   <path class="ar" d="M179.0,478 V601 H280"/>
   <path class="ar" d="M139.0,478 V642"/>
   <rect class="in s1" x="24" y="642" width="230" height="46" rx="6"/>
-  <text class="tb w" x="34" y="661">In the census: 1,321</text>
+  <text class="tb w" x="34" y="661">In the census: 1,350</text>
   <text class="ts w" x="34" y="676">found by the searches</text>
   <text class="lane s2" x="546" y="92">WORKS CITED BY CENSUS STUDIES</text>
   <rect class="box s2" x="546" y="108" width="230" height="66" rx="6"/>
   <text class="tb" x="556" y="127">Found: 7,471</text>
-  <text class="ts" x="556" y="142">of the 67,575 works census studies cite,</text>
+  <text class="ts" x="556" y="142">of the 67,926 works census studies cite,</text>
   <text class="ts" x="556" y="157">those on AI and the economy (keywords)</text>
   <path class="ar" d="M776,141 H802"/>
   <rect class="box" x="802" y="116" width="232" height="50" rx="6"/>
@@ -533,27 +540,27 @@ round after another, until a round brings no new work.</p>
   <text class="ts" x="812" y="537">Withdrawn by the site that hosted it: 2</text>
   <text class="ts" x="812" y="552">Could not be screened: 23</text>
   <rect class="box" x="802" y="578" width="232" height="46" rx="6"/>
-  <text class="tb" x="812" y="597">Waiting for a fuller copy: 132</text>
+  <text class="tb" x="812" y="597">Waiting for a fuller copy: 131</text>
   <text class="ts" x="812" y="612">only an abstract saved, with no number</text>
   <path class="ar" d="M701.0,478 V601 H802"/>
   <path class="ar" d="M661.0,478 V642"/>
   <rect class="in s2" x="546" y="642" width="230" height="46" rx="6"/>
-  <text class="tb w" x="556" y="661">In the census: 1,329</text>
+  <text class="tb w" x="556" y="661">In the census: 1,330</text>
   <text class="ts w" x="556" y="676">found through a citation</text>
   <path class="ar" d="M254,665 H526 V141 H546"/>
-  <text class="ts s2t lab" x="262" y="658">1,010 with a reference list: to the right column</text>
+  <text class="ts s2t lab" x="262" y="658">1,038 with a reference list: to the right column</text>
   <text class="ts s2t lab" x="784" y="658">and so do these: the loop repeats until no new work</text>
   <path class="ar s2a" d="M776,665 H1046 V101 H661.0 V107"/>
   <rect class="in total" x="24" y="708" width="752" height="40" rx="6"/>
-  <text class="tb w" x="34" y="727">The census: 2,650 studies (1,321 found by the searches, 1,329 through a citation)</text>
+  <text class="tb w" x="34" y="727">The census: 2,680 studies (1,350 found by the searches, 1,330 through a citation)</text>
   <path class="ar" d="M139.0,688 V708"/>
   <path class="ar" d="M661.0,688 V708"/>
   <text class="ts" x="24" y="770">Each document is counted once, in the box where it stopped. The rules: one row per study; an analysis; AI is the subject; a number on an economic outcome, not only a technique's own performance.</text>
   <text class="ts" x="24" y="784">Automation in general, robots only, or no estimate: cited by 2 or more census studies. A cited work is followed once 2 census studies cite it. Country and year do not count.</text>
 </svg></div>
 <p class="figcap">Every document the census has recorded, counted once, in the box where it stopped: 26,811
-documents, of which 2,650 are in the census. Counted by script on 24 December 2026. The layout follows the
-PRISMA 2020 flow diagram used for systematic reviews.</p>
+documents, of which 2,680 are in the census. Counted by script on 24 December 2026. The layout follows the
+PRISMA 2020 flow diagram used for systematic reviews. On a narrow screen, the figure scrolls sideways.</p>
 <div class="prose">
 <p>How to read it. The left column starts from what the searches and sources found. The
 right column starts from the works that census studies cite. Read each column from the top: a box's count
@@ -561,7 +568,7 @@ minus the grey box beside it gives the count of the next box. Most documents sto
 18,786, of which 1,992 after their abstract was read too. Another 3,210 cited works passed the title filter, but fewer
 than two census studies cite each of them so far, so they wait. (From the next update on, a cited work waits before
 its title is checked, which saves the check for works that never reach two citations.)
-4,093 documents were loaded and put to the rules. The rules left out 1,285, and 158
+4,141 documents were loaded and put to the rules. The rules left out 1,304, and 157
 wait because the only copy saved is an abstract with no number in it.</p>
 </div>
 
@@ -702,7 +709,7 @@ document that was dropped is kept with the step and the reason.</p>
 <p>Each new study gets a topic, from two AI agents that work apart, and a third AI agent settles a disagreement. The
 topic is one of a fixed list, named for the economic outcome the study's main number is about. The study also gets a
 month of publication. Its reference list is taken out for the citation loop, and the count of census studies that
-cite each study is rebuilt. Those counts decide the order in which studies are scored.</p>
+cite each study is rebuilt. Those counts help decide the order in which studies are scored.</p>
 <h3>Which AI models do what</h3>
 <p>Scripts do the searches of arXiv, the listings and the institutions' sites, the matching of duplicates, the quote
 checks and the rules. A small model (Claude Haiku) runs the fixed web searches, does the title filter and writes the

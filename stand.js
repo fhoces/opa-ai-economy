@@ -9,7 +9,7 @@ VARS.forEach(v=>V[v.key]=v);
 // scoring stage will bring that information back. They stay in the data: the list of studies still reads V.stage.
 const OFF=new Set(["trouble","stage","paper","mat","read"]);  // "read" too, his word of 1 December 2026, night
 if(V.trouble)V.trouble.note="Whether something went wrong getting or reading the paper: a site refused it, the saved copy was a different document, the paper was never obtained, or it was not read in full. A paper read in full counts as no trouble.";
-let rowK="topic", colK="cited", pct=false, cell=null, sortK="id", dir=1, q="";
+let rowK="topic", colK="cited", pct=false, cell=null, sortK="n", dir=-1, q="";
 let conds=[], mode="and", VIEW=DATA;   /* filters on other variables: each {k, vals}; VIEW is DATA kept by all (AND) or any (OR) */
 const $=s=>document.querySelector(s);
 const NUM=n=>n.toLocaleString("en-US");
@@ -41,7 +41,7 @@ function drawTable(){
  document.querySelectorAll("#xt-presets button[data-a]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===rowK&&b.dataset.b===colK&&!active().length));
  $("#xt-row").value=rowK; $("#xt-col").value=colK;
 }
-const EXTRA=[["yr","Year"],["topic","Primary topic"],["mo","Main result of the study"],["t2","Second topic"],["usd","Cost of scoring (USD)"],["mdl","AI model that scored it"],["eff","Effort setting of the AI model"],["pl","Improvement plan"],["plc","Plan cost (USD)"],["ple","Est. cost to carry out (USD)"],["pla","Actual cost to carry out (USD)"]];
+const EXTRA=[["yr","Year"],["topic","Main topic"],["mo","Main result of the study"],["t2","Second topic"],["usd","Cost of scoring (USD)"],["mdl","AI model that scored it"],["eff","Effort setting of the AI model"],["pl","Improvement plan"],["plc","Plan cost (USD)"],["ple","Est. cost to carry out (USD)"],["pla","Actual cost to carry out (USD)"]];
 const SHOW=new Set();
 function xval(r,k){if(k==="topic")return r.topic<V.topic.values.length-1?V.topic.values[r.topic]:"";if(k==="usd")return r.usd==null?"":"$"+r.usd.toFixed(2);if(k==="plc")return r.plc==null?"":"$"+r.plc.toFixed(2);if(k==="ple")return r.pler||"";if(k==="pla")return r.pla==null?"":"$"+r.pla.toFixed(2);return r[k]||"";}
 function drawHead(){const tr=document.querySelector("table.sar thead tr");tr.querySelectorAll("th.sar-xh").forEach(t=>t.remove());
@@ -156,7 +156,7 @@ $("#xt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
 document.querySelectorAll("table.sar th button").forEach(b=>b.addEventListener("click",()=>{if(sortK===b.dataset.k)dir=-dir;else{sortK=b.dataset.k;dir=(b.dataset.k==="n"||b.dataset.k==="final"||b.dataset.k==="chk")?-1:1;}drawList();}));
 $("#sar-q").addEventListener("input",e=>{q=e.target.value;drawList();});
 (function(){const t=document.querySelector("table.sar"),box=$("#sar-hidecols");let H=[];try{H=JSON.parse(localStorage.getItem("sar-hide2")||"[\"4\"]");}catch(e){H=[];}box.querySelectorAll("input[data-h]").forEach(c=>{if(H.includes(c.dataset.h)){c.checked=true;t.classList.add("h"+c.dataset.h);}});box.addEventListener("change",e=>{const c=e.target.closest("input[data-h]");if(!c)return;t.classList.toggle("h"+c.dataset.h,c.checked);const now=[...box.querySelectorAll("input[data-h]:checked")].map(x=>x.dataset.h);try{localStorage.setItem("sar-hide2",JSON.stringify(now));}catch(e){}});})();
-$("#sar-cols").addEventListener("change",e=>{const c=e.target.closest("input[data-c]");if(!c)return;if(c.checked)SHOW.add(c.dataset.c);else{SHOW.delete(c.dataset.c);if(sortK===c.dataset.c){sortK="id";dir=1;}}drawHead();drawList();});
+$("#sar-cols").addEventListener("change",e=>{const c=e.target.closest("input[data-c]");if(!c)return;if(c.checked)SHOW.add(c.dataset.c);else{SHOW.delete(c.dataset.c);if(sortK===c.dataset.c){sortK="n";dir=-1;}}drawHead();drawList();});
 $("#sar-body").addEventListener("click",e=>{const b=e.target.closest("button.sar-more");if(!b)return;const w=b.parentNode.querySelector(".sar-why");const open=w.hidden;w.hidden=!open;b.setAttribute("aria-expanded",open);b.textContent=open?"less":"more";});
 $("#sar-clear").addEventListener("click",()=>{cell=null;q="";$("#sar-q").value="";draw();});
 /* saved filters of the list, under a tag, in this browser only (his ask, 2026-12-09) */
