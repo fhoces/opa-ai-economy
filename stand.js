@@ -41,13 +41,13 @@ function drawTable(){
  document.querySelectorAll("#xt-presets button[data-a]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===rowK&&b.dataset.b===colK&&!active().length));
  $("#xt-row").value=rowK; $("#xt-col").value=colK;
 }
-const EXTRA=[["yr","Year"],["topic","Main topic"],["mo","Main result of the study"],["t2","Second topic"],["usd","Cost of scoring (USD)"],["mdl","AI model that scored it"],["eff","Effort setting of the AI model"],["pl","Improvement plan"],["plc","Plan cost (USD)"],["ple","Est. cost to carry out (USD)"],["pla","Actual cost to carry out (USD)"]];
+const EXTRA=[["yr","Year"],["topic","Main topic"],["mo","Main result of the study"],["t2","Second topic"],["usd","Cost of the assessment (USD)"],["mdl","AI model that assessed it"],["eff","Effort setting of the AI model"],["pl","Improvement plan"],["plc","Plan cost (USD)"],["ple","Est. cost to carry out (USD)"],["pla","Actual cost to carry out (USD)"]];
 const SHOW=new Set();
 function xval(r,k){if(k==="topic")return r.topic<V.topic.values.length-1?V.topic.values[r.topic]:"";if(k==="usd")return r.usd==null?"":"$"+r.usd.toFixed(2);if(k==="plc")return r.plc==null?"":"$"+r.plc.toFixed(2);if(k==="ple")return r.pler||"";if(k==="pla")return r.pla==null?"":"$"+r.pla.toFixed(2);return r[k]||"";}
 function drawHead(){const tr=document.querySelector("table.sar thead tr");tr.querySelectorAll("th.sar-xh").forEach(t=>t.remove());
  EXTRA.filter(e=>SHOW.has(e[0])).forEach(e=>{const th=document.createElement("th");th.className="sar-xh";th.innerHTML="<button data-k=\""+e[0]+"\">"+esc(e[1])+" <span></span></button>";
   th.querySelector("button").addEventListener("click",()=>{if(sortK===e[0])dir=-dir;else{sortK=e[0];dir=(e[0]==="usd"||e[0]==="pla")?-1:1;}drawList();});tr.appendChild(th);});}
-const CHK={D:"one AI agent set the score, no second check yet",C:"another agent, working apart, did the scoring again and agreed",B:"other numbers re-run too",A:"confirmed by the authors or a person"};
+const CHK={D:"one AI agent made the assessment, no second check yet",C:"another agent, working apart, did the assessment again and agreed",B:"other numbers re-run too",A:"confirmed by the authors or a person"};
 const RANK={"":0,D:1,C:2,B:3,A:4};   /* checks D to A, A the best: letters do not sort in the right order */
 function cmp(a,b){const x=sortK==="chk"?RANK[a.chk]:a[sortK],y=sortK==="chk"?RANK[b.chk]:b[sortK];
  if((x==null||x==="")!==(y==null||y===""))return (x==null||x==="")?1:-1;  /* empty values stay at the bottom */
@@ -181,7 +181,7 @@ $("#sar-clear").addEventListener("click",()=>{cell=null;q="";$("#sar-q").value="
 draw();
 /* the figure "the scale and where the analyses are": one dot per analysis, drawn into the row of its level */
 document.querySelectorAll(".fn-dots[data-level]").forEach(box=>{const lv=+box.dataset.level;
- box.innerHTML=ALL.filter(r=>levelOf(r)===lv).map(r=>"<a class=\"fn-dot "+(lv<0?"sx":"l"+lv)+(RANK[r.chk]>RANK.D?" ver":"")+(r.lic?" lic":"")+"\" href=\""+esc(safe(r.link))+"\" target=\"_blank\" rel=\"noopener noreferrer\" title=\""+esc(r.title)+(RANK[r.chk]>RANK.D?" (checked by a second agent)":"")+(r.lic?" (needs a paid software licence)":"")+"\" aria-label=\""+esc(r.title)+(lv<0?", not scored yet":", a score of "+lv+" out of 7")+"\"></a>").join("");});
+ box.innerHTML=ALL.filter(r=>levelOf(r)===lv).map(r=>"<a class=\"fn-dot "+(lv<0?"sx":"l"+lv)+(RANK[r.chk]>RANK.D?" ver":"")+(r.lic?" lic":"")+"\" href=\""+esc(safe(r.link))+"\" target=\"_blank\" rel=\"noopener noreferrer\" title=\""+esc(r.title)+(RANK[r.chk]>RANK.D?" (checked by a second agent)":"")+(r.lic?" (needs a paid software licence)":"")+"\" aria-label=\""+esc(r.title)+(lv<0?", not assessed yet":", assessed at "+lv+" out of 7")+"\"></a>").join("");});
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-find]");if(!a)return;e.preventDefault();
  scope="all";DATA=ALL;conds=[];cell=null;q=a.dataset.find;$("#sar-q").value=q;draw();$("#list").scrollIntoView();});
 document.getElementById("sar-pages").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b||b.disabled)return;LISTPAGE=+b.dataset.p;drawList();document.getElementById("list").scrollIntoView();});
