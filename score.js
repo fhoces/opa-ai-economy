@@ -61,7 +61,8 @@ function draw(){
  $("#st-count").textContent=R.length?("Showing "+NUM(page*PER+1)+" to "+NUM(page*PER+slice.length)+" of "+NUM(R.length)+" studies"+(R.length<ALL.length?" (of "+NUM(ALL.length)+" in the census)":"")):"";
  let p="";
  if(pages>1){p+="<button type=\"button\" data-p=\""+(page-1)+"\""+(page===0?" disabled":"")+">Previous</button>";
-  for(let i=0;i<pages;i++)p+="<button type=\"button\" data-p=\""+i+"\""+(i===page?" aria-current=\"page\"":"")+">"+(i+1)+"</button>";
+  // a short row, as on the census list (the project lead, 30 December 2026, "Short row"); PROW is the census page's function, copied
+  PROW(page,pages,matchMedia("(max-width:600px)").matches?0:2).forEach(i=>{p+=i<0?"<span class=\"sar-gap\" aria-hidden=\"true\">\u2026</span>":"<button type=\"button\" data-p=\""+i+"\""+(i===page?" aria-current=\"page\"":"")+">"+(i+1)+"</button>";});
   p+="<button type=\"button\" data-p=\""+(page+1)+"\""+(page===pages-1?" disabled":"")+">Next</button>";}
  $("#st-pages").innerHTML=p;
  $("#st-win").scrollTop=0;
@@ -71,6 +72,8 @@ $("#st-cols").addEventListener("change",e=>{const k=e.target.dataset.c;if(!k)ret
 $("#st-q").addEventListener("input",e=>{q=e.target.value;page=0;draw();});
 $("#st-head").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;const k=b.dataset.k;
  if(sortK===k)dir=-dir;else{sortK=k;dir=(k==="n"||k==="final"||k==="chk"||k==="usd"||k==="plc")?-1:1;}page=0;draw();});
+function PROW(P,n,K){const s=new Set([0,n-1]);for(let i=P-K;i<=P+K;i++)if(i>=0&&i<n)s.add(i);if(n<=2*K+5)for(let i=0;i<n;i++)s.add(i);const a=[...s].sort((x,y)=>x-y),o=[];a.forEach((i,j)=>{if(j&&i-a[j-1]===2)o.push(i-1);else if(j&&i-a[j-1]>2)o.push(-1);o.push(i);});return o;}
+matchMedia("(max-width:600px)").addEventListener("change",()=>draw());
 $("#st-pages").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b||b.disabled)return;page=+b.dataset.p;draw();});
 $("#st-body").addEventListener("click",e=>{const b=e.target.closest(".sar-more");if(!b)return;const w=b.parentNode.querySelector(".sar-why");w.hidden=!w.hidden;b.setAttribute("aria-expanded",String(!w.hidden));});
 /* an example under a level fills the search box with its title */

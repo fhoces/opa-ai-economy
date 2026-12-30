@@ -1,4 +1,5 @@
 let LISTPAGE=0, LISTKEY="";
+function PROW(P,n,K){const s=new Set([0,n-1]);for(let i=P-K;i<=P+K;i++)if(i>=0&&i<n)s.add(i);if(n<=2*K+5)for(let i=0;i<n;i++)s.add(i);const a=[...s].sort((x,y)=>x-y),o=[];a.forEach((i,j)=>{if(j&&i-a[j-1]===2)o.push(i-1);else if(j&&i-a[j-1]>2)o.push(-1);o.push(i);});return o;}
 
 (function(){
 const P = window.STAND_DATA;
@@ -68,7 +69,7 @@ function drawList(){
  let what="";
  if(cell&&(cell[0]>=0||cell[1]>=0))what=" · "+[cell[0]>=0?V[rowK].values[cell[0]]:null,cell[1]>=0?V[colK].values[cell[1]]:null].filter(Boolean).join(" · ");
  $("#sar-count").textContent=NUM(rows.length)+" of "+NUM(VIEW.length)+" studies"+what+(pages>1?" · showing "+NUM(LISTPAGE*PER+1)+" to "+NUM(LISTPAGE*PER+shown.length):"");
- let lp="";if(pages>1){lp+="<button type=\"button\" data-p=\""+(LISTPAGE-1)+"\""+(LISTPAGE===0?" disabled":"")+">Previous</button>";for(let i=0;i<pages;i++)lp+="<button type=\"button\" data-p=\""+i+"\""+(i===LISTPAGE?" aria-current=\"page\"":"")+">"+(i+1)+"</button>";lp+="<button type=\"button\" data-p=\""+(LISTPAGE+1)+"\""+(LISTPAGE===pages-1?" disabled":"")+">Next</button>";}$("#sar-pages").innerHTML=lp;
+ let lp="";if(pages>1){lp+="<button type=\"button\" data-p=\""+(LISTPAGE-1)+"\""+(LISTPAGE===0?" disabled":"")+">Previous</button>";PROW(LISTPAGE,pages,matchMedia("(max-width:600px)").matches?0:2).forEach(i=>{lp+=i<0?"<span class=\"sar-gap\" aria-hidden=\"true\">…</span>":"<button type=\"button\" data-p=\""+i+"\""+(i===LISTPAGE?" aria-current=\"page\"":"")+">"+(i+1)+"</button>";});lp+="<button type=\"button\" data-p=\""+(LISTPAGE+1)+"\""+(LISTPAGE===pages-1?" disabled":"")+">Next</button>";}$("#sar-pages").innerHTML=lp;$("#sar-pages-top").innerHTML=lp;
  $("#sar-clear").hidden=!(what||t);
  document.querySelectorAll("table.sar th button").forEach(b=>{const on=b.dataset.k===sortK;b.querySelector("span").textContent=on?(dir>0?"▲":"▼"):"";b.closest("th").setAttribute("aria-sort",on?(dir>0?"ascending":"descending"):"none");});
 }
@@ -184,5 +185,6 @@ document.querySelectorAll(".fn-dots[data-level]").forEach(box=>{const lv=+box.da
  box.innerHTML=ALL.filter(r=>levelOf(r)===lv).map(r=>"<a class=\"fn-dot "+(lv<0?"sx":"l"+lv)+(RANK[r.chk]>RANK.D?" ver":"")+(r.lic?" lic":"")+"\" href=\""+esc(safe(r.link))+"\" target=\"_blank\" rel=\"noopener noreferrer\" title=\""+esc(r.title)+(RANK[r.chk]>RANK.D?" (checked by a second agent)":"")+(r.lic?" (needs a paid software licence)":"")+"\" aria-label=\""+esc(r.title)+(lv<0?", not assessed yet":", assessed at "+lv+" out of 6")+"\"></a>").join("");});
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-find]");if(!a)return;e.preventDefault();
  scope="all";DATA=ALL;conds=[];cell=null;q=a.dataset.find;$("#sar-q").value=q;draw();$("#list").scrollIntoView();});
-document.getElementById("sar-pages").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b||b.disabled)return;LISTPAGE=+b.dataset.p;drawList();document.getElementById("list").scrollIntoView();});
+const TH=window.STAND_TH||{},BASE=new Map(ALL.map(r=>[r.id,[r.final,r.now,r.up,r.tried]]));const TRS={};Object.entries(window.STAND_TRIED||{}).forEach(([k,v])=>TRS[k]=new Set(v));const TN=V.tried.values.push("No: matches at 10 percent, not at this threshold")-1;V.tried.note+=" At a match threshold below 10 percent, chosen above the census flow, a study that matches at 10 percent but not at the threshold chosen reads \u201cNo: matches at 10 percent, not at this threshold\u201d.";document.addEventListener("census-threshold",e=>{const t=e.detail.t,d=TH[t]||{},m=TRS[t];ALL.forEach(r=>{const b=BASE.get(r.id),x=d[r.id];r.final=x?x[0]:b[0];r.now=x?x[1]:b[1];if(b[2])r.up=x?x[1]+1:b[2];r.tried=m&&m.has(r.id)?TN:b[3];});const n=document.getElementById("xt-th");if(n)n.textContent=TH[t]?" The levels are those at a match threshold of "+t+" percent, chosen above the census flow; the assessments use 10 percent.":"";cell=null;draw();});
+matchMedia("(max-width:600px)").addEventListener("change",()=>drawList());["sar-pages-top","sar-pages"].forEach(id=>{const v=document.getElementById(id);v.addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b||b.disabled)return;const w=b.textContent;LISTPAGE=+b.dataset.p;drawList();document.querySelector(".sar-wrap").scrollTop=0;if(id==="sar-pages-top"){const f=[...v.querySelectorAll("button")].find(x=>x.textContent===w&&!x.disabled)||v.querySelector("[aria-current]");if(f)f.focus();}else{const h=document.getElementById("list");h.scrollIntoView();h.tabIndex=-1;h.focus({preventScroll:true});}});});
 })();
