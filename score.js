@@ -1,4 +1,4 @@
-/* The scoring page of the four-page site: the dots of the seven levels, and the table of every analysis
+/* The scoring page of the four-page site: the dots of the six levels, and the table of every analysis
    (search, columns to add or remove, 100 rows a page in a window of about 10, numbered pages). Reads window.STAND_DATA. */
 (function(){
 const P=window.STAND_DATA, ALL=P.rows, V={};
@@ -6,7 +6,7 @@ P.vars.forEach(v=>V[v.key]=v);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const safe=u=>/^https?:\/\//i.test(u)?u:"#";
-const levelOf=r=>r.final>=8?-1:r.final<=2?[1,2,2][r.final]:r.final;
+const levelOf=r=>r.final>=6?-1:r.final+1;   /* final: k-1 for level k (levels 1 to 6 since 29 December 2026), 6 not assessed, 7 essay */
 const RANK={"":0,D:1,C:2,B:3,A:4};
 /* the words of build_landing.CHECK, one definition on every page (21 December 2026) */
 const CHK={D:"one AI agent made the assessment, no second check yet",C:"another agent, working apart, did the assessment again and agreed",B:"other numbers re-run too",A:"confirmed by the authors or a person"};
@@ -20,8 +20,8 @@ const COLS=[
  ["yr","Year",0,r=>esc(r.yr),r=>r.yr],
  ["topic","Main topic",1,r=>r.topic<NOTOPIC?esc(V.topic.values[r.topic]):"",r=>r.topic<NOTOPIC?V.topic.values[r.topic]:""],
  ["n","Cited by census studies",1,r=>String(r.n),r=>r.n],
- ["stage","Files found",0,r=>(r.stage===V.stage.values.length-1&&r.final<8?"":esc(V.stage.values[r.stage]))+(r.tags.length?"<br>"+r.tags.map(x=>"<span class=\"sar-tag\">"+esc(x)+"</span>").join(""):""),r=>r.stage],
- ["final","Assessment (out of 7)",1,r=>r.final>=8?"<span class=\"sar-none\">"+(r.final===9?"essay":"not assessed")+"</span>":"<i class=\"sar-stp l"+levelOf(r)+"\"></i>"+esc(V.final.values[r.final].replace(/^Level (.+) of 7$/,"$1"))+(r.fnote?"<span hidden> · "+esc(r.fnote)+"</span>":""),r=>r.final>=8?"":levelOf(r)],
+ ["stage","Files found",0,r=>(r.stage===V.stage.values.length-1&&r.final<6?"":esc(V.stage.values[r.stage]))+(r.tags.length?"<br>"+r.tags.map(x=>"<span class=\"sar-tag\">"+esc(x)+"</span>").join(""):""),r=>r.stage],
+ ["final","Assessment (out of 6)",1,r=>r.final>=6?"<span class=\"sar-none\">"+(r.final===7?"essay":"not assessed")+"</span>":"<i class=\"sar-stp l"+levelOf(r)+"\"></i>"+esc(V.final.values[r.final].replace(/^Level (.+) of 6$/,"$1"))+(r.fnote?"<span hidden> · "+esc(r.fnote)+"</span>":""),r=>r.final>=6?"":levelOf(r)],
  ["chk","Check",1,r=>r.chk?"<b>"+r.chk+"</b>":"",r=>r.chk?RANK[r.chk]:""],
  ["mo","Main result of the study",0,r=>esc(r.mo),r=>r.mo],
  ["t2","Second topic",0,r=>esc(r.t2),r=>r.t2],
@@ -77,6 +77,6 @@ $("#st-body").addEventListener("click",e=>{const b=e.target.closest(".sar-more")
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-find]");if(!a)return;e.preventDefault();q=a.dataset.find;$("#st-q").value=q;page=0;draw();$("#table").scrollIntoView();});
 /* the dots: one per analysis, in the row of its level */
 document.querySelectorAll(".fn-dots[data-level]").forEach(box=>{const lv=+box.dataset.level;
- box.innerHTML=ALL.filter(r=>levelOf(r)===lv).map(r=>"<a class=\"fn-dot "+(lv<0?"sx":"l"+lv)+(RANK[r.chk]>RANK.D?" ver":"")+(r.lic?" lic":"")+"\" href=\""+esc(safe(r.link))+"\" target=\"_blank\" rel=\"noopener noreferrer\" title=\""+esc(r.title)+"\" aria-label=\""+esc(r.title)+(lv<0?", not assessed":", assessed at "+lv+" out of 7")+"\"></a>").join("");});
+ box.innerHTML=ALL.filter(r=>levelOf(r)===lv).map(r=>"<a class=\"fn-dot "+(lv<0?"sx":"l"+lv)+(RANK[r.chk]>RANK.D?" ver":"")+(r.lic?" lic":"")+"\" href=\""+esc(safe(r.link))+"\" target=\"_blank\" rel=\"noopener noreferrer\" title=\""+esc(r.title)+"\" aria-label=\""+esc(r.title)+(lv<0?", not assessed":", assessed at "+lv+" out of 6")+"\"></a>").join("");});
 draw();
 })();

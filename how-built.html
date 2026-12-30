@@ -41,9 +41,9 @@ p { margin: 0 0 0.9rem; }
 .eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
 .col { max-width: 40rem; }
 
-:root { --level-1: #6dbda2; --level-2: #53ab8f; --level-3: #36967a; --level-4: #168064; --level-5: #006850; --level-6: #00513d; --level-7: #003b2b; --level-none: #a9b0ad; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --level-1: #215243; --level-2: #266854; --level-3: #2b7f67; --level-4: #36967a; --level-5: #46b191; --level-6: #5ccca9; --level-7: #80e9c6; --level-none: #4d5653; } }
-:root[data-theme="dark"] { --level-1: #215243; --level-2: #266854; --level-3: #2b7f67; --level-4: #36967a; --level-5: #46b191; --level-6: #5ccca9; --level-7: #80e9c6; --level-none: #4d5653; }
+:root { --level-1: #53ab8f; --level-2: #36967a; --level-3: #168064; --level-4: #006850; --level-5: #00513d; --level-6: #003b2b; --level-none: #a9b0ad; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --level-1: #266854; --level-2: #2b7f67; --level-3: #36967a; --level-4: #46b191; --level-5: #5ccca9; --level-6: #80e9c6; --level-none: #4d5653; } }
+:root[data-theme="dark"] { --level-1: #266854; --level-2: #2b7f67; --level-3: #36967a; --level-4: #46b191; --level-5: #5ccca9; --level-6: #80e9c6; --level-none: #4d5653; }
 .topnav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem 1.25rem; font-family: var(--display); border-bottom: 1px solid var(--line); margin-bottom: 1.6rem; }
 .topnav a { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.55rem; align-content: start; color: var(--muted); text-decoration: none; padding: 0.15rem 0 0.6rem; border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .topnav a:hover { color: var(--ink); }
@@ -243,7 +243,7 @@ gives every rule in full.</p>
 <p>The approach of this project, the Open Policy Census, has four stages. Stage 1, building the census, ends when a study is in the census with its variables:
 the answers to nine coded questions, its topic, its month of publication, and its citation count (how many census
 studies cite it). Stage 2, the reproducibility assessment, looks for the authors' data and code, tries to run what they published, and ends
-with a level from 1 to 7. Stage 3 writes a plan to raise a study's level, and carries it out. Stage 4 turns the study into an open policy analysis:
+with a level from 1 to 6. Stage 3 writes a plan to raise a study's level, and carries it out. Stage 4 turns the study into an open policy analysis:
 a public site where a reader can change the inputs and assumptions of the analysis, see the result move, and trace
 each one into the code. This page is about stage 1.</p>
 <p>The colours mean the same in both diagrams: blue for what the searches and sources found, orange for works cited
