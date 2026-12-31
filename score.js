@@ -9,7 +9,7 @@ const safe=u=>/^https?:\/\//i.test(u)?u:"#";
 const levelOf=r=>r.final>=6?-1:r.final+1;   /* final: k-1 for level k (levels 1 to 6 since 29 December 2026), 6 not assessed, 7 essay */
 const RANK={"":0,D:1,C:2,B:3,A:4};
 /* the words of build_landing.CHECK, one definition on every page (21 December 2026) */
-const CHK={D:"one AI agent made the assessment, no second check yet",C:"another agent, working apart, did the assessment again and agreed",B:"other numbers re-run too",A:"confirmed by the authors or a person"};
+const CHK={D:"assessed once with an AI agent, no second check yet",C:"assessed again separately with another AI agent, and the two agreed",B:"other numbers re-run too",A:"confirmed by the authors or a person"};
 const NOTOPIC=V.topic.values.length-1;
 const NUM=n=>n.toLocaleString("en-US");
 const money=x=>x==null?"":"$"+x.toFixed(2);
@@ -29,7 +29,7 @@ const COLS=[
  ["plc","Cost of writing the plan (USD)",0,r=>money(r.plc),r=>r.plc],
  ["ple","Estimated cost to carry it out (USD)",0,r=>esc(r.pler||""),r=>r.ple],
  ["usd","Cost of the assessment (USD)",0,r=>money(r.usd),r=>r.usd],
- ["mdl","AI model that assessed it",0,r=>esc(r.mdl),r=>r.mdl],
+ ["mdl","AI model used for the assessment",0,r=>esc(r.mdl),r=>r.mdl],
  ["eff","Effort setting of the AI model",0,r=>esc(r.eff),r=>r.eff],
 ];
 const PHONE=matchMedia("(max-width:640px)").matches;   /* a phone starts without the authors and the topic, so the title has room (21 December 2026) */

@@ -190,15 +190,15 @@ table.sar td.sar-who,table.sar th.sar-whoh{width:7.4rem;max-width:7.4rem}   /* "
 how an assessment is reached, where every study of the census stands, what happens to a study that enters the census
 later, and what is written down at each step. The six levels are on <a href="score.html">the assessment page</a>.</p>
 <p>The approach of this project, the Open Policy Census, has four stages: building the census, the reproducibility assessment, improvement, and open policy analyses. This page is
-about the second. When a study enters the census, an agent loads its text to answer nine specific questions and to
-take out its reference list. The assessment is the first time a study is read in full.</p>
+about the second. When a study enters the census, its text is loaded with an AI agent to answer nine specific questions
+and to take out its reference list. The assessment is the first time a study is read in full.</p>
 </div>
 
 <h2 id="method">The method</h2>
 <div class="figpanel fig-method"><svg viewBox="0 0 1056 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How one study is assessed">
 <defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5552"/></marker></defs>
 <text class="h1" x="24" y="40">How one study is assessed</text>
-<text class="sub" x="24" y="64">Two AI agents, and a third when the code can run. Nothing is written in place of the authors' code; the assessment describes the study as published.</text>
+<text class="sub" x="24" y="64">Two AI agents are used, and a third when the code can run. Nothing is written in place of the authors' code; the assessment describes the study as published.</text>
 <text class="lane s0" x="24" y="100">THE STUDY</text>
 <rect class="box s0" x="24" y="188" width="170" height="104" rx="6"/>
 <text class="tb" x="36" y="209">A study on the list</text>
@@ -226,7 +226,7 @@ take out its reference list. The assessment is the first time a study is read in
 <text class="ts" x="546" y="185">all the data, or paid software</text>
 <rect class="box s2" x="534" y="268" width="230" height="104" rx="6"/>
 <text class="tb" x="546" y="289">Code and data, free</text>
-<text class="ts" x="546" y="308">a further agent runs the</text>
+<text class="ts" x="546" y="308">re-run with a further agent:</text>
 <text class="ts" x="546" y="325">authors' own code and data,</text>
 <text class="ts" x="546" y="342">as published</text>
 <text class="lane s3" x="794" y="100">3 · THE ASSESSMENT</text>
@@ -243,34 +243,34 @@ take out its reference list. The assessment is the first time a study is read in
 <text class="ts w2" x="806" y="325">matched from processed data (5),</text>
 <text class="ts w2" x="806" y="342">matched from raw data (6)</text>
 <text class="foot" x="24" y="406">Matched: within 10 percent of the published main result, in the same direction. Every edit to the authors' files (a path, a package version) is recorded with the run.</text>
-<text class="foot" x="24" y="424">Check D: one AI agent made the assessment, no second check yet. Check C: another agent, working apart, did the assessment again and agreed.</text>
+<text class="foot" x="24" y="424">Check D: assessed once with an AI agent, no second check yet. Check C: assessed again separately with another AI agent, and the two agreed.</text>
 </svg></div>
 <p class="figcap">How one study is assessed. On a narrow screen, the figure scrolls sideways.</p>
 <div class="prose">
-<p>Assessing a study takes two AI agents, one after the other, and a third one when there is code to run. Nothing is run
-until the first two are done, and the second starts from what the first leaves.</p>
-<p><b>The first look (an Opus agent).</b> It gets the study ready to be read. The census holds only a short record of
-each study, so this agent saves the paper itself and looks for the authors' files: a repository, a replication package,
-a data page. It saves what it can open on an external disk. For every address it could not open, it writes down why,
-for example a data archive that asks for a sign-in. It ends with a one-page summary: what is saved, what was refused,
-what is missing. For the study <i>The Growth of Low-Skill Service Jobs and the Polarization of the US Labor Market</i>
-(Autor and Dorn), this agent found the authors' replication package on a data archive, which needs a sign-in, and
-noted that the saved paper was an earlier working paper and not the journal version.</p>
-<p><b>The reading (a Sonnet agent, with an Opus adviser).</b> It reads the study: its method sections and, where needed, its appendix. It asks four
-questions of the method: does the paper state its data and sample, how its variables are built, the calculation, and
-which cases are kept. It names the main output, or main result: the one number, table or figure the study leans on. Then it looks for
-the authors' files, lists what each one holds, and traces the main output to the script that makes it. It does not
-run anything. A study with nothing that can run as published gets a level from 1 to 3 here.</p>
+<p>A study is assessed in two steps, one after the other, each done with an AI agent, and a third step when there is code to
+run. Nothing is run until the first two steps are done, and the second starts from what the first leaves.</p>
+<p><b>The first look (with an Opus agent).</b> This step gets the study ready to be read. The census holds only a short
+record of each study, so the paper itself is saved and the authors' files are looked for: a repository, a replication
+package, a data page. What can be opened is saved on an external disk. For every address that could not be opened, the
+reason is written down, for example a data archive that asks for a sign-in. The step ends with a one-page summary: what is
+saved, what was refused, what is missing. For the study <i>The Growth of Low-Skill Service Jobs and the Polarization of the US Labor Market</i>
+(Autor and Dorn), the authors' replication package was found on a data archive, which needs a sign-in, and the saved
+paper was noted to be an earlier working paper and not the journal version.</p>
+<p><b>The reading (with a Sonnet agent and an Opus adviser).</b> The study is read: its method sections and, where needed, its appendix. Four
+questions are asked of the method: does the paper state its data and sample, how its variables are built, the calculation, and
+which cases are kept. The main output, or main result, is named: the one number, table or figure the study leans on. Then the
+authors' files are looked for, what each one holds is listed, and the main output is traced to the script that makes it.
+Nothing is run. A study with nothing that can run as published gets a level from 1 to 3 here.</p>
 <p><b>Which models, and since when.</b> Since 2 December 2026, a new study is assessed with the first look on Opus
-and the reading on Sonnet. The Sonnet agent can ask an Opus agent for a second opinion before it settles a level.
+and the reading on Sonnet. During the reading, an Opus adviser can be asked for a second opinion before a level is settled.
 The assessments made before that mostly used a Sonnet first look and an Opus
 reading (about 30 of the earliest readings used another Claude model, Fable). The choice follows a test of cheaper ways to assess, described
 in <a href="#note3">Note 3</a>.</p>
-<p><b>Running.</b> When the authors published code and data, and the code needs no paid software, a further agent
-runs the authors' own code on their own data, as published, and compares its main output with the published one.
+<p><b>Running.</b> When the authors published code and data, and the code needs no paid software, the authors'
+own code is run on their own data, as published, with a further AI agent, and its main output is compared with the published one.
 Nothing is written in place of the authors' code. The edits a run needs (a path on the authors' machine, a package
 version) are recorded. The result is a level from 4 to 6.</p>
-<p><b>Checks.</b> <b>D</b>: one AI agent made the assessment, no second check yet. <b>C</b>: another agent, working apart, did the assessment again and agreed. <b>B</b> and <b>A</b> are stronger checks and are not used yet. Agreed means that the other agent, in its own session, reached the same main result
+<p><b>Checks.</b> <b>D</b>: assessed once with an AI agent, no second check yet. <b>C</b>: assessed again separately with another AI agent, and the two agreed. <b>B</b> and <b>A</b> are stronger checks and are not used yet. Agreed means that the second assessment, made in a separate session, reached the same main result
 and the same level.</p>
 </div>
 
@@ -328,7 +328,7 @@ no Altmetric number of a single study.</p></div>
 <text class="tb" x="726.6666666666666" y="263">Cited by census studies, 0 to 4: 1,126</text>
 <text class="ts" x="726.6666666666666" y="282">read so far: 468</text>
 <text class="ts" x="726.6666666666666" y="299">not read yet: 658</text>
-<text class="lane s1" x="24" y="342">STEP 3 · READING: AN AGENT READS EACH STUDY</text>
+<text class="lane s1" x="24" y="342">STEP 3 · READING: EACH STUDY IS READ WITH AN AGENT</text>
 <path class="ln" d="M182.66666666666666,312 V324"/>
 <path class="ln" d="M528.0,312 V324"/>
 <path class="ln" d="M873.3333333333333,312 V324"/>
@@ -396,14 +396,14 @@ no Altmetric number of a single study.</p></div>
 <text class="ts w2" x="804.0" y="687">paid software, level 3: 44</text>
 <text class="ts w2" x="804.0" y="704"></text>
 <text class="ts w2" x="804.0" y="721">cost a study 8.91; the 44: 6.20</text>
-<text class="foot" x="24" y="786">Checks: 810 at check D (one AI agent made the assessment, no second check yet), 3 at check C (another agent, working apart, did the assessment again and agreed).</text>
-<text class="foot" x="24" y="804">Cost a study: what the AI agents used, the reading and the run together. Two of the 44 studies that need paid software had a run in a free program: one</text>
+<text class="foot" x="24" y="786">Checks: 810 at check D (assessed once with an AI agent, no second check yet), 3 at check C (assessed again separately with another AI agent, and the two agreed).</text>
+<text class="foot" x="24" y="804">Cost a study: the use of AI agents, for the reading and the run together. Two of the 44 studies that need paid software had a run in a free program: one</text>
 <text class="foot" x="24" y="822">stopped at install (10.45 dollars), one recomputed a table that is not its result about computers (5.37 dollars). One study, assessed from an open</text>
 <text class="foot" x="24" y="840">policy analysis built before, has no assessment cost and is left out of the averages.</text>
 <text class="foot" x="24" y="858">Plus 1 study outside the six topics, assessed too: in the tables, not in this figure.</text>
 </svg></div>
 <p class="figcap">The flow of the census through the reproducibility assessment. Each box says how many studies reach it and how many stop
-there. The cost of a study is what the AI agents used, in dollars, for every agent that worked on it. On a narrow
+there. The cost of a study is the price, in dollars, of the AI agents used on it at every step. On a narrow
 screen, the figure scrolls sideways.</p>
 
 <div class="notes">
@@ -411,8 +411,8 @@ screen, the figure scrolls sideways.</p>
 <ul>
 <li>Version read: the copy assessed (the most recent one with the authors' files, for example the journal article
 over the working paper).</li>
-<li>Main output: the one number, table or figure the study leans on, where it is, and who named it (the authors or
-the agent).</li>
+<li>Main output: the one number, table or figure the study leans on, where it is, and whether the authors named it or
+it was chosen in the reading.</li>
 <li>Four questions on the method, each stated in full, in part or not: the data and sample, how the variables are
 built, the calculation, which cases are kept.</li>
 <li>What the authors published: no code or data; some data, no code; code, but not all the data; code
@@ -427,7 +427,7 @@ and data (step 4).</li>
 <li>Data: raw or already processed (this later decides level 6 against level 5), and what the code reads that is
 missing.</li>
 <li>What a run needs: data, software and versions, web addresses, paths of the authors' machine.</li>
-<li>Easy or hard, which decides the agent that runs it.</li>
+<li>Easy or hard, which decides the model used to run it.</li>
 <li>Differences between the paper and the code, noted, not fixed.</li>
 </ul>
 <p><b>Note 2. One count of citations.</b> Every study is placed in a band by its count of citing census studies on
@@ -437,15 +437,15 @@ list were drawn when they had fewer citations than today.</p>
 
 <details class="nw-fold" id="note3"><summary>Note 3. A test of cheaper ways to assess (2 December 2026)</summary>
 <div class="notes">
-<p><b>The question.</b> Could the assessment cost less? We tried two ideas: a cheaper agent for the reading, and a first
-look that also chooses who reads.</p>
-<p><b>What was run.</b> Five studies that had already been assessed were assessed again, blind: the agents did not see the
-earlier verdict. Each study went through three setups, with today's reading instructions in all three.</p>
+<p><b>The question.</b> Could the assessment cost less? We tried two ideas: a cheaper model for the reading, and a first
+look that also chooses the model for the reading.</p>
+<p><b>What was run.</b> Five studies that had already been assessed were assessed again, blind: the earlier verdict was not shown in
+any of the runs. Each study went through three setups, with today's reading instructions in all three.</p>
 <ul>
-<li>A. The first look as before (Sonnet), then an Opus agent reads.</li>
-<li>B. The same first look, then a Sonnet agent reads. Only the model changes.</li>
-<li>C. An Opus agent does the first look and then chooses the reader. It chose Sonnet twice and Sonnet with an Opus
-adviser three times. It never chose the cheapest model, Haiku.</li>
+<li>A. The first look as before (Sonnet), then the reading with an Opus agent.</li>
+<li>B. The same first look, then the reading with a Sonnet agent. Only the model changes.</li>
+<li>C. The first look with an Opus agent, a step in which the model for the reading is also chosen. Sonnet was chosen twice and
+Sonnet with an Opus adviser three times. The cheapest model, Haiku, was never chosen.</li>
 </ul>
 <p><b>Levels.</b> The last column is the level the project now holds to be right.</p>
 <div class="tablewrap"><table class="vars">
@@ -454,7 +454,7 @@ adviser three times. It never chose the cheapest model, Haiku.</li>
 </table></div>
 <p>Matching the right level: A on 5 of 5 studies, B on 4, C on
 4.</p>
-<p><b>Cost.</b> What the agents used, priced from their own records, over the five studies: A 15.29 dollars,
+<p><b>Cost.</b> The use of the agents, priced from their own records, over the five studies: A 15.29 dollars,
 B 14.53, C 15.16. A and B do not include the first look, which costs about 20 to 30 cents a study on
 Sonnet. C includes its own. With that added, the three setups cost about the same.</p>
 <p><b>What it showed.</b></p>
@@ -510,5 +510,5 @@ fetched, with its date and checksum; every edit to the authors' files; raw or pr
 <tr><td></td><td>Cost of a study, by step and model.</td><td>cost table</td></tr>
 </table></div>
 </main>
-<footer class="sitefoot"><nav aria-label="All pages"><ul><li><a href="index.html">The census</a><ul><li><a href="how-built.html">How it is built</a></li></ul></li><li><a href="score.html">The assessment</a><ul><li><a href="how-scored.html" aria-current="page">How it is assessed</a></li></ul></li><li><a href="improve.html">Improvement</a></li><li><a href="opas.html">Open policy analyses</a></li></ul></nav><p class="madeby">Developed by <a href="https://fhoces.github.io/" target="_blank" rel="noopener">Fernando Hoces de la Guardia</a></p></footer>
+<footer class="sitefoot"><nav aria-label="All pages"><ul><li><a href="index.html">The census</a><ul><li><a href="how-built.html">How it is built</a></li></ul></li><li><a href="score.html">The assessment</a><ul><li><a href="how-scored.html" aria-current="page">How it is assessed</a></li><li><a href="costs.html">What each step cost</a></li></ul></li><li><a href="improve.html">Improvement</a></li><li><a href="opas.html">Open policy analyses</a></li></ul></nav><p class="madeby">Developed by <a href="https://fhoces.github.io/" target="_blank" rel="noopener">Fernando Hoces de la Guardia</a></p></footer>
 </body></html>

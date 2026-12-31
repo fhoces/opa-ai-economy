@@ -316,7 +316,7 @@ by census studies, green for what is in the census, grey for the rest.</p>
 
   <rect class="box" x="322" y="384" width="158" height="52" rx="6"/>
   <text class="tb" x="334" y="402">Title filter</text>
-  <text class="ts" x="334" y="416">60 checked again</text><text class="ts" x="334" y="429">by a stronger model</text>
+  <text class="ts" x="334" y="416">60 checked again</text><text class="ts" x="334" y="429">with a stronger model</text>
   <path class="ar" d="M401,436 L401,460"/>
 
   <rect class="out" x="314" y="462" width="174" height="62" rx="8"/>
@@ -415,7 +415,7 @@ by census studies, green for what is in the census, grey for the rest.</p>
   <text class="t" x="556" y="708">The studies the census cites most are found</text>
   <text class="ts" x="556" y="722">all those cited by 5 or more census studies; a miss means a broken step</text>
   <text class="t" x="556" y="744">What was set aside is checked on a sample</text>
-  <text class="ts" x="556" y="758">a stronger model checks again 60 titles set aside; above 10 percent, all of them</text>
+  <text class="ts" x="556" y="758">60 titles set aside checked again with a stronger model; above 10 percent, all</text>
   <text class="t" x="556" y="780">Every source's yield is reported, and everything is kept</text>
   <text class="ts" x="556" y="794">every search, result and decision, with its date, so anyone can check each step</text>
 </svg></div>
@@ -427,11 +427,11 @@ screen, the figure scrolls sideways.</p>
 sources: arXiv, the full listings of 32 publishers of working papers and reports, the sites of research institutions,
 a fixed set of web searches, and the works cited by the studies already in the census. Each candidate is checked
 against every document the census has ever recorded, including those it left out, so nothing is counted twice. Then
-the title filter, a small AI model, looks only at the title and sets aside what is plainly out of scope. A stronger AI
-model checks again a sample of what was set aside, to catch mistakes.</p>
-<p><b>Applying the rules.</b> A copy of each remaining candidate is saved, the full text where possible. AI agents
-(Claude models, each given a written brief) load the text. One records the document's headline numbers, its main
-results. Another answers nine questions about it. Every number and every answer comes with a quote from the document.
+the title filter, run with a small AI model, sets aside what is plainly out of scope from the title alone. A sample of
+what was set aside is checked again with a stronger AI model, to catch mistakes.</p>
+<p><b>Applying the rules.</b> A copy of each remaining candidate is saved, the full text where possible. The text
+is loaded with AI agents (Claude models, each given a written brief), and two things are taken from it: the document's
+headline numbers, its main results, and the answers to nine questions about it. Every number and every answer comes with a quote from the document.
 A script checks that each quote is in the saved text, and then applies the written rules. In short, a candidate
 enters when it is not a copy of a study already listed, it is an analysis, AI is its subject, and it states a number
 on an economic outcome. A few cases need more, such as two census studies that cite it (see "The rules" below). What
@@ -588,18 +588,18 @@ their date: arXiv, the publishers' listings, the institutions' sites and the fix
 reported through the form on the census page are added to the candidates. The fifth source, the works cited by
 census studies, comes in at "Follow the references", below.</li>
 <li><b>Narrow.</b> Anything the census has already recorded is removed. The title filter sets aside what is plainly
-out of scope, and a stronger AI model checks again a sample of what it set aside. If the stronger model would let in
-more than one in ten of that sample, it checks every title set aside.</li>
+out of scope, and a sample of what it set aside is checked again with a stronger AI model. If that check would let in
+more than one in ten of the sample, every title set aside is checked.</li>
 <li><b>Save a copy.</b> A script saves each remaining document. A page that refuses the script (a sign-in wall, a
 bot check) is opened in the project lead's own browser, with the project lead present, and saved from there.</li>
-<li><b>Load and apply the rules.</b> AI agents load the text. One records the headline numbers, another answers the
-nine questions, each with a quote. A script checks the quotes and applies the rules.</li>
+<li><b>Load and apply the rules.</b> The text is loaded with AI agents, and the headline numbers and the answers to
+the nine questions are taken from it, each with a quote. A script checks the quotes and applies the rules.</li>
 <li><b>Enter.</b> A candidate that passes enters the census at once. It gets its topic (one of a fixed list, named
 for the economic outcome its main number is about) and its month of publication. The project lead can remove any
 study, with a reason. Candidates the script left out are kept, and the project lead can bring one back.</li>
 <li><b>Follow the references.</b> The reference lists of the new studies are taken out. Cited works that two or more
 census studies now cite go through the same steps as the other candidates, from "Narrow" to "Enter". One step is
-added after the title filter: since a reference gives no address, an AI agent searches for a link. The reference lists of the studies
+added after the title filter: since a reference gives no address, a link is searched for with an AI agent. The reference lists of the studies
 that enter this way are taken out in turn, and this repeats until a round brings no new work.</li>
 <li><b>Record.</b> Every search, result and decision is kept with its date, and so is every document that was
 dropped, with the step and the reason. An update must also pass three checks. Every study that five or more census
@@ -624,8 +624,8 @@ optional second check, and the session that runs the agents.</p>
 </div></details>
 <div class="prose">
 <p>A second, independent check of every verdict (the rules' in or out for a document) is optional. It was run once,
-on the first 633 documents loaded in December: a second AI agent coded each one again, and a larger model (Claude Opus)
-settled the disagreements. It changed 28 of those verdicts, 4 in 100. It cost about a sixth of what the AI agents of that
+on the first 633 documents loaded in December: each one was coded again with a second AI agent, and the disagreements
+were settled with a larger model (Claude Opus). It changed 28 of those verdicts, 4 in 100. It cost about a sixth of what the AI agents of that
 update cost in all. Since then entry follows the rules alone, and the project lead can order the second check for any
 update.</p>
 </div>
@@ -658,30 +658,30 @@ two-citation rule" below.</li>
 that each hold the whole of one book are one study. A chapter with its own web address (a DOI) and its own authors is
 its own study. Working-paper copies on RePEc are matched by their series number.</p>
 <h3>The title filter</h3>
-<p>A small AI model checks each title, with its authors and source, and sets a candidate aside only when the title
-plainly shows one of four things. It is not about AI or data centers. Nothing it could measure is economic, as with a
+<p>Each title, with its authors and source, is checked with a small AI model, and a candidate is set aside only
+when the title plainly shows one of four things. It is not about AI or data centers. Nothing it could measure is economic, as with a
 method for training or testing AI models. It is not an analysis (news, opinion, a speech, a book on sale). Or its link
 leads to a different document. In doubt, the candidate passes. Since 8 December 2026 the second reason also covers a
-title that is plainly an AI method for predicting prices or for trading. In each update a stronger model checks again a sample
-of 60 titles set aside among the candidates from the sources, and another 60 among the cited works. Every title set aside is kept with its reason.</p>
+title that is plainly an AI method for predicting prices or for trading. In each update a sample of
+60 titles set aside among the candidates from the sources, and another 60 among the cited works, is checked again with a stronger model. Every title set aside is kept with its reason.</p>
 <h3>The two-citation rule</h3>
 <p>Since 4 December 2026 a cited work is followed only when two or more census studies cite it. The reason is cost:
 five in six new cited works have a single citation, and few of those turn out to be in scope. A work with one citation
 is not lost. It waits on a list, before its title is checked, and it goes through the steps when a second census study cites it. Studies that
 entered before this rule stay in, whatever their count.</p>
 <h3>Finding a link, and saving a copy</h3>
-<p>A cited work comes as a line of a reference list, with no address. An AI agent searches the web for it, with at
-most two searches. If no link is found, the work is searched again in each of the next three updates, then left as
+<p>A cited work comes as a line of a reference list, with no address. It is searched for on the web with an AI
+agent, in at most two searches. If no link is found, the work is searched again in each of the next three updates, then left as
 "no link found". With a link, a script saves the document. Pages that refuse the script are opened in the project
 lead's browser, with the project lead at the computer to pass any sign-in or bot check. Papers whose only copy is on
 SSRN are saved the same way and never by script. A book on sale is not fetched. A page with nothing on it stops
 there, and is listed as having no usable copy.</p>
 <h3>Loading and coding</h3>
-<p>An AI agent loads each document and writes a record for it: its authors, date and kind, its headline numbers with a quote for
-each, and its reference list. A second AI agent then answers nine questions about it, each with a quote: what kind of
+<p>Each document is loaded with an AI agent, and a record is written for it: its authors, date and kind, its headline numbers with a quote for
+each, and its reference list. Nine questions about it are then answered with a second AI agent, each with a quote: what kind of
 document it is, whether it is an original analysis or a review, its subject, the outcome it measures, whether it
 states a number and where, its country, its year, whether it is an experiment, and whether it is one edition of a
-report that comes out again and again. The same agent also gives the month of publication. For a journal article the
+report that comes out again and again. The month of publication is taken in the same step. For a journal article the
 date is the day it first appeared online. A script checks that every quote is in the saved text.</p>
 <h3>The rules</h3>
 <ol>
@@ -706,16 +706,16 @@ question of the same kind.</p>
 recorded with the row. The project lead can also bring back a study the script left out. Nothing is deleted: every
 document that was dropped is kept with the step and the reason.</p>
 <h3>After entry</h3>
-<p>Each new study gets a topic, from two AI agents that work apart, and a third AI agent settles a disagreement. The
-topic is one of a fixed list, named for the economic outcome the study's main number is about. The study also gets a
+<p>Each new study gets a topic. It is chosen separately with two AI agents, and a disagreement is settled with a
+third. The topic is one of a fixed list, named for the economic outcome the study's main number is about. The study also gets a
 month of publication. Its reference list is taken out for the citation loop, and the count of census studies that
 cite each study is rebuilt. Those counts help decide the order in which studies are assessed for reproducibility.</p>
-<h3>Which AI models do what</h3>
-<p>Scripts do the searches of arXiv, the listings and the institutions' sites, the matching of duplicates, the quote
-checks and the rules. A small model (Claude Haiku) runs the fixed web searches, does the title filter and writes the
-records. A mid-size model (Claude Sonnet) is the "stronger model" named above. It checks again the title filter's
-sample, searches for links, takes out reference lists, answers the nine questions and gives the topics. A larger model
-(Claude Opus) is used only to settle a disagreement when the second check is run.</p>
+<h3>Which AI model is used for what</h3>
+<p>The searches of arXiv, the listings and the institutions' sites, the matching of duplicates, the quote checks and
+the rules are done by script. A small model (Claude Haiku) is used for the fixed web searches, the title filter and the
+records. A mid-size model (Claude Sonnet) is the "stronger model" named above. It is used to check the title filter's
+sample again, to search for links, to take out reference lists, to answer the nine questions and to give the topics. A
+larger model (Claude Opus) is used only to settle a disagreement when the second check is run.</p>
 <h3>What changed along the way</h3>
 <ul>
 <li>27 November 2026: the rules on country and on year were dropped.</li>
@@ -730,5 +730,5 @@ with a copy saved in the project lead's browser; the citation loop was repeated 
 </div>
 
 </main>
-<footer class="sitefoot"><nav aria-label="All pages"><ul><li><a href="index.html">The census</a><ul><li><a href="how-built.html" aria-current="page">How it is built</a></li></ul></li><li><a href="score.html">The assessment</a><ul><li><a href="how-scored.html">How it is assessed</a></li></ul></li><li><a href="improve.html">Improvement</a></li><li><a href="opas.html">Open policy analyses</a></li></ul></nav><p class="madeby">Developed by <a href="https://fhoces.github.io/" target="_blank" rel="noopener">Fernando Hoces de la Guardia</a></p></footer>
+<footer class="sitefoot"><nav aria-label="All pages"><ul><li><a href="index.html">The census</a><ul><li><a href="how-built.html" aria-current="page">How it is built</a></li></ul></li><li><a href="score.html">The assessment</a><ul><li><a href="how-scored.html">How it is assessed</a></li><li><a href="costs.html">What each step cost</a></li></ul></li><li><a href="improve.html">Improvement</a></li><li><a href="opas.html">Open policy analyses</a></li></ul></nav><p class="madeby">Developed by <a href="https://fhoces.github.io/" target="_blank" rel="noopener">Fernando Hoces de la Guardia</a></p></footer>
 </body></html>

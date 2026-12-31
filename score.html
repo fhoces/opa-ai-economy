@@ -168,7 +168,7 @@ main .hero-link{padding:0;margin:.2rem 0 1rem}
   authors published? It has six levels, from 1 to 6, and an assessment is written as, for example, 3 out of 6. It describes the study as published. Nothing is written
   in place of the authors' code, and the assessment says nothing about whether the numbers are right.</p>
 <p class="hero-link"><a href="how-scored.html">How it is assessed</a> explains each step, and shows how many studies have reached it.</p>
-  <p>Levels 1 to 3 come from reading the study and its files. Levels 4 to 6 come from a re-run: an AI agent runs the authors' own code and data and compares the main result with the published one. A result within 10 percent of the published one, in the same direction, counts as a match.</p>
+  <p>Levels 1 to 3 come from reading the study and its files. Levels 4 to 6 come from a re-run: the authors' own code and data are run with an AI agent, and the main result is compared with the published one. A result within 10 percent of the published one, in the same direction, counts as a match.</p>
 </div>
 <div class="fn-steps">
 <div class="fn-step" id="level-6"><span class="s"><i class="st-sw l6"></i>Level 6</span><span class="w"><b>re-runs from raw data</b>The authors' own code ran from the raw data and gave the main result.<span class="ex">Example (shown in the table below): <a href="#table" data-find="Measuring the impact of early-2025 AI on experienced open-source developer productivity">Measuring the impact of early-2025 AI on experienced open-source developer productivity</a></span></span><span class="fn-dots" data-level="6"></span><span class="c">20</span></div>
@@ -180,7 +180,7 @@ main .hero-link{padding:0;margin:.2rem 0 1rem}
 <div class="fn-step" id="level-1"><span class="s"><i class="st-sw l1"></i>Level 1</span><span class="w"><b>number or broad description</b>A number is published with no analysis behind it, or a method is described but not in enough detail to follow.<span class="ex">Example (shown in the table below): <a href="#table" data-find="Measuring AI Uptake in the Workplace">Measuring AI Uptake in the Workplace</a></span></span><span class="fn-dots" data-level="1"></span><span class="c">31</span></div>
 <div class="fn-step none" id="level-none"><span class="s"><i class="st-sw"></i>Not assessed</span><span class="w"><b>not assessed</b>1,174 are on topics that are not on the assessment list. 659 wait their turn. 135 are essays that put no number of their own on an effect of AI: they stay in the census and are not assessed.</span><span class="fn-dots" data-level="-1"></span><span class="c">1,968</span></div>
 </div>
-<p class="fn-key"><span><i class="fn-dot"></i>one study</span><span><i class="fn-dot ver"></i>thick ring: another agent, working apart, did the assessment again and agreed</span><span><i class="fn-dot lic"></i>thin red ring: held back only by a paid software licence, and no improvement tried yet (0)</span><span><i class="fn-dot sx"></i>small and grey: not assessed</span></p>
+<p class="fn-key"><span><i class="fn-dot"></i>one study</span><span><i class="fn-dot ver"></i>thick ring: assessed again separately with another AI agent, and the two agreed</span><span><i class="fn-dot lic"></i>thin red ring: held back only by a paid software licence, and no improvement tried yet (0)</span><span><i class="fn-dot sx"></i>small and grey: not assessed</span></p>
 <div class="col"><p style="margin-top:1rem">The 2,782 studies one by one. Each dot is a study, placed at its level.
 A click on a dot opens the paper in a new tab. Pointing at it shows its title. Each level has its own shade of green, and a higher
 level stands out more. The same shade marks the level in the chart and in the list below.</p>
@@ -190,7 +190,7 @@ level stands out more. The same shade marks the level in the chart and in the li
 <h2 id="table">Every study in the census</h2>
 <p class="note">Search by title, author, topic or assessment. Click a column header to sort. Add or remove columns with the boxes. Point at a cell to read all of it.
 100 studies a page; the numbers under the table turn the pages.</p>
-<p class="note">Check. <b>D</b>: one AI agent made the assessment, no second check yet. <b>C</b>: another agent, working apart, did the assessment again and agreed. <b>B</b> and <b>A</b> are stronger checks and are not used yet. So far 3 of the 814 assessments are at C.</p>
+<p class="note">Check. <b>D</b>: assessed once with an AI agent, no second check yet. <b>C</b>: assessed again separately with another AI agent, and the two agreed. <b>B</b> and <b>A</b> are stronger checks and are not used yet. So far 3 of the 814 assessments are at C.</p>
 <div class="st-bar"><input id="st-q" type="search" placeholder="Search title, author, topic, assessment" aria-label="Search the studies"></div>
 <p id="st-cols"></p>
 <p id="st-count" aria-live="polite"></p>
@@ -225,5 +225,5 @@ g("form").addEventListener("submit",function(e){e.preventDefault();
 </main>
 <script src="stand-data.js"></script>
 <script src="score.js"></script>
-<footer class="sitefoot"><nav aria-label="All pages"><ul><li><a href="index.html">The census</a><ul><li><a href="how-built.html">How it is built</a></li></ul></li><li><a href="score.html" aria-current="page">The assessment</a><ul><li><a href="how-scored.html">How it is assessed</a></li></ul></li><li><a href="improve.html">Improvement</a></li><li><a href="opas.html">Open policy analyses</a></li></ul></nav><p class="madeby">Developed by <a href="https://fhoces.github.io/" target="_blank" rel="noopener">Fernando Hoces de la Guardia</a></p></footer>
+<footer class="sitefoot"><nav aria-label="All pages"><ul><li><a href="index.html">The census</a><ul><li><a href="how-built.html">How it is built</a></li></ul></li><li><a href="score.html" aria-current="page">The assessment</a><ul><li><a href="how-scored.html">How it is assessed</a></li><li><a href="costs.html">What each step cost</a></li></ul></li><li><a href="improve.html">Improvement</a></li><li><a href="opas.html">Open policy analyses</a></li></ul></nav><p class="madeby">Developed by <a href="https://fhoces.github.io/" target="_blank" rel="noopener">Fernando Hoces de la Guardia</a></p></footer>
 </body></html>
