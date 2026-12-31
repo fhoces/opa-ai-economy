@@ -19,7 +19,7 @@ The census lists studies that state a number on an effect of AI on the economy. 
 | Write the record | The saved text | Claude Haiku, `brief-record.md` | Title, authors, date, headline numbers, place of the reference list | A script looks for every quote in the saved text |
 | Code the answers | The saved text | Claude Sonnet, `brief-coding.md` | The nine answers, the month | The same |
 | Apply the rules | The answers, and how many census studies cite the document | Script `apply_rules.py`; in words, `rules.md` | In, out, or not screened | `python3 apply_rules.py selftest` |
-| Check what the rules left out | Every document that was loaded and then left out by the rules, in the update of 1 January 2027 | Claude Sonnet, with the saved text and `rules.md`. It is told neither the decision nor that the document was left out, and answers in, out or unsure. Claude Opus settles every "in" and "unsure" | What is let in enters. Documents that the rules let in are not checked again | A script looks for every quote |
+| Check what the rules left out | Every document that was loaded and then left out by the rules, in the update of 1 January 2027 | Claude Sonnet, `brief-second-check.md`, with the saved text and `rules.md`. It is told neither the decision nor that the document was left out, and answers in, out or unsure. Claude Opus settles every "in" and "unsure" | What is let in enters. Documents that the rules let in are not checked again | A script looks for every quote |
 | Give the topic | Abstract and numbers of each new study | Two Claude Sonnet agents that work apart, `brief-topic.md`, `topics.csv`. A third settles, `brief-topic-settle.md` | One of 15 topics | A script checks the names |
 | Take out the reference list | The list as printed | Claude Sonnet, `brief-reference-list.md` | One line for each cited work | A script looks for every title in the list |
 | Count the citations | All reference lists | Script | For each study, how many census studies cite it | Studies left out below two citations are looked at again |
@@ -47,7 +47,6 @@ Claude Haiku 5.5 (`claude-haiku-5-5`), Claude Sonnet 5.6 (`claude-sonnet-5-6`), 
 
 - **The saved texts.** They are under copyright. Each study's link is in `census.csv` of the site.
 - **The memory of the census**: every document ever recorded, with the step where it stopped. It is not published. Without it, a repeated search returns the known documents too. The studies in the census can be taken out by comparing with `census.csv`. The titles that were set aside earlier come back, and the title filter sees them again.
-- **The written instruction of the second check.** The row of the table says what it asks for.
 - **The scripts that move files.** The instructions name scripts in `tools/` and folders such as `census/` and `database/`. `tools/screen.py` is the script of which `apply_rules.py` is a part. `tools/fetch_text.py` downloads a page and saves its text. `tools/check_links.py` opens an address and prints its title. The scripts whose names end in `check`, and `tools/database.py`, `tools/citations.py` and `tools/check_topics.py`, check the form of an answer file and look for the quotes. Any script that does the same will do.
 
 ## What will not come out the same

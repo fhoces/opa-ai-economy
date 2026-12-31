@@ -174,9 +174,9 @@ z
    </g>
    <g id="lsk15" class="lsk"><title>13 studies of the priority group: from assessed to level 6 as published</title>
     <path d="M 177.829774 84.586605 
-C 215.518017 84.586605 215.518017 92.797615 253.206261 92.797615 
-L 253.206261 95.401106 
-C 215.518017 95.401106 215.518017 87.840732 177.829774 87.840732 
+C 215.518017 84.586605 215.518017 92.997883 253.206261 92.997883 
+L 253.206261 95.601374 
+C 215.518017 95.601374 215.518017 87.840732 177.829774 87.840732 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #257de0; opacity: 0.62"/>
    </g>
@@ -214,9 +214,9 @@ z
    </g>
    <g id="lsk20" class="lsk"><title>4 studies outside the priority group: from assessed outside the group to level 6 as published</title>
     <path d="M 177.829774 260.963292 
-C 215.518017 260.963292 215.518017 95.401106 253.206261 95.401106 
-L 253.206261 96.20218 
-C 215.518017 96.20218 215.518017 261.964562 177.829774 261.964562 
+C 215.518017 260.963292 215.518017 95.601374 253.206261 95.601374 
+L 253.206261 96.402449 
+C 215.518017 96.402449 215.518017 261.964562 177.829774 261.964562 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #c4c4c4; opacity: 0.62"/>
    </g>
@@ -262,17 +262,17 @@ z
    </g>
    <g id="lsk26" class="lsk"><title>14 studies of the priority group: from level 2 as published to level 6 after improvement. Last step: improved</title>
     <path d="M 257.593252 222.707197 
-C 295.281496 222.707197 295.281496 89.793587 332.969739 89.793587 
-L 332.969739 92.597346 
-C 295.281496 92.597346 295.281496 225.510956 257.593252 225.510956 
+C 295.281496 222.707197 295.281496 89.993855 332.969739 89.993855 
+L 332.969739 92.797615 
+C 295.281496 92.797615 295.281496 225.510956 257.593252 225.510956 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #00b894; opacity: 0.62"/>
    </g>
    <g id="lsk27" class="lsk"><title>13 studies of the priority group: from level 6 as published to level 6 after improvement. Last step: re-runs and matches as published</title>
-    <path d="M 257.593252 92.797615 
-C 295.281496 92.797615 295.281496 92.797615 332.969739 92.797615 
-L 332.969739 95.401106 
-C 295.281496 95.401106 295.281496 95.401106 257.593252 95.401106 
+    <path d="M 257.593252 92.997883 
+C 295.281496 92.997883 295.281496 92.997883 332.969739 92.997883 
+L 332.969739 95.601374 
+C 295.281496 95.601374 295.281496 95.601374 257.593252 95.601374 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #257de0; opacity: 0.62"/>
    </g>
@@ -292,9 +292,9 @@ C 295.281496 143.333071 295.281496 236.125189 257.593252 236.125189
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #00b894; opacity: 0.62"/>
    </g>
-   <g id="lsk30" class="lsk"><title>46 studies of the priority group: from level 3 as published to level 5 after improvement. Last step: improved</title>
-    <path d="M 257.593252 176.411272 
-C 295.281496 176.411272 295.281496 102.844934 332.969739 102.844934 
+   <g id="lsk30" class="lsk"><title>45 studies of the priority group: from level 3 as published to level 5 after improvement. Last step: improved</title>
+    <path d="M 257.593252 176.61154 
+C 295.281496 176.61154 295.281496 103.045202 332.969739 103.045202 
 L 332.969739 112.057287 
 C 295.281496 112.057287 295.281496 185.623625 257.593252 185.623625 
 z
@@ -332,11 +332,11 @@ C 295.281496 204.849405 295.281496 204.849405 257.593252 204.849405
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #f47230; opacity: 0.62"/>
    </g>
-   <g id="lsk35" class="lsk"><title>20 studies of the priority group: from level 3 as published to level 6 after improvement. Last step: improved</title>
+   <g id="lsk35" class="lsk"><title>21 studies of the priority group: from level 3 as published to level 6 after improvement. Last step: improved</title>
     <path d="M 257.593252 171.604827 
 C 295.281496 171.604827 295.281496 84.987142 332.969739 84.987142 
-L 332.969739 88.992513 
-C 295.281496 88.992513 295.281496 175.610198 257.593252 175.610198 
+L 332.969739 89.192781 
+C 295.281496 89.192781 295.281496 175.810466 257.593252 175.810466 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #00b894; opacity: 0.62"/>
    </g>
@@ -365,10 +365,10 @@ z
 " clip-path="url(#p24e5bc2657)" style="fill: #f47230; opacity: 0.62"/>
    </g>
    <g id="lsk39" class="lsk"><title>4 studies outside the priority group: from level 6 as published to level 6 after improvement</title>
-    <path d="M 257.593252 95.401106 
-C 295.281496 95.401106 295.281496 95.401106 332.969739 95.401106 
-L 332.969739 96.20218 
-C 295.281496 96.20218 295.281496 96.20218 257.593252 96.20218 
+    <path d="M 257.593252 95.601374 
+C 295.281496 95.601374 295.281496 95.601374 332.969739 95.601374 
+L 332.969739 96.402449 
+C 295.281496 96.402449 295.281496 96.402449 257.593252 96.402449 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #c4c4c4; opacity: 0.62"/>
    </g>
@@ -381,10 +381,10 @@ z
 " clip-path="url(#p24e5bc2657)" style="fill: #00b894; opacity: 0.62"/>
    </g>
    <g id="lsk41" class="lsk"><title>4 studies outside the priority group: from level 3 as published to level 6 after improvement</title>
-    <path d="M 257.593252 175.610198 
-C 295.281496 175.610198 295.281496 88.992513 332.969739 88.992513 
-L 332.969739 89.793587 
-C 295.281496 89.793587 295.281496 176.411272 257.593252 176.411272 
+    <path d="M 257.593252 175.810466 
+C 295.281496 175.810466 295.281496 89.192781 332.969739 89.192781 
+L 332.969739 89.993855 
+C 295.281496 89.993855 295.281496 176.61154 257.593252 176.61154 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #c4c4c4; opacity: 0.62"/>
    </g>
@@ -438,9 +438,9 @@ z
    </g>
    <g id="lsk48" class="lsk"><title>1 study of the priority group: from level 1 as published to level 6 after improvement. Last step: improved</title>
     <path d="M 257.593252 327.481536 
-C 295.281496 327.481536 295.281496 92.597346 332.969739 92.597346 
-L 332.969739 92.797615 
-C 295.281496 92.797615 295.281496 327.681804 257.593252 327.681804 
+C 295.281496 327.481536 295.281496 92.797615 332.969739 92.797615 
+L 332.969739 92.997883 
+C 295.281496 92.997883 295.281496 327.681804 257.593252 327.681804 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #00b894; opacity: 0.62"/>
    </g>
@@ -461,10 +461,10 @@ z
 " clip-path="url(#p24e5bc2657)" style="fill: #00b894; opacity: 0.62"/>
    </g>
    <g id="lskob" class="lsk"><title>1 study of the priority group: from level 6 after improvement to a full open policy analysis</title>
-    <path d="M 337.35673 89.793587 
-C 388.844557 89.793587 388.844557 89.846331 440.332383 89.846331 
-L 440.332383 91.401531 
-C 388.844557 91.401531 388.844557 89.993855 337.35673 89.993855 
+    <path d="M 337.35673 89.993855 
+C 388.844557 89.993855 388.844557 90.046599 440.332383 90.046599 
+L 440.332383 91.601799 
+C 388.844557 91.601799 388.844557 90.194124 337.35673 90.194124 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #00b894; opacity: 0.85"/>
    </g>
@@ -549,10 +549,10 @@ z
 " clip-path="url(#p24e5bc2657)" style="fill: #5a5a5a"/>
    </g>
    <g id="lsk61" class="lsk"><title>Level 6 as published (runs, raw data): 17 studies (13 of the priority group, 4 outside it)</title>
-    <path d="M 253.206261 92.797615 
-L 257.593252 92.797615 
-L 257.593252 96.20218 
-L 253.206261 96.20218 
+    <path d="M 253.206261 92.997883 
+L 257.593252 92.997883 
+L 257.593252 96.402449 
+L 253.206261 96.402449 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #5a5a5a"/>
    </g>
@@ -596,17 +596,17 @@ L 253.206261 333.68986
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #5a5a5a"/>
    </g>
-   <g id="lsk67" class="lsk"><title>Level 6 after improvement (runs, raw data): 58 studies (50 of the priority group, 8 outside it)</title>
+   <g id="lsk67" class="lsk"><title>Level 6 after improvement (runs, raw data): 59 studies (51 of the priority group, 8 outside it)</title>
     <path d="M 332.969739 84.586605 
 L 337.35673 84.586605 
-L 337.35673 96.20218 
-L 332.969739 96.20218 
+L 337.35673 96.402449 
+L 332.969739 96.402449 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #5a5a5a"/>
    </g>
-   <g id="lsk68" class="lsk"><title>Level 5 after improvement (runs, prepared data): 111 studies (101 of the priority group, 10 outside it)</title>
-    <path d="M 332.969739 102.844934 
-L 337.35673 102.844934 
+   <g id="lsk68" class="lsk"><title>Level 5 after improvement (runs, prepared data): 110 studies (100 of the priority group, 10 outside it)</title>
+    <path d="M 332.969739 103.045202 
+L 337.35673 103.045202 
 L 337.35673 125.074742 
 L 332.969739 125.074742 
 z
@@ -1766,15 +1766,15 @@ z
    </g>
    <g id="text_11">
     <g id="patch_12">
-     <path d="M 259.490157 101.191441 
-L 303.893782 101.191441 
-L 303.893782 87.88101 
-L 259.490157 87.88101 
+     <path d="M 259.490157 101.39171 
+L 303.893782 101.39171 
+L 303.893782 88.081279 
+L 259.490157 88.081279 
 z
 " style="fill: #e8f1fc; opacity: 0.8"/>
     </g>
     <!-- 13 + 4 in L6 -->
-    <g style="fill: #191919" transform="translate(259.986157 92.742197) scale(0.062 -0.062)">
+    <g style="fill: #191919" transform="translate(259.986157 92.942466) scale(0.062 -0.062)">
      <defs>
       <path id="ArialMT-34" d="M 2069 0 
 L 2069 1097 
@@ -1819,7 +1819,7 @@ z
      <use xlink:href="#ArialMT-36" transform="translate(469.824219 0)"/>
     </g>
     <!-- (runs, raw data) -->
-    <g style="fill: #191919" transform="translate(259.986157 99.390535) scale(0.062 -0.062)">
+    <g style="fill: #191919" transform="translate(259.986157 99.590804) scale(0.062 -0.062)">
      <defs>
       <path id="ArialMT-77" d="M 1034 0 
 L 19 3319 
@@ -2195,24 +2195,24 @@ z
    </g>
    <g id="text_17">
     <g id="patch_18">
-     <path d="M 339.253635 97.00427 
-L 357.655041 97.00427 
-L 357.655041 83.784514 
-L 339.253635 83.784514 
+     <path d="M 339.253635 97.104405 
+L 357.655041 97.104405 
+L 357.655041 83.884649 
+L 339.253635 83.884649 
 z
 " style="fill: #e8f1fc; opacity: 0.8"/>
     </g>
-    <!-- 50 + 8 -->
-    <g style="fill: #191919" transform="translate(339.749635 88.718358) scale(0.062 -0.062)">
+    <!-- 51 + 8 -->
+    <g style="fill: #191919" transform="translate(339.749635 88.818492) scale(0.062 -0.062)">
      <use xlink:href="#ArialMT-35"/>
-     <use xlink:href="#ArialMT-30" transform="translate(55.615234 0)"/>
+     <use xlink:href="#ArialMT-31" transform="translate(55.615234 0)"/>
      <use xlink:href="#ArialMT-20" transform="translate(111.230469 0)"/>
      <use xlink:href="#ArialMT-2b" transform="translate(139.013672 0)"/>
      <use xlink:href="#ArialMT-20" transform="translate(197.412109 0)"/>
      <use xlink:href="#ArialMT-38" transform="translate(225.195312 0)"/>
     </g>
     <!-- in L6 -->
-    <g style="fill: #191919" transform="translate(339.749635 95.27602) scale(0.062 -0.062)">
+    <g style="fill: #191919" transform="translate(339.749635 95.376155) scale(0.062 -0.062)">
      <use xlink:href="#ArialMT-69"/>
      <use xlink:href="#ArialMT-6e" transform="translate(22.216797 0)"/>
      <use xlink:href="#ArialMT-20" transform="translate(77.832031 0)"/>
@@ -2222,18 +2222,18 @@ z
    </g>
    <g id="text_18">
     <g id="patch_19">
-     <path d="M 339.253635 120.569716 
-L 364.550604 120.569716 
-L 364.550604 107.34996 
-L 339.253635 107.34996 
+     <path d="M 339.253635 120.66985 
+L 364.550604 120.66985 
+L 364.550604 107.450094 
+L 339.253635 107.450094 
 z
 " style="fill: #e8f1fc; opacity: 0.8"/>
     </g>
-    <!-- 101 + 10 -->
-    <g style="fill: #191919" transform="translate(339.749635 112.283803) scale(0.062 -0.062)">
+    <!-- 100 + 10 -->
+    <g style="fill: #191919" transform="translate(339.749635 112.383938) scale(0.062 -0.062)">
      <use xlink:href="#ArialMT-31"/>
      <use xlink:href="#ArialMT-30" transform="translate(55.615234 0)"/>
-     <use xlink:href="#ArialMT-31" transform="translate(111.230469 0)"/>
+     <use xlink:href="#ArialMT-30" transform="translate(111.230469 0)"/>
      <use xlink:href="#ArialMT-20" transform="translate(166.845703 0)"/>
      <use xlink:href="#ArialMT-2b" transform="translate(194.628906 0)"/>
      <use xlink:href="#ArialMT-20" transform="translate(253.027344 0)"/>
@@ -2241,7 +2241,7 @@ z
      <use xlink:href="#ArialMT-30" transform="translate(336.425781 0)"/>
     </g>
     <!-- in L5 -->
-    <g style="fill: #191919" transform="translate(339.749635 118.841466) scale(0.062 -0.062)">
+    <g style="fill: #191919" transform="translate(339.749635 118.9416) scale(0.062 -0.062)">
      <use xlink:href="#ArialMT-69"/>
      <use xlink:href="#ArialMT-6e" transform="translate(22.216797 0)"/>
      <use xlink:href="#ArialMT-20" transform="translate(77.832031 0)"/>
@@ -3508,80 +3508,80 @@ z
     </g>
    </g>
    <g id="lskoi0" class="lsk"><title>Open policy analysis: 1 study made into a full open policy analysis (counted as level 6 after improvement)</title>
-    <path d="M 441.887583 96.326331 
-L 448.626783 99.695931 
-L 448.626783 96.844731 
-L 441.887583 93.475131 
+    <path d="M 441.887583 96.526599 
+L 448.626783 99.896199 
+L 448.626783 97.044999 
+L 441.887583 93.675399 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #163f73"/>
    </g>
    <g id="lskoi1" class="lsk"><title>Open policy analysis: 1 study made into a full open policy analysis (counted as level 6 after improvement)</title>
-    <path d="M 448.626783 99.695931 
-L 455.365983 96.326331 
-L 455.365983 93.475131 
-L 448.626783 96.844731 
+    <path d="M 448.626783 99.896199 
+L 455.365983 96.526599 
+L 455.365983 93.675399 
+L 448.626783 97.044999 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #1d5594"/>
    </g>
    <g id="lskoi2" class="lsk"><title>Open policy analysis: 1 study made into a full open policy analysis (counted as level 6 after improvement)</title>
-    <path d="M 441.887583 93.475131 
-L 448.626783 96.844731 
-L 448.626783 93.993531 
-L 441.887583 90.623931 
+    <path d="M 441.887583 93.675399 
+L 448.626783 97.044999 
+L 448.626783 94.193799 
+L 441.887583 90.824199 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #2a70b3"/>
    </g>
    <g id="lskoi3" class="lsk"><title>Open policy analysis: 1 study made into a full open policy analysis (counted as level 6 after improvement)</title>
-    <path d="M 448.626783 96.844731 
-L 455.365983 93.475131 
-L 455.365983 90.623931 
-L 448.626783 93.993531 
+    <path d="M 448.626783 97.044999 
+L 455.365983 93.675399 
+L 455.365983 90.824199 
+L 448.626783 94.193799 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #3a86cc"/>
    </g>
    <g id="lskoi4" class="lsk"><title>Open policy analysis: 1 study made into a full open policy analysis (counted as level 6 after improvement)</title>
-    <path d="M 441.887583 90.623931 
-L 448.626783 93.993531 
-L 448.626783 91.142331 
-L 441.887583 87.772731 
+    <path d="M 441.887583 90.824199 
+L 448.626783 94.193799 
+L 448.626783 91.342599 
+L 441.887583 87.972999 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #d98a0b"/>
    </g>
    <g id="lskoi5" class="lsk"><title>Open policy analysis: 1 study made into a full open policy analysis (counted as level 6 after improvement)</title>
-    <path d="M 448.626783 93.993531 
-L 455.365983 90.623931 
-L 455.365983 87.772731 
-L 448.626783 91.142331 
+    <path d="M 448.626783 94.193799 
+L 455.365983 90.824199 
+L 455.365983 87.972999 
+L 448.626783 91.342599 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #ee9f1a"/>
    </g>
    <g id="lskoi6" class="lsk"><title>Open policy analysis: 1 study made into a full open policy analysis (counted as level 6 after improvement)</title>
-    <path d="M 441.887583 87.772731 
-L 448.626783 91.142331 
-L 448.626783 88.291131 
-L 441.887583 84.921531 
+    <path d="M 441.887583 87.972999 
+L 448.626783 91.342599 
+L 448.626783 88.491399 
+L 441.887583 85.121799 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #e8a116"/>
    </g>
    <g id="lskoi7" class="lsk"><title>Open policy analysis: 1 study made into a full open policy analysis (counted as level 6 after improvement)</title>
-    <path d="M 448.626783 91.142331 
-L 455.365983 87.772731 
-L 455.365983 84.921531 
-L 448.626783 88.291131 
+    <path d="M 448.626783 91.342599 
+L 455.365983 87.972999 
+L 455.365983 85.121799 
+L 448.626783 88.491399 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #f7b62b"/>
    </g>
    <g id="lskoi8" class="lsk"><title>Open policy analysis: 1 study made into a full open policy analysis (counted as level 6 after improvement)</title>
-    <path d="M 448.626783 81.551931 
-L 455.365983 84.921531 
-L 448.626783 88.291131 
-L 441.887583 84.921531 
+    <path d="M 448.626783 81.752199 
+L 455.365983 85.121799 
+L 448.626783 88.491399 
+L 441.887583 85.121799 
 z
 " clip-path="url(#p24e5bc2657)" style="fill: #ffc94a"/>
    </g>
    <g id="text_32">
     <!-- reproducible -->
-    <g style="fill: #191919" transform="translate(388.315846 101.662995) scale(0.066 -0.066)">
+    <g style="fill: #191919" transform="translate(388.315846 101.863263) scale(0.066 -0.066)">
      <defs>
       <path id="Arial-BoldMT-62" d="M 422 0 
 L 422 4581 
@@ -3623,7 +3623,7 @@ z
      <use xlink:href="#Arial-BoldMT-65" transform="translate(550.048828 0)"/>
     </g>
     <!-- group 10% → 27% -->
-    <g style="fill: #191919" transform="translate(371.074377 108.490746) scale(0.066 -0.066)">
+    <g style="fill: #191919" transform="translate(371.074377 108.691015) scale(0.066 -0.066)">
      <defs>
       <path id="Arial-BoldMT-31" d="M 2519 0 
 L 1641 0 
@@ -3779,7 +3779,7 @@ z
      <use xlink:href="#Arial-BoldMT-25" transform="translate(777.978516 0)"/>
     </g>
     <!-- all 813: 8% → 21% -->
-    <g style="fill: #191919" transform="translate(371.058908 115.31262) scale(0.066 -0.066)">
+    <g style="fill: #191919" transform="translate(371.058908 115.512888) scale(0.066 -0.066)">
      <defs>
       <path id="Arial-BoldMT-38" d="M 1025 2472 
 Q 684 2616 529 2867 
@@ -4074,7 +4074,7 @@ z
    </g>
    <g id="text_35">
     <!-- 1 -->
-    <g style="fill: #191919" transform="translate(446.263384 108.372072) scale(0.085 -0.085)">
+    <g style="fill: #191919" transform="translate(446.263384 108.57234) scale(0.085 -0.085)">
      <use xlink:href="#Arial-BoldMT-31"/>
     </g>
    </g>
