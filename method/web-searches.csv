@@ -1,0 +1,73 @@
+id,group,search
+Q002,NBER working papers,NBER working paper artificial intelligence productivity growth {months}
+Q003,NBER working papers,NBER working paper generative AI productivity aggregate {months}
+Q004,NBER working papers,NBER working paper artificial intelligence GDP economic growth {months}
+Q005,NBER working papers,NBER working paper artificial intelligence employment {months}
+Q006,NBER working papers,NBER working paper generative AI labor market {months}
+Q007,NBER working papers,NBER working paper large language models occupations exposure {months}
+Q008,NBER working papers,NBER working paper artificial intelligence wages {months}
+Q009,NBER working papers,NBER working paper artificial intelligence inequality labor share {months}
+Q010,NBER working papers,NBER working paper artificial intelligence automation tasks {months}
+Q011,NBER working papers,NBER working paper AI adoption firms survey {months}
+Q012,NBER working papers,NBER working paper artificial intelligence investment data centers {months}
+Q013,NBER working papers,NBER working paper artificial intelligence electricity demand {months}
+Q014,Government and Federal Reserve,Federal Reserve Board FEDS Notes artificial intelligence economy analysis {months}
+Q015,Government and Federal Reserve,Federal Reserve Bank of New York Liberty Street Economics artificial intelligence economy analysis {months}
+Q016,Government and Federal Reserve,Federal Reserve Bank of San Francisco Economic Letter artificial intelligence economy analysis {months}
+Q017,Government and Federal Reserve,Federal Reserve Bank of St. Louis artificial intelligence economy analysis {months}
+Q018,Government and Federal Reserve,Federal Reserve Bank of Dallas artificial intelligence economy analysis {months}
+Q019,Government and Federal Reserve,Federal Reserve Bank of Atlanta artificial intelligence economy analysis {months}
+Q020,Government and Federal Reserve,Federal Reserve Bank of Chicago artificial intelligence economy analysis {months}
+Q021,Government and Federal Reserve,Federal Reserve Bank of Richmond artificial intelligence economy analysis {months}
+Q022,Government and Federal Reserve,Federal Reserve Bank of Philadelphia artificial intelligence economy analysis {months}
+Q023,Government and Federal Reserve,Federal Reserve Bank of Kansas City artificial intelligence economy analysis {months}
+Q024,Government and Federal Reserve,Federal Reserve Bank of Cleveland artificial intelligence economy analysis {months}
+Q025,Government and Federal Reserve,Federal Reserve Bank of Boston artificial intelligence economy analysis {months}
+Q026,Government and Federal Reserve,Federal Reserve Bank of Minneapolis artificial intelligence economy analysis {months}
+Q027,Government and Federal Reserve,Congressional Budget Office artificial intelligence economy analysis {months}
+Q028,Government and Federal Reserve,Council of Economic Advisers artificial intelligence economy analysis {months}
+Q029,Government and Federal Reserve,Bureau of Labor Statistics artificial intelligence economy analysis {months}
+Q030,Government and Federal Reserve,Census Bureau Center for Economic Studies working paper artificial intelligence economy analysis {months}
+Q031,Government and Federal Reserve,Government Accountability Office artificial intelligence economy analysis {months}
+Q032,Government and Federal Reserve,Energy Information Administration OR Lawrence Berkeley National Laboratory data centers electricity artificial intelligence economy analysis {months}
+Q033,International bodies,IMF working paper artificial intelligence United States labor market OR productivity estimate {months}
+Q034,International bodies,OECD artificial intelligence United States labor market OR productivity estimate {months}
+Q035,International bodies,Bank for International Settlements artificial intelligence United States labor market OR productivity estimate {months}
+Q036,International bodies,World Bank artificial intelligence United States labor market OR productivity estimate {months}
+Q037,International bodies,ILO artificial intelligence United States labor market OR productivity estimate {months}
+Q038,Think tanks and research groups,Brookings artificial intelligence jobs OR productivity OR growth report {months}
+Q039,Think tanks and research groups,Yale Budget Lab artificial intelligence jobs OR productivity OR growth report {months}
+Q040,Think tanks and research groups,Economic Innovation Group artificial intelligence jobs OR productivity OR growth report {months}
+Q041,Think tanks and research groups,Penn Wharton Budget Model artificial intelligence jobs OR productivity OR growth report {months}
+Q042,Think tanks and research groups,Peterson Institute for International Economics artificial intelligence jobs OR productivity OR growth report {months}
+Q043,Think tanks and research groups,American Enterprise Institute OR Hoover Institution artificial intelligence jobs OR productivity OR growth report {months}
+Q044,Think tanks and research groups,Economic Policy Institute OR Washington Center for Equitable Growth artificial intelligence jobs OR productivity OR growth report {months}
+Q045,Think tanks and research groups,Urban Institute OR Upjohn Institute artificial intelligence jobs OR productivity OR growth report {months}
+Q046,Think tanks and research groups,Resources for the Future OR Rhodium Group data centers artificial intelligence jobs OR productivity OR growth report {months}
+Q047,Think tanks and research groups,Stanford Digital Economy Lab OR Stanford HAI artificial intelligence jobs OR productivity OR growth report {months}
+Q048,Think tanks and research groups,MIT FutureTech OR MIT Shaping the Future of Work artificial intelligence jobs OR productivity OR growth report {months}
+Q049,Think tanks and research groups,Burning Glass Institute OR Lightcast artificial intelligence jobs OR productivity OR growth report {months}
+Q050,Think tanks and research groups,Epoch AI OR Forethought OR Open Philanthropy economic growth artificial intelligence jobs OR productivity OR growth report {months}
+Q051,Think tanks and research groups,Pew Research Center OR Gallup AI at work survey artificial intelligence jobs OR productivity OR growth report {months}
+Q052,Firms and AI developers,Anthropic Economic Index artificial intelligence labor market OR GDP OR productivity {months}
+Q053,Firms and AI developers,OpenAI economic research artificial intelligence labor market OR GDP OR productivity {months}
+Q054,Firms and AI developers,Microsoft AI Economy Institute OR Microsoft Research AI work artificial intelligence labor market OR GDP OR productivity {months}
+Q055,Firms and AI developers,Google OR Alphabet economic impact AI report artificial intelligence labor market OR GDP OR productivity {months}
+Q056,Firms and AI developers,Goldman Sachs Research artificial intelligence labor market OR GDP OR productivity {months}
+Q057,Firms and AI developers,McKinsey Global Institute artificial intelligence labor market OR GDP OR productivity {months}
+Q058,Firms and AI developers,Morgan Stanley OR JPMorgan OR Bank of America research artificial intelligence labor market OR GDP OR productivity {months}
+Q059,Firms and AI developers,Indeed Hiring Lab OR ADP Research artificial intelligence labor market OR GDP OR productivity {months}
+Q060,Firms and AI developers,Challenger Gray and Christmas job cuts artificial intelligence labor market OR GDP OR productivity {months}
+Q061,Firms and AI developers,Deloitte OR PwC OR Accenture AI jobs barometer artificial intelligence labor market OR GDP OR productivity {months}
+Q062,Topics,new study artificial intelligence effect on US employment working paper OR report {months}
+Q063,Topics,new study generative AI young workers entry-level hiring working paper OR report {months}
+Q064,Topics,generative AI randomized experiment productivity workers working paper OR report {months}
+Q065,Topics,AI exposure occupations wages new measure working paper OR report {months}
+Q066,Topics,artificial intelligence labor share inequality model working paper OR report {months}
+Q067,Topics,AI productivity growth forecast United States estimate working paper OR report {months}
+Q068,Topics,transformative AI economic growth model scenarios working paper OR report {months}
+Q069,Topics,AI investment data centers contribution to GDP growth working paper OR report {months}
+Q070,Topics,data centers electricity demand prices estimate working paper OR report {months}
+Q071,Topics,AI adoption rate firms workers survey United States working paper OR report {months}
+Q072,Topics,artificial intelligence tax revenue federal budget estimate working paper OR report {months}
+Q073,Topics,AI agents automation tasks share of work estimate working paper OR report {months}

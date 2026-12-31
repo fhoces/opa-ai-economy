@@ -6,9 +6,9 @@ const P = window.STAND_DATA;
 const ALL=P.rows, VARS=P.vars, PAIRS=P.pairs, V={};
 let DATA=ALL, scope="all";
 VARS.forEach(v=>V[v.key]=v);
-// his word, 1 December 2026: the four variables of the old first scoring prompt (the intake) leave the tables; the
+
 // scoring stage will bring that information back. They stay in the data: the list of studies still reads V.stage.
-const OFF=new Set(["trouble","stage","paper","mat","read"]);  // "read" too, his word of 1 December 2026, night
+const OFF=new Set(["trouble","stage","paper","mat","read"]);  
 if(V.trouble)V.trouble.note="Whether something went wrong getting or reading the paper: a site refused it, the saved copy was a different document, the paper was never obtained, or it was not read in full. A paper read in full counts as no trouble.";
 let rowK="topic", colK="cited", pct=false, cell=null, sortK="n", dir=-1, q="";
 let conds=[], mode="and", VIEW=DATA;   /* filters on other variables: each {k, vals}; VIEW is DATA kept by all (AND) or any (OR) */
@@ -63,7 +63,7 @@ function drawList(){
  const pages=Math.max(1,Math.ceil(rows.length/PER)); if(LISTPAGE>=pages)LISTPAGE=pages-1;
  const shown=rows.slice(LISTPAGE*PER,LISTPAGE*PER+PER);
  $("#sar-body").innerHTML=shown.map(r=>"<tr><td class=\"sar-t\"><a class=\"sar-ttl\" href=\""+esc(safe(r.link))+"\" target=\"_blank\" rel=\"noopener noreferrer\" title=\""+esc(r.title)+"\">"+esc(r.title)+"</a>"+(r.topic<V.topic.values.length-1?"<br><span class=\"sar-tag\">"+esc(V.topic.values[r.topic])+"</span>":"")+"</td><td class=\"sar-who sar-hide\">"+esc(r.who)+"</td><td class=\"sar-n\">"+r.n+"</td><td class=\"sar-st\">"+(r.stage===V.stage.values.length-1&&r.final<6?"":esc(V.stage.values[r.stage]))+"<br>"+r.tags.map(x=>"<span class=\"sar-tag\">"+esc(x)+"</span>").join("")+"</td><td class=\"sar-sc"+(r.final===6?" sar-none":"")+"\">"+(r.final===6?"":"<i class=\"sar-stp l"+levelOf(r)+"\"></i>")+esc(V.final.values[r.final].replace(/^Level (.+) of 6$/,"$1"))+(r.fnote?" <button type=\"button\" class=\"sar-more\" aria-expanded=\"false\">more</button><br><span class=\"sar-why\" hidden>"+esc(r.fnote)+"</span>":"")+"</td><td class=\"sar-up"+(r.up?"":" sar-none")+"\">"+(r.up?"<i class=\"sar-stp l"+r.up+"\"></i>"+(r.upr?"<a href=\""+esc(safe(r.upr))+"\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"The repository of the improvement, on GitHub\">"+r.up+"</a>":r.up)+(r.upr?"<br><a class=\"sar-uprep\" href=\""+esc(safe(r.upr)+"/blob/main/IMPROVEMENT-REPORT.md")+"\" target=\"_blank\" rel=\"noopener noreferrer\">improvement report</a>":"")+(r.upm?" <button type=\"button\" class=\"sar-more\" aria-expanded=\"false\">more</button><br><span class=\"sar-why\" hidden>"+esc(r.upm)+"</span>":""):"")+"</td><td class=\"sar-ver"+(r.chk?"":" sar-none")+"\">"+(r.chk?"<b>"+r.chk+"</b> <span class=\"ver-w\">"+esc(CHK[r.chk])+"</span>":"")+"</td>"+EXTRA.filter(e=>SHOW.has(e[0])).map(e=>"<td class=\"sar-x sar-"+e[0]+"\">"+(e[0]==="pl"?"<div class=\"sar-clamp\">"+esc(xval(r,e[0]))+"</div><button type=\"button\" class=\"sar-plmore\" hidden>more</button>":esc(xval(r,e[0])))+"</td>").join("")+"</tr>").join("");
- /* the improvement plan column: two lines, a "more" button when the text is longer (his ask, 11 December 2026) */
+ 
  document.querySelectorAll("#sar-body .sar-clamp").forEach(c=>{if(c.textContent.trim()&&c.scrollHeight>c.clientHeight+1)c.nextElementSibling.hidden=false;});
  $("#sar-empty").hidden=rows.length>0;
  let what="";
@@ -160,7 +160,7 @@ $("#sar-q").addEventListener("input",e=>{q=e.target.value;drawList();});
 $("#sar-cols").addEventListener("change",e=>{const c=e.target.closest("input[data-c]");if(!c)return;if(c.checked)SHOW.add(c.dataset.c);else{SHOW.delete(c.dataset.c);if(sortK===c.dataset.c){sortK="n";dir=-1;}}drawHead();drawList();});
 $("#sar-body").addEventListener("click",e=>{const b=e.target.closest("button.sar-more");if(!b)return;const w=b.parentNode.querySelector(".sar-why");const open=w.hidden;w.hidden=!open;b.setAttribute("aria-expanded",open);b.textContent=open?"less":"more";});
 $("#sar-clear").addEventListener("click",()=>{cell=null;q="";$("#sar-q").value="";draw();});
-/* saved filters of the list, under a tag, in this browser only (his ask, 2026-12-09) */
+
 (function(){const KEY="sar-filters";let F=[];try{F=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(F))F=[];}catch(e){F=[];}
  const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(F));return true;}catch(e){return false;}};
  const render=()=>{$("#sar-sv-list").innerHTML=F.length?F.map((f,i)=>"<button type=\"button\" class=\"sar-chip saved\" data-f=\""+i+"\" title=\"Apply the saved filter "+esc(f.tag)+"\">"+esc(f.tag)+"<span class=\"x\" data-fdel=\""+i+"\" role=\"button\" aria-label=\"Delete the saved filter "+esc(f.tag)+"\">×</span></button>").join(""):"<span class=\"sar-none\">none yet</span>";};

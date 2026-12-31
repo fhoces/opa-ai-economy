@@ -1,0 +1,22 @@
+kind,first_term,second_term,where
+pair,artificial intelligence,productivity,"all of arXiv, then again in econ.GN econ.TH q-fin.EC cs.CY"
+pair,generative AI,productivity,"all of arXiv, then again in econ.GN econ.TH q-fin.EC cs.CY"
+pair,artificial intelligence,economic growth,"all of arXiv, then again in econ.GN econ.TH q-fin.EC cs.CY"
+pair,generative AI,labor market,"all of arXiv, then again in econ.GN econ.TH q-fin.EC cs.CY"
+pair,large language models,occupations,"all of arXiv, then again in econ.GN econ.TH q-fin.EC cs.CY"
+pair,artificial intelligence,employment,"all of arXiv, then again in econ.GN econ.TH q-fin.EC cs.CY"
+pair,AI exposure,occupations,"all of arXiv, then again in econ.GN econ.TH q-fin.EC cs.CY"
+pair,artificial intelligence,wages,"all of arXiv, then again in econ.GN econ.TH q-fin.EC cs.CY"
+pair,artificial intelligence,inequality,"all of arXiv, then again in econ.GN econ.TH q-fin.EC cs.CY"
+pair,automation,labor share (and AI),"all of arXiv, then again in econ.GN econ.TH q-fin.EC cs.CY"
+pair,transformative AI,growth,"all of arXiv, then again in econ.GN econ.TH q-fin.EC cs.CY"
+pair,AGI,economy,"all of arXiv, then again in econ.GN econ.TH q-fin.EC cs.CY"
+pair,data centers,electricity demand,"all of arXiv, then again in econ.GN econ.TH q-fin.EC cs.CY"
+pair,AI,energy demand,"all of arXiv, then again in econ.GN econ.TH q-fin.EC cs.CY"
+pair,ChatGPT,job postings,"all of arXiv, then again in econ.GN econ.TH q-fin.EC cs.CY"
+pair,AI adoption,firms,"all of arXiv, then again in econ.GN econ.TH q-fin.EC cs.CY"
+pair,artificial intelligence,tax revenue,"all of arXiv, then again in econ.GN econ.TH q-fin.EC cs.CY"
+pair,AI agents,economy,"all of arXiv, then again in econ.GN econ.TH q-fin.EC cs.CY"
+single term,AI,,only in econ.GN econ.TH q-fin.EC
+single term,LLM,,only in econ.GN econ.TH q-fin.EC
+single term,large language model,,only in econ.GN econ.TH q-fin.EC

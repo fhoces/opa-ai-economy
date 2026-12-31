@@ -76,7 +76,7 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem;
 .missed .hp{position:absolute;left:-9999px;width:1px;height:1px}.missed .sr{position:absolute;left:-9999px}
 
 .topnav{grid-template-columns:minmax(0,1.15fr) repeat(4,minmax(0,1fr));max-width:64rem;margin-left:auto;margin-right:auto;padding:0 16px}
-.topnav .tn-site{font-size:1rem;font-weight:700;line-height:1.3;color:var(--ink);padding:.15rem .4rem .6rem 0}   /* the site name, plain text (his note, 3 December) */
+.topnav .tn-site{font-size:1rem;font-weight:700;line-height:1.3;color:var(--ink);padding:.15rem .4rem .6rem 0}   
 @media (max-width:640px){.topnav{grid-template-columns:repeat(2,minmax(0,1fr))}.topnav .tn-site{grid-column:1/-1;padding:.2rem 0 .5rem;border-bottom:1px solid var(--line)}}
 .hero{max-width:60rem;margin:2.2rem auto 1rem;padding:0 16px}
 .hero h1{font-size:2.1rem;line-height:1.15;margin:0 0 .8rem}
@@ -116,9 +116,9 @@ table.sar td.sar-who,table.sar th.sar-whoh{width:7.4rem;max-width:7.4rem}   /* "
 .note{font-size:.88rem;color:var(--muted,#666)}
 .hero-link{max-width:60rem;margin:.2rem auto 1rem;padding:0 16px}
 .hero-link a{color:var(--kept)}
-@media (max-width:640px){table.sar th{white-space:normal}table.sar th button{display:inline;white-space:normal}table.sar th,table.sar td{padding:.5rem .4rem}html table.sar td.sar-sc{min-width:4.5rem}html table.sar td.sar-ver{min-width:3.5rem}}   /* the project lead's answer, 2 December 2026: the list fits a phone */
+@media (max-width:640px){table.sar th{white-space:normal}table.sar th button{display:inline;white-space:normal}table.sar th,table.sar td{padding:.5rem .4rem}html table.sar td.sar-sc{min-width:4.5rem}html table.sar td.sar-ver{min-width:3.5rem}}   
 .sitefoot{max-width:min(60rem,100vw);box-sizing:border-box;margin:3rem auto 1.5rem;padding:1rem 16px 0;border-top:1px solid var(--line,#ddd);font-size:.92rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.8rem 2rem}
-.sitefoot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem 3.2rem;align-items:flex-start}   /* wide gaps: a how-to link reads as part of the page above it (his note, 3 December) */
+.sitefoot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem 3.2rem;align-items:flex-start}   
 .sitefoot ul ul{display:block;margin:.35rem 0 0;padding-left:.5rem;font-size:.86rem}
 .sitefoot ul ul li::before{content:"↳ ";color:var(--muted,#666)}   /* a square-angle arrow before the how-to link */
 .sitefoot a{color:var(--muted,#555)}
@@ -135,7 +135,7 @@ table.sar td.sar-who,table.sar th.sar-whoh{width:7.4rem;max-width:7.4rem}   /* "
 .fig-method .box{ fill: #ffffff; stroke: #9aa7a3; stroke-width: 1; }
 .fig-method .src{ fill: #ffffff; stroke: #2f6f9f; stroke-width: 1.2; }
 .fig-method .out{ fill: #5d6966; stroke: none; }
-.fig-method /* candidates: grey, .fig-method neither source (answer of 30 Nov.: one colour code) */
+.fig-method 
   .in{ fill: #1d6b55; stroke: none; }
 .fig-method .ar{ stroke: #4a5552; stroke-width: 1.4; fill: none; marker-end: url(#a); }
 .fig-method .loop{ stroke: #b0651a; stroke-width: 2; fill: none; stroke-dasharray: 6 4; marker-end: url(#al); }
@@ -227,8 +227,13 @@ table.nw td { border-bottom: 1px dotted var(--line); padding: 0.5rem 0.6rem 0.5r
 .steps li{padding:0 0 .7rem 0}
 .prose{max-width:46rem}
 .weekly h3{margin-top:2rem}
-.est{border-collapse:collapse;margin:.6rem 0 1rem}.est td,.est th{border-bottom:1px solid var(--line);padding:.25rem .8rem .25rem 0;text-align:left;font-size:.93rem}
+.est{border-collapse:collapse;margin:.6rem 0 1rem}.est td,.est th{border-bottom:1px solid var(--line);padding:.25rem .8rem .25rem 0;text-align:left;font-size:.93rem;vertical-align:top}
+.est tbody th,.est tr>th[scope=row]{font-weight:400}.est tr.g>th{font-weight:600;padding-top:.9rem}
+.est-w{overflow-x:auto}.vars{max-width:60rem}.vars th[scope=row]{width:15rem}.vars td:last-child{white-space:nowrap}
+@media(max-width:640px){.vars thead{display:none}.vars tr,.vars th,.vars td{display:block;border:0;padding:0}.vars tbody tr>th[scope=row]{width:auto;font-weight:600}
+.vars tr{border-bottom:1px solid var(--line);padding:.45rem 0}.vars td::before{content:attr(data-l) ": ";color:var(--muted)}.vars td:last-child{white-space:normal}}
 .prose h3{margin-top:1.4rem}
+.steps a,.prose a{color:var(--kept)}
 </style>
 </head>
 <body>
@@ -239,12 +244,12 @@ table.nw td { border-bottom: 1px dotted var(--line); padding: 0.5rem 0.6rem 0.5r
 <p>The census aims to list every study that puts a number on an effect of AI on the US economy. It holds
 2,782 studies today. This page explains how they were found, in three parts. First the method, in one
 diagram and a few paragraphs. Then the count of every document looked at so far, and where each one stopped. Then how
-the census is kept up to date: once a month, with the next update as the example. The last part, "The details",
+the census is updated once a month, with the next update as the example. That part can be read alone. The last part, "The details",
 gives every rule in full.</p>
 <p>The approach of this project, the Open Policy Census, has four stages. Stage 1, building the census, ends when a study is in the census with its variables:
-the answers to nine coded questions, its topic, its month of publication, and its citation count (how many census
+the answers to nine coded questions, its headline numbers, its topic, its month of publication, and its citation count (how many census
 studies cite it). Stage 2, the reproducibility assessment, looks for the authors' data and code, tries to run what they published, and ends
-with a level from 1 to 6. Stage 3 writes a plan to raise a study's level, and carries it out. Stage 4 turns the study into an open policy analysis:
+with a level from 1 to 6. Stage 3 raises a study's level, by adding what its public materials lack. Stage 4 turns the study into an open policy analysis:
 a public site where a reader can change the inputs and assumptions of the analysis, see the result move, and trace
 each one into the code. This page is about stage 1.</p>
 <p>The colours mean the same in both diagrams: blue for what the searches and sources found, orange for works cited
@@ -270,8 +275,8 @@ by census studies, green for what is in the census, grey for the rest.</p>
 
   <rect class="src" x="40" y="142" width="214" height="58" rx="6"/>
   <text class="tb" x="52" y="164">arXiv</text>
-  <text class="ts" x="52" y="182">fixed pairs of terms, a first and last</text>
-  <text class="ts" x="52" y="195">date, every page loaded, by script</text>
+  <text class="ts" x="52" y="182">pairs of terms, and "AI" or "LLM" alone</text>
+  <text class="ts" x="52" y="195">in economics; every page, by script</text>
 
   <rect class="src" x="40" y="210" width="214" height="58" rx="6"/>
   <text class="tb" x="52" y="232">Publishers' full listings</text>
@@ -316,7 +321,7 @@ by census studies, green for what is in the census, grey for the rest.</p>
 
   <rect class="box" x="322" y="384" width="158" height="52" rx="6"/>
   <text class="tb" x="334" y="402">Title filter</text>
-  <text class="ts" x="334" y="416">60 checked again</text><text class="ts" x="334" y="429">with a stronger model</text>
+  <text class="ts" x="334" y="416">samples of 60 checked</text><text class="ts" x="334" y="429">with a stronger model</text>
   <path class="ar" d="M401,436 L401,460"/>
 
   <rect class="out" x="314" y="462" width="174" height="62" rx="8"/>
@@ -345,7 +350,7 @@ by census studies, green for what is in the census, grey for the rest.</p>
 
   <rect class="box" x="568" y="384" width="210" height="52" rx="6"/>
   <text class="tb" x="580" y="406">The rules, by script</text>
-  <text class="ts" x="580" y="424">a second check is optional</text>
+  <text class="ts" x="580" y="424">those left out: checked again</text>
   <path class="ar" d="M673,436 L673,460"/>
 
   <rect class="in" x="568" y="462" width="210" height="62" rx="8"/>
@@ -380,7 +385,7 @@ by census studies, green for what is in the census, grey for the rest.</p>
   <rect x="568" y="572" width="210" height="64" rx="6" fill="#fff" stroke="#b0651a" stroke-width="1.6"/>
   <text class="tb" x="580" y="592">Reference lists taken out</text>
   <text class="ts" x="580" y="609">of the census studies</text>
-  <text class="ts" x="580" y="625" style="fill:#b0651a">every study that enters, same run</text>
+  <text class="ts" x="580" y="625" style="fill:#b0651a">every study that enters, same update</text>
   <path class="loop" d="M568,596 L524,596"/>
   <rect x="298" y="572" width="224" height="64" rx="6" fill="#fff" stroke="#b0651a" stroke-width="1.6"/>
   <text class="tb" x="310" y="592">Cited works matched</text>
@@ -389,66 +394,60 @@ by census studies, green for what is in the census, grey for the rest.</p>
   <path class="loop" d="M298,596 L256,596"/>
   <rect x="40" y="572" width="214" height="64" rx="6" fill="#fff8f0" stroke="#b0651a" stroke-width="1.6"/>
   <text class="tb" x="52" y="592">New cited works</text>
-  <text class="ts" x="52" y="609">possible studies on AI and the economy</text>
+  <text class="ts" x="52" y="609">on AI, cited by two census studies</text>
   <text class="ts" x="52" y="625" style="fill:#b0651a">then the title filter, like any link</text>
   <path class="loop" d="M222,572 L222,476"/>
-  <text class="t or" x="212" y="500" text-anchor="end">Same run: they go</text>
+  <text class="t or" x="212" y="500" text-anchor="end">Same update: they go</text>
   <text class="t or" x="212" y="516" text-anchor="end">through the funnel</text>
   <text class="t or" x="212" y="532" text-anchor="end">like any other link</text>
-  <text class="ts" x="40" y="652" style="fill:#b0651a">Every study that enters has its reference list taken out in the same update. The loop repeats until a round brings no new work.</text>
+  <text class="ts" x="40" y="652" style="fill:#b0651a">The loop is repeated in the same update until a round finds no new work that two census studies cite. A work that only one cites waits for a second.</text>
 
   <!-- bottom: what new means, counts -->
   <rect x="24" y="660" width="496" height="156" rx="10" fill="#f4f5f4"/>
   <text class="stg" x="40" y="684">WHAT COUNTS AS NEW</text>
   <text class="t" x="40" y="706">A study is new the first time the census sees it, whatever its date.</text>
   <text class="t" x="40" y="724">Its year and its country do not keep it out.</text>
-  <text class="stg" x="40" y="752">THE BUILD TO DATE, COUNTED ON 30 DECEMBER 2026</text>
+  <text class="stg" x="40" y="752">THE BUILD TO DATE, COUNTED ON 31 DECEMBER 2026</text>
   <text class="ts" x="40" y="772">every document recorded, counted once; the full flow is below</text>
-  <text class="num" x="40" y="798">26,972</text><text class="ts" x="40" y="812">recorded</text>
-  <text class="num" x="140" y="798">26,540</text><text class="ts" x="140" y="812">not duplicates</text>
+  <text class="num" x="40" y="798">26,962</text><text class="ts" x="40" y="812">recorded</text>
+  <text class="num" x="140" y="798">26,530</text><text class="ts" x="140" y="812">not duplicates</text>
   <text class="num" x="250" y="798">4,282</text><text class="ts" x="250" y="812">loaded</text>
   <text class="num" x="330" y="798">2,782</text><text class="ts" x="330" y="812">in the census</text>
 
   <!-- bottom: checks -->
   <rect x="540" y="660" width="492" height="156" rx="10" fill="#f4f5f4"/>
-  <text class="stg" x="556" y="684">CHECKS EVERY RUN MUST PASS</text>
+  <text class="stg" x="556" y="684">CHECKS EVERY UPDATE MUST PASS</text>
   <text class="t" x="556" y="708">The studies the census cites most are found</text>
   <text class="ts" x="556" y="722">all those cited by 5 or more census studies; a miss means a broken step</text>
   <text class="t" x="556" y="744">What was set aside is checked on a sample</text>
-  <text class="ts" x="556" y="758">60 titles set aside checked again with a stronger model; above 10 percent, all</text>
+  <text class="ts" x="556" y="758">60 titles of each group checked with a stronger model; above 10 percent, all</text>
   <text class="t" x="556" y="780">Every source's yield is reported, and everything is kept</text>
   <text class="ts" x="556" y="794">every search, result and decision, with its date, so anyone can check each step</text>
 </svg></div>
 <p class="figcap">The method of the census. On the left, finding candidates in five sources. On the right, loading
-them and applying the written rules. The citation loop, at the bottom, follows the references of every study that enters. On a narrow
-screen, the figure scrolls sideways.</p>
+them and applying the written rules. The citation loop, at the bottom, follows the references of every study that enters. Two small sources are not drawn:
+a watch list, and the studies that readers report. On a narrow screen, the figure scrolls sideways.</p>
 <div class="prose">
 <p><b>Finding candidates.</b> A candidate is a document that might belong in the census. Candidates come from five
-sources: arXiv, the full listings of 32 publishers of working papers and reports, the sites of research institutions,
-a fixed set of web searches, and the works cited by the studies already in the census. Each candidate is checked
-against every document the census has ever recorded, including those it left out, so nothing is counted twice. Then
-the title filter, run with a small AI model, sets aside what is plainly out of scope from the title alone. A sample of
-what was set aside is checked again with a stronger AI model, to catch mistakes.</p>
-<p><b>Applying the rules.</b> A copy of each remaining candidate is saved, the full text where possible. The text
-is loaded with AI agents (Claude models, each given a written brief), and two things are taken from it: the document's
-headline numbers, its main results, and the answers to nine questions about it. Every number and every answer comes with a quote from the document.
-A script checks that each quote is in the saved text, and then applies the written rules. In short, a candidate
-enters when it is not a copy of a study already listed, it is an analysis, AI is its subject, and it states a number
-on an economic outcome. A few cases need more, such as two census studies that cite it (see "The rules" below). What
-passes enters the census at once. The project lead can remove any study, and the reason is recorded.</p>
-<p><b>The citation loop.</b> The reference list of each study that enters is taken out of the document and split into
-its cited works. A cited work that is new to the census, and that two or more census studies cite, goes through the
-same steps as any other candidate. A work cited by only one census study waits. It goes through the steps once a
-second census study cites it. The studies that enter this way have reference lists too. So the loop is repeated, one
-round after another, until a round brings no new work.</p>
+sources: arXiv, the full listings of 27 publishers, the sites of research institutions,
+a fixed set of web searches, and the works that census studies cite. Each one is compared
+with every document the census has ever recorded, including those left out, so nothing is counted twice. Then
+the title filter, run with a small AI model, sets aside what is plainly out of scope.</p>
+<p><b>Applying the rules.</b> A copy of each remaining candidate is saved, the full text where possible, and loaded with AI agents (Claude models,
+each given a written instruction). Two things are taken from it: its headline numbers, and the answers to nine questions. Every number and every answer comes with a
+quote. A script checks that each quote is in the saved text, and then applies four written rules. What passes enters the census at once.</p>
+<p><b>The citation loop.</b> The reference list of each study that enters is split into
+its cited works. A work that two or more census studies cite goes through the
+same steps as any other candidate. A work that only one cites waits for a second. The studies that enter this way have reference lists too, so the loop is repeated.
+It ends when a round finds no new work that two or more census studies cite. <a href="#loop">The loop, step by step</a>.</p>
 </div>
 
 <h2 id="flow">Everything built so far, document by document</h2>
-<div class="figpanel fig-flow"><svg role="img" aria-label="The flow of the 26,972 documents recorded, from found to the 2,782 studies in the census, with the count that stopped at each step" viewBox="0 0 1056 816" xmlns="http://www.w3.org/2000/svg">
+<div class="figpanel fig-flow"><svg role="img" aria-label="The flow of the 26,962 documents recorded, from found to the 2,782 studies in the census, with the count that stopped at each step" viewBox="0 0 1056 816" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
     <path d="M0,0 L10,5 L0,10 z" fill="#4a5552"/></marker></defs>
   <text class="h1" x="24" y="40">The census of AI and the US economy: every document, from found to included</text>
-  <text class="sub" x="24" y="62">Everything built until 30 Dec. 2026: 26,972 documents, each counted once by script. Layout after the PRISMA 2020 flow diagram.</text>
+  <text class="sub" x="24" y="62">Everything built until 31 Dec. 2026: 26,962 documents, each counted once by script. Layout after the PRISMA 2020 flow diagram.</text>
     <text class="lane s1" x="24" y="92">THE SEARCHES AND SOURCES</text>
   <rect class="box s1" x="24" y="108" width="230" height="66" rx="6"/>
   <text class="tb" x="34" y="127">Found: 19,501</text>
@@ -496,7 +495,7 @@ round after another, until a round brings no new work.</p>
   <text class="ts w" x="34" y="676">found by the searches</text>
   <text class="lane s2" x="546" y="92">WORKS CITED BY CENSUS STUDIES</text>
   <rect class="box s2" x="546" y="108" width="230" height="66" rx="6"/>
-  <text class="tb" x="556" y="127">Found: 7,471</text>
+  <text class="tb" x="556" y="127">Found: 7,461</text>
   <text class="ts" x="556" y="142">of the 69,752 works census studies cite,</text>
   <text class="ts" x="556" y="157">those on AI and the economy (keywords)</text>
   <path class="ar" d="M776,141 H802"/>
@@ -505,11 +504,11 @@ round after another, until a round brings no new work.</p>
   <text class="ts" x="812" y="150">second links and versions</text>
   <path class="ar" d="M661.0,174 V200"/>
   <rect class="box s2" x="546" y="200" width="230" height="50" rx="6"/>
-  <text class="tb" x="556" y="219">Title filter: 7,294</text>
+  <text class="tb" x="556" y="219">Title filter: 7,284</text>
   <text class="ts" x="556" y="234">titles checked before any document</text>
   <path class="ar" d="M776,225 H802"/>
   <rect class="box" x="802" y="200" width="232" height="50" rx="6"/>
-  <text class="tb" x="812" y="219">Set aside from the title: 1,622</text>
+  <text class="tb" x="812" y="219">Set aside from the title: 1,612</text>
   <text class="ts" x="812" y="234">kept with the reason</text>
   <path class="ar" d="M661.0,250 V276"/>
   <rect class="box s2" x="546" y="276" width="230" height="50" rx="6"/>
@@ -560,15 +559,15 @@ round after another, until a round brings no new work.</p>
   <text class="ts" x="24" y="770">Each document is counted once, in the box where it stopped. The rules: one row per study; an analysis; AI is the subject; a number on an economic outcome, not only a technique's own performance.</text>
   <text class="ts" x="24" y="784">Automation in general, robots only, or no estimate: cited by 2 or more census studies. A cited work is followed once 2 census studies cite it. Country and year do not count.</text>
 </svg></div>
-<p class="figcap">Every document the census has recorded, counted once, in the box where it stopped: 26,972
-documents, of which 2,782 are in the census. Counted by script on 30 December 2026. The layout follows the
+<p class="figcap">Every document the census has recorded, counted once, in the box where it stopped: 26,962
+documents, of which 2,782 are in the census. Counted by script on 31 December 2026. The layout follows the
 PRISMA 2020 flow diagram used for systematic reviews. On a narrow screen, the figure scrolls sideways.</p>
 <div class="prose">
 <p>How to read it. The left column starts from what the searches and sources found. The
 right column starts from the works that census studies cite. Read each column from the top: a box's count
 minus the grey box beside it gives the count of the next box. Most documents stop early. The title filter set aside
-18,785, of which 1,992 after their abstract was read too. Another 3,209 cited works passed the title filter, but fewer
-than two census studies cite each of them so far, so they wait. (In the monthly updates, from January 2027 on, a cited work waits before
+18,775, of which 1,992 after their abstract was read too. Another 3,209 cited works passed the title filter, but fewer
+than two census studies cited each of them when the citations were last counted, so they wait. (In the monthly updates, from January 2027 on, a cited work waits before
 its title is checked, which saves the check for works that never reach two citations.)
 4,282 documents were loaded and put to the rules. The rules left out 1,342, and 158
 wait because the only copy saved is an abstract with no number in it.</p>
@@ -576,58 +575,150 @@ wait because the only copy saved is an abstract with no number in it.</p>
 
 <h2 id="monthly">How the census is updated: once a month</h2>
 <div class="prose">
-<p>The census is updated on the first Friday of each month, from 10 am to 1 pm Pacific time. The next update is on
-Friday 1 January 2027. The project lead starts each update. It repeats the method above on whatever is new to the
-census. The searches cover the time since the previous update, plus the two weeks before it, so a late update leaves
-no gap.
-For 1 January 2027 that is 17 November to 1 January. What an update does, in order:</p>
+<p>The census is a list of studies that state a number on an effect of AI on the economy. Once a month, new ones are searched for. Most of the work is done by scripts and with AI
+agents (Claude models), each given a written instruction. The project lead starts the update and can remove any study afterwards.</p>
+<p>An update starts on the first Friday of the month, at 10 am Pacific time. The next update is on
+Friday 1 January 2027. It was started one day early, on 31 December. What is not finished by 1 pm goes on over the following nights, until the update closes.
+The searches cover the time since the previous update, plus the two weeks before it, so that no gap is left.
+For 1 January 2027 that is 17 November to 1 January.</p>
+<h3>What is searched</h3>
 </div>
 <ul class="steps">
-<li><b>Search.</b> The first four sources are searched again for documents that are new to the census, whatever
-their date: arXiv, the publishers' listings, the institutions' sites and the fixed web searches. Studies that readers
-reported through the form on the census page are added to the candidates. The fifth source, the works cited by
-census studies, comes in at "Follow the references", below.</li>
-<li><b>Narrow.</b> Anything the census has already recorded is removed. The title filter sets aside what is plainly
-out of scope, and a sample of what it set aside is checked again with a stronger AI model. If that check would let in
-more than one in ten of the sample, every title set aside is checked.</li>
-<li><b>Save a copy.</b> A script saves each remaining document. A page that refuses the script (a sign-in wall, a
-bot check) is opened in the project lead's own browser, with the project lead present, and saved from there.</li>
-<li><b>Load and apply the rules.</b> The text is loaded with AI agents, and the headline numbers and the answers to
-the nine questions are taken from it, each with a quote. A script checks the quotes and applies the rules.</li>
-<li><b>Enter.</b> A candidate that passes enters the census at once. It gets its topic (one of a fixed list, named
-for the economic outcome its main number is about) and its month of publication. The project lead can remove any
-study, with a reason. Candidates the script left out are kept, and the project lead can bring one back.</li>
-<li><b>Follow the references.</b> The reference lists of the new studies are taken out. Cited works that two or more
-census studies now cite go through the same steps as the other candidates, from "Narrow" to "Enter". One step is
-added after the title filter: since a reference gives no address, a link is searched for with an AI agent. The reference lists of the studies
-that enter this way are taken out in turn, and this repeats until a round brings no new work.</li>
-<li><b>Record.</b> Every search, result and decision is kept with its date, and so is every document that was
-dropped, with the step and the reason. An update must also pass three checks. Every study that five or more census
-studies cite must be found, and any miss is listed and explained. A sample of what was set aside is checked again.
-And each source's yield is reported: how many of its documents reached each step.</li>
+<li><b>arXiv</b>, by script: fixed pairs of terms, such as "generative AI" and "productivity", and the words "AI", "LLM" and "large language model" alone in the economics categories.</li>
+<li><b>Publishers' listings</b>, by script: everything that 27 publishers registered (NBER, the Federal Reserve banks, the IMF, the OECD and others), cut with a list of keywords.</li>
+<li><b>Institutions' sites</b>, by script: the new pages of about 80 agencies, think tanks, universities and companies, the research pages of the large AI developers among them.</li>
+<li><b>72 fixed web searches</b>, for reports that no catalogue lists.</li>
+<li><b>Works that census studies cite</b>, as soon as two or more of them cite the same work. This search <a href="#loop">is a loop</a>.</li>
+<li><b>Two small sources</b>: a watch list of research groups, and the studies that readers report through the form on the <a href="index.html">census page</a>.</li>
 </ul>
-<details class="nw-fold"><summary>What the next update is expected to find</summary>
 <div class="prose">
-<p>These are estimates, as a low and a high figure. Both start from what the four sources gave in the searches of early December, which covered the six weeks before. The high figure assumes the next update finds as much. The low figure keeps only the documents that were published inside those six weeks. The cost counts the AI agents only. It leaves out the
-optional second check, and the session that runs the agents.</p>
-<table class="est">
-<tr><th></th><th>Low</th><th>High</th></tr>
-<tr><td>Found by the four sources</td><td>about 1,120</td><td>about 3,010</td></tr>
-<tr><td>New to the census, sent to the title filter</td><td>about 805</td><td>about 2,160</td></tr>
-<tr><td>Left after the title filter</td><td>about 176</td><td>about 472</td></tr>
-<tr><td>A copy saved and loaded</td><td>about 169</td><td>about 453</td></tr>
-<tr><td>Enter the census from the sources</td><td>about 120</td><td>about 322</td></tr>
-<tr><td>Cited works that reach two citations</td><td>about 26</td><td>about 70</td></tr>
-<tr><td>Enter the census through a citation</td><td>about 14</td><td>about 37</td></tr>
-<tr><td>Cost of the AI agents for the update, in dollars</td><td>about 48</td><td>about 122</td></tr>
-</table>
+<h3>What is screened, and by which rule</h3>
+</div>
+<ul class="steps">
+<li><b>Known or new.</b> A script compares each result with every document ever recorded, by link, number and title. What the census knows is dropped. A study is new the first time it is found, whatever its date.</li>
+<li><b>Title filter.</b> Titles that are plainly out of scope are set aside with a small AI model: not about AI, nothing economic, or not an analysis. In doubt, a title passes.
+A cited work gets a wider pass: a title that names no economic outcome is not a reason to set it aside, unless the title is plainly technical.
+Then 60 of the titles set aside among the search results, and 60 among the cited works, are checked again with a stronger model. If it would let in more than 6 of the 60, all are checked again.</li>
+<li><b>Link.</b> A reference gives no address, so a link is searched for with an AI agent, in at most two web searches a work.</li>
+<li><b>Copy.</b> A script saves each document, in full where possible. A page that refuses the script is opened in a browser after the run. A sign-in page or a bot check
+is not passed. Papers whose only copy is on SSRN wait until the project lead is at the computer.</li>
+<li><b>Four rules.</b> The document is loaded, nine questions about it are answered, each with a quote, and a script applies the rules to the answers. A document enters when
+it is not a version of a study already listed, it is an analysis, its subject is AI or data centers, and it states a number on an economic outcome. A study of automation in general, or with no such number,
+can still enter when two census studies cite it. Country and year keep nothing out. <a href="#rules">The rules in full</a>.</li>
+<li><b>A second look at what is left out.</b> In the update of 1 January 2027, every document that the four rules leave out is judged again by a second AI agent, which does not know the result.
+A third agent settles the doubts, and a document that it lets in enters. <a href="#second">Why, and what it found before</a>.</li>
+<li><b>Entry.</b> What passes enters at once. A study left out only because it had too few citations is looked at again when it has enough.</li>
+</ul>
+<div class="prose">
+<h3>What is created for each study</h3>
+<p>Each new study gets its title, authors, year, month and link; nine coded answers, such as its type, its subject, its outcome and its country; its topic, one of 15; up to eight headline numbers, each with its parts and a quote; its list of references;
+and the count of census studies that cite it. It gets no reproducibility level in the update. That comes later, in a separate step.</p>
+</div>
+<details class="nw-fold"><summary>Every variable, with its allowed values</summary>
+<div class="est-w"><table class="est vars">
+<thead><tr><th scope="col">Variable</th><th scope="col">Allowed values</th><th scope="col">Public?</th></tr></thead>
+<tbody>
+<tr class="g"><th colspan="3" scope="colgroup">Identity</th></tr>
+<tr><th scope="row">Title, authors, link</th><td data-l="Values">As the document prints them, and the address of its main page</td><td data-l="Public">Yes</td></tr>
+<tr><th scope="row">Year</th><td data-l="Values">Four digits: the year of the version in hand</td><td data-l="Public">Yes</td></tr>
+<tr><th scope="row">Month</th><td data-l="Values">Year and month in which this version came out</td><td data-l="Public">Yes</td></tr>
+<tr><th scope="row">How it was found</th><td data-l="Values">By the searches, or cited by a census study</td><td data-l="Public">On the census page</td></tr>
+<tr><th scope="row">How much was loaded</th><td data-l="Values">Full text, abstract or summary only, not loaded</td><td data-l="Public">On the census page</td></tr>
+<tr class="g"><th colspan="3" scope="colgroup">The nine coded answers, each with a quote</th></tr>
+<tr><th scope="row">Type of document</th><td data-l="Values">paper, report, staff note, book chapter, dashboard, short post with its own data, short comment on others, summary of the publisher's own work, slides, news, press release, op-ed, podcast, book, third-party copy</td><td data-l="Public">No</td></tr>
+<tr><th scope="row">Kind of analysis</th><td data-l="Values">original, review, survey, index</td><td data-l="Public">No</td></tr>
+<tr><th scope="row">Subject</th><td data-l="Values">AI, data centers, other subject with a part on AI, automation or computers in general, industrial robots only, not AI</td><td data-l="Public">No</td></tr>
+<tr><th scope="row">Whether it states a number, and where</th><td data-l="Values">text, table, chart, none</td><td data-l="Public">No</td></tr>
+<tr><th scope="row">Outcome that the number measures</th><td data-l="Values">Up to four of: GDP, growth, productivity, investment, employment, unemployment, job exposure, hiring, wages, earnings, labor share, inequality, prices, electricity demand, electricity prices, data center demand, data center investment, total electricity demand (data centers named as driver), adoption, tax revenue, public budget, trade, firm value, environmental costs, health costs, AI research output, time on a task, amount of output, rated quality of output, hours worked, job cuts attributed to AI, AI-related job postings, utility costs and revenue, wellbeing at work, AI capability from research automation. Or another outcome, in a few words, marked economic or not economic</td><td data-l="Public">No</td></tr>
+<tr><th scope="row">Experiment</th><td data-l="Values">yes, no</td><td data-l="Public">No</td></tr>
+<tr><th scope="row">Country of the numbers</th><td data-l="Values">US, part of the US, several countries with the US, several countries (US not stated), several countries without the US, one other country, no country</td><td data-l="Public">No</td></tr>
+<tr><th scope="row">Year of the first version</th><td data-l="Values">Four digits</td><td data-l="Public">No</td></tr>
+<tr><th scope="row">Series</th><td data-l="Values">Empty, or the name and the edition of a report that comes out again and again</td><td data-l="Public">No</td></tr>
+<tr class="g"><th colspan="3" scope="colgroup">Two questions asked only of some studies</th></tr>
+<tr><th scope="row">For data centers: what the main number measures</th><td data-l="Values">technique (a saving inside the data center), effect (on anything outside it), unclear</td><td data-l="Public">No</td></tr>
+<tr><th scope="row">With no number on an economic outcome: is it about the economy, work or an industry?</th><td data-l="Values">yes, no</td><td data-l="Public">No</td></tr>
+<tr class="g"><th colspan="3" scope="colgroup">Topic</th></tr>
+<tr><th scope="row">Main topic</th><td data-l="Values">One of 15: Jobs and hiring; Growth and productivity of the economy; Electricity demand and the grid; Use and adoption of AI; Productivity of workers and firms; Exposure of jobs to AI; Wages, inequality and the labor share; Investment and the AI industry; Electricity prices and system costs; Environment and health; Public finances and taxes; Financial markets; What AI systems can do; Innovation and research; Other</td><td data-l="Public">Yes</td></tr>
+<tr class="g"><th colspan="3" scope="colgroup">Headline numbers, up to eight for each study</th></tr>
+<tr><th scope="row">Outcome, value, unit</th><td data-l="Values">As printed</td><td data-l="Public">No</td></tr>
+<tr><th scope="row">Horizon</th><td data-l="Values">The year or the period of the number</td><td data-l="Public">No</td></tr>
+<tr><th scope="row">Geography</th><td data-l="Values">The place of the number, or not stated</td><td data-l="Public">No</td></tr>
+<tr><th scope="row">Condition</th><td data-l="Values">The scenario or the assumption, if there is one</td><td data-l="Public">No</td></tr>
+<tr><th scope="row">Measured or projected</th><td data-l="Values">measured, projected</td><td data-l="Public">No</td></tr>
+<tr><th scope="row">Place and quote</th><td data-l="Values">Abstract, summary, key findings or body, with the words of the document</td><td data-l="Public">No</td></tr>
+<tr class="g"><th colspan="3" scope="colgroup">Citations</th></tr>
+<tr><th scope="row">Reference list</th><td data-l="Values">One line for each cited work: authors, year, title, where it appeared</td><td data-l="Public">No</td></tr>
+<tr><th scope="row">Citation count</th><td data-l="Values">How many census studies cite it</td><td data-l="Public">Yes</td></tr>
+</tbody></table></div>
+<div class="prose"><p>"Yes" means a column of <a href="census.csv">census.csv</a>, the file to download. An answer can also be "not stated", when the text does not settle it.
+The answers, numbers and reference lists marked "No" are kept in the project and are not published.</p></div>
+</details>
+<div class="prose">
+<h3 id="loop">The search through references: a loop</h3>
+<p>The census also grows through the works that its own studies cite. This part is repeated, round after round, inside the same update. Round 1 is what is described above: the
+searches, and the cited works that already have two citations. Each later round has four steps.</p>
+<ol>
+<li>The reference list of every study that entered in the round before is split into its cited works.</li>
+<li>A script counts again how many census studies cite each work.</li>
+<li>The works on AI that now have two or more citations, and were never checked before, are the new candidates.</li>
+<li>They go through the same steps as any other candidate: title filter, link, copy, the four rules, entry.</li>
+</ol>
+<p><b>When it ends.</b> The loop ends when a round finds no new work that two or more census studies cite. The project lead can also stop it after any round. An update can also have a limit of cost. The one of 1 January 2027 stops at 1,400 dollars, and goes on only if the project lead says so. What was not checked then waits for the next update.</p>
+<p><b>What waits.</b> A work that only one census study cites waits, and is not checked. A later study that cites it brings it back. A work with no link or no copy does not hold up the loop.
+If it enters after the loop has ended, its references are followed in the next update.</p>
+<p><b>An example.</b> A paper is cited by one census study, so it waits. In round 1 a new study enters that cites it too. The paper now has two citations, so it is checked in round 2.
+If it enters, its own references are counted in round 3.</p>
+<h3>How an update closes</h3>
+</div>
+<ul class="steps">
+<li><b>References.</b> The last round of the loop has found no new work with two citations.</li>
+<li><b>Newer versions.</b> A script asks arXiv for a newer version of every census study that is there. The authors' own pages are read only for studies that have a reproducibility level.</li>
+<li><b>Checks.</b> Every quote is found in the saved text. Every work that five or more census studies cite has been found, or its absence is explained. One known reading list is compared with the census:
+the share that the census holds is reported, with the step that lost each miss. For each source, the number of documents that reached each step is reported.</li>
+<li><b>Record.</b> Every search, result and decision is kept with its date, and so is every document that was dropped, with the step and the reason.</li>
+</ul>
+<div class="prose">
+<h3>What comes out</h3>
+<p>The census page shows the new studies after the update closes, and <a href="census.csv">census.csv</a> has a line for each.</p>
+<p>The next update is expected to add about 800 to 2,300 studies to the 2,782 of today, with about 1,340 as the middle case. This update is larger than a usual one. The census grew by about 1,000 studies after 21 December, so many more cited works now have the two citations they need. All of them are checked in this update.
+The range is wide because of the loop: an error in one round carries over to the next.</p>
+</div>
+<details class="nw-fold" open><summary>What the next update is expected to find</summary>
+<div class="prose">
+<p>These are estimates.</p>
+<div class="est-w"><table class="est">
+<tr><td></td><th scope="col">Low</th><th scope="col">Middle</th><th scope="col">High</th></tr>
+<tr><th scope="row">Enter from the searches, round 1</th><td>about 175</td><td>about 240</td><td>about 310</td></tr>
+<tr><th scope="row">Enter from the cited works, round 1</th><td>about 490</td><td>about 650</td><td>about 815</td></tr>
+<tr><th scope="row">Enter in the later rounds</th><td>about 140</td><td>about 450</td><td>about 1,200</td></tr>
+<tr><th scope="row">New studies</th><td>about 800</td><td>about 1,340</td><td>about 2,300</td></tr>
+<tr><th scope="row">Studies in the census after the update</th><td>about 3,600</td><td>about 4,100</td><td>about 5,100</td></tr>
+<tr><th scope="row">Rounds in all</th><td>5</td><td>6 or 7</td><td>9</td></tr>
+<tr><th scope="row">Cost of the AI agents, in dollars</th><td>about 700</td><td>about 1,400</td><td>about 2,700</td></tr>
+</table></div>
+<p>The rounds get smaller. In the middle case about 310 studies enter in round 2, 110 in round 3, 25 in round 4 and 4 in round 5. The later rounds are computed from the last times that references were followed. Each study that entered in late December brought about 0.5 to 2 works to their second citation. When the loop last ran to its end, on 8 December, about 19 percent of the works checked in one round entered, then 18, 12 and 7 percent, and the round after that found nothing new.</p>
+<p>Why the range is wide: in the middle case, each study that enters brings about 0.35 more into the census in the next round, and in the high case about 0.6. If each brought more than one, the rounds would not get smaller.</p>
+<p>The cost counts the AI agents only, not the agent that coordinates the work. It includes the second look at what the rules leave out: about 180 dollars in the low case, 270 in the middle and 420 in the high case. The studies that this look brings back are not in the table. The update stops at 1,400 dollars to ask the project lead. That is the cost of the middle case, so it may stop before the loop has ended.</p>
+<h4>Round 1, step by step</h4>
+<p>The searches that a script makes were run in full as a test on 31 December 2026, and their counts are used here. The web searches were not tested: the high figure takes all that they brought in the update of 1 December, the low figure half of it. The shares that pass each step are those of the updates of 1 and 21 December. The cited works are the uncertain part, since many of the titles that wait are technical. In December, about one in ten of the cited works with a link had no copy that could be put to the rules.</p>
+<div class="est-w"><table class="est">
+<tr><td></td><th scope="col">Low</th><th scope="col">High</th></tr>
+<tr class="g"><th colspan="3" scope="colgroup">From the searches</th></tr>
+<tr><th scope="row">Found</th><td>about 2,120</td><td>about 2,690</td></tr>
+<tr><th scope="row">New to the census: titles to check</th><td>about 1,670</td><td>about 1,900</td></tr>
+<tr><th scope="row">Left after the title filter</th><td>about 255</td><td>about 460</td></tr>
+<tr><th scope="row">A copy saved and loaded</th><td>about 245</td><td>about 440</td></tr>
+<tr><th scope="row">Enter the census</th><td>about 175</td><td>about 310</td></tr>
+<tr class="g"><th colspan="3" scope="colgroup">From the works that census studies cite</th></tr>
+<tr><th scope="row">Cited works with two citations: titles to check</th><td>2,246</td><td>2,246</td></tr>
+<tr><th scope="row">Left after the title filter</th><td>about 1,350</td><td>about 1,750</td></tr>
+<tr><th scope="row">A link found, and not a duplicate</th><td>about 1,230</td><td>about 1,590</td></tr>
+<tr><th scope="row">Enter the census</th><td>about 430</td><td>about 715</td></tr>
+<tr><th scope="row">Studies left out before for too few citations, looked at again</th><td>122</td><td>122</td></tr>
+<tr><th scope="row">Of these, enter the census</th><td>about 60</td><td>about 100</td></tr>
+</table></div>
 </div></details>
 <div class="prose">
-<p>A second, independent check of every verdict (the rules' in or out for a document) is optional. It was run once,
-on the first 633 documents loaded in December: each one was coded again with a second AI agent, and the disagreements
-were settled with a larger model (Claude Opus). It changed 28 of those verdicts, 4 in 100. It cost about a sixth of what the AI agents of that
-update cost in all. Since then entry follows the rules alone, and the project lead can order the second check for any
-update.</p>
 </div>
 
 <h2 id="details">The details</h2>
@@ -636,96 +727,112 @@ update.</p>
 <p>The census lists studies that state a number on an effect of AI on an economic outcome, measured or projected.
 "New" means new to the census: a study enters the first time it is found, whatever its date. The fixed web searches
 aim at the United States, and the census keeps its name, AI and the US economy. A study of another country still
-enters when it is found another way, for example through a citation. Since 27 November 2026 a study's country and
-its year of publication no longer keep it out.</p>
-<h3>The five sources</h3>
+enters when it is found another way, for example through a citation.</p>
+<h3>The sources</h3>
 <ul>
-<li><b>arXiv.</b> A script asks for fixed pairs of terms, each an AI term and an economic term (for example
-"generative AI" and "productivity"), between two dates, and keeps every result.</li>
-<li><b>Publishers' listings.</b> A script reads the full listing of 32 publishers by their DOI prefix, the part of a
-DOI that names the publisher (NBER, the Federal Reserve banks, the IMF, the OECD, the World Bank and others). A fixed
-keyword list keeps the titles on AI.</li>
-<li><b>Institutions' sites.</b> A script reads the publications pages and feeds of research institutions and keeps
-what is new since the last update.</li>
-<li><b>Fixed web searches.</b> A set of searches approved by the project lead, for reports no catalogue lists.
-Every result is kept with its date.</li>
-<li><b>Cited works.</b> The reference lists of census studies, described in "The citation loop" above and in "The
-two-citation rule" below.</li>
+<li><b>arXiv.</b> 18 pairs of terms, each an AI term and an economic term, are sent between two dates, and every result is kept. Since 11 December 2026 three single terms are sent too, in the
+categories econ.GN, econ.TH and q-fin.EC, because some papers say only "AI".</li>
+<li><b>Publishers' listings.</b> A publisher is found by its DOI prefix, the part of a DOI that names it. The 27 publishers have 32 prefixes. The listing is that of Crossref, by date of registration.</li>
+<li><b>Institutions' sites.</b> 194 institutions are on the list: public agencies and research institutes from published directories, and every institution that had published a census study by 24 November 2026. A script
+reads a site through its feed, or through the list of pages it gives to search engines. That works for about 80. The others refuse the script or have no such list, and are covered by the web searches and the publishers' listings.
+A site shows only what is new since it was last read, so this source cannot look back.</li>
+<li><b>Fixed web searches.</b> Every result is kept with its date, and none is judged during the search. At most 15 more searches follow up what the last update pointed to.</li>
+<li><b>Watch list.</b> Research groups named by the project lead, read on arXiv and in their newsletters. Today it holds one, the AGI Economics group at Google DeepMind, added on 11 December 2026 after a check found about 27 of its works missing.
+Works by a group on the list are found more reliably than works by others, so the list is kept short.</li>
 </ul>
-<p>A sixth, small source is the form on the census page, where a reader can report a study the census missed.</p>
-<h3>Duplicates</h3>
-<p>One row per study. A working paper and its journal version, or the same paper on two sites, share a row. Two rows
-that each hold the whole of one book are one study. A chapter with its own web address (a DOI) and its own authors is
-its own study. Working-paper copies on RePEc are matched by their series number.</p>
-<h3>The title filter</h3>
-<p>Each title, with its authors and source, is checked with a small AI model, and a candidate is set aside only
-when the title plainly shows one of four things. It is not about AI or data centers. Nothing it could measure is economic, as with a
-method for training or testing AI models. It is not an analysis (news, opinion, a speech, a book on sale). Or its link
-leads to a different document. In doubt, the candidate passes. Since 8 December 2026 the second reason also covers a
-title that is plainly an AI method for predicting prices or for trading. In each update a sample of
-60 titles set aside among the candidates from the sources, and another 60 among the cited works, is checked again with a stronger model. Every title set aside is kept with its reason.</p>
+<h3>One row per study</h3>
+<p>A working paper and its journal version, or the same paper on two sites, share a row. So do a study and its updated edition, its country editions, its slides, and a news story or summary page about it.
+A chapter with its own web address and its own authors is its own study. A report that comes out again and again has one row, with its latest edition.</p>
+<h3 id="title-filter">The title filter</h3>
+<p>Each title is checked with its authors and source, and set aside only for one of four reasons. It is not about AI or data centers. Nothing it could measure is economic, as with a
+method for training or testing AI models, or for predicting prices and trading. It is not an analysis (news, opinion, a speech, a product page). Or its link
+leads to a different document. A post or a blog is not set aside for its format.</p>
+<p>A cited work that two or more census studies cite is not set aside because its title names no economic outcome. It is still set aside when it is not about AI, when it is news, when its link leads to another document, or when its title is plainly
+technical: a method, a model, a system that trains or runs models, a benchmark or a safety test.</p>
 <h3>The two-citation rule</h3>
 <p>Since 4 December 2026 a cited work is followed only when two or more census studies cite it. The reason is cost:
-five in six new cited works have a single citation, and few of those turn out to be in scope. A work with one citation
-is not lost. It waits on a list, before its title is checked, and it goes through the steps when a second census study cites it. Studies that
+five in six new cited works have a single citation, and a work cited once was left out by the rules three times as often as a work cited twice or more (27 against 9 percent, in a test of
+3 December). A work with one citation is not lost. It waits on a list, before its title is checked. Studies that
 entered before this rule stay in, whatever their count.</p>
 <h3>Finding a link, and saving a copy</h3>
-<p>A cited work comes as a line of a reference list, with no address. It is searched for on the web with an AI
-agent, in at most two searches. If no link is found, the work is searched again in each of the next three updates, then left as
-"no link found". With a link, a script saves the document. Pages that refuse the script are opened in the project
-lead's browser, with the project lead at the computer to pass any sign-in or bot check. Papers whose only copy is on
-SSRN are saved the same way and never by script. A book on sale is not fetched. A page with nothing on it stops
-there, and is listed as having no usable copy.</p>
-<h3>Loading and coding</h3>
-<p>Each document is loaded with an AI agent, and a record is written for it: its authors, date and kind, its headline numbers with a quote for
-each, and its reference list. Nine questions about it are then answered with a second AI agent, each with a quote: what kind of
-document it is, whether it is an original analysis or a review, its subject, the outcome it measures, whether it
-states a number and where, its country, its year, whether it is an experiment, and whether it is one edition of a
-report that comes out again and again. The month of publication is taken in the same step. For a journal article the
-date is the day it first appeared online. A script checks that every quote is in the saved text.</p>
-<h3>The rules</h3>
+<p>If no link is found for a cited work, it is searched again in each of the next three updates, then left as
+"no link found". A page with nothing on it, and a book on sale, stop there and are listed as having no usable copy. SSRN is never opened by a script.</p>
+<h3 id="rules">The rules</h3>
 <ol>
 <li><b>One row per study.</b> A copy or another version of a study already listed joins that study's row.</li>
-<li><b>It is an analysis.</b> News, opinion pieces, speeches, short comments and books on sale are out.</li>
+<li><b>It is an analysis.</b> News, press releases, opinion pieces, podcasts, books on sale and short comments on the work of others are out. A review that compiles numbers is in, and so is a short post with its own reading of data.</li>
 <li><b>AI is the subject.</b> Studies of data centers count, even when they do not name AI. A study of automation in
-general, or of industrial robots only,
-needs two census studies that cite it.</li>
-<li><b>It states a number on an economic outcome.</b> A study with no estimate needs two census studies that cite
-it. A number used only as an illustration does not count.</li>
+general, or of industrial robots only, needs two census studies that cite it.</li>
+<li><b>It states a number on an economic outcome.</b> The number can be measured, projected or quoted from another study. A number that is only background does not count. With no such number, a study of AI
+needs two census studies that cite it, and the economy, work or an industry must be its subject.</li>
 </ol>
 <p>Two kinds of number do not count as an effect on the economy. The first is the saving of an engineering technique
-inside a data center (cooling, power control, scheduling for its own bill); a number on what data centers do to the
+inside a data center (cooling, power control, scheduling for its own bill). A number on what data centers do to the
 power grid, to electricity demand or prices, or to emissions does count. The second is how well an AI method performs:
-the accuracy of a forecasting model, or the return of a trading strategy tested on past data. Both were ruled on
-8 December 2026. When the data center rule came in, every data center study already in the census was asked the same
-coded question, and 44 left the census. The finance studies already in the census are still to be asked a coded
-question of the same kind.</p>
-<p>A document with only an abstract and no number in it cannot be put to the rules. It waits for a fuller copy.</p>
-<h3>Entry and removal</h3>
-<p>A study that passes enters without waiting for a review. The project lead can remove any study, and the reason is
-recorded with the row. The project lead can also bring back a study the script left out. Nothing is deleted: every
-document that was dropped is kept with the step and the reason.</p>
-<h3>After entry</h3>
-<p>Each new study gets a topic. It is chosen separately with two AI agents, and a disagreement is settled with a
-third. The topic is one of a fixed list, named for the economic outcome the study's main number is about. The study also gets a
-month of publication. Its reference list is taken out for the citation loop, and the count of census studies that
-cite each study is rebuilt. Those counts help decide the order in which studies are assessed for reproducibility.</p>
+the accuracy of a forecasting model, or the return of a trading strategy tested on past data. Both rules date from
+8 December 2026, and the studies already in the census were asked the same questions: 44 data center studies and 4 finance studies left it.</p>
+<p>A document with only an abstract and no number in it cannot be put to the rules. It waits for a fuller copy, unless the abstract shows that it is not about the economy.</p>
+<p>The project lead can remove any study, or bring back one that the script left out, and the reason is recorded with the row. Nothing is deleted.</p>
+<h3>The variables</h3>
+<p>The nine questions are answered with an AI agent that is not told the rules, or whether the document is in the census. For a journal article the
+year and the month are those of the day it first appeared online. A month that the document does not print is looked up by script. The topic is named for the economic outcome the study's main number is about. It
+is chosen separately with two AI agents, and a disagreement is settled with a third. The citation counts help decide the order in which studies are assessed for reproducibility.</p>
+<h3>A newer version of a study in the census</h3>
+<p>The newer copy is saved beside the old one. If the study has no reproducibility level yet, its record and its reference list are made again from the newer version. If it has one, the level stays and is marked
+as made on an older version. The study is assessed again only when the newer version posts data or code.</p>
 <h3>Which AI model is used for what</h3>
 <p>The searches of arXiv, the listings and the institutions' sites, the matching of duplicates, the quote checks and
 the rules are done by script. A small model (Claude Haiku) is used for the fixed web searches, the title filter and the
-records. A mid-size model (Claude Sonnet) is the "stronger model" named above. It is used to check the title filter's
-sample again, to search for links, to take out reference lists, to answer the nine questions and to give the topics. A
-larger model (Claude Opus) is used only to settle a disagreement when the second check is run.</p>
+records with the headline numbers. A mid-size model (Claude Sonnet) is the "stronger model" named above. It is used to check the title filter's
+samples again, to search for links, to split reference lists, to answer the nine questions and to give the topics. A
+larger model (Claude Opus) is used only to settle the doubts of the second check.</p>
+<h3 id="second">The second check</h3>
+<p>In a second check, another AI agent (Claude Sonnet) judges a document from its saved text and the rules, without being told what was decided. Where it disagrees or is unsure,
+Claude Opus decides. The check is optional. In the update of
+1 January 2027 it covers every document that is loaded and then left out by the rules. The documents that the rules let in are not checked again.</p>
+<p>The reason is what the check found in the update of 1 December, on 822 documents. Of the 142 that the rules had left out, 24 were judged wrongly left out, 17 in 100.
+Of the 680 let in, fewer than 3 in 100 were judged wrongly let in.</p>
+<h3 id="exact">What can be repeated, and what cannot</h3>
+<p>Someone else who follows this method will find a similar list, not the same one. A web search does not return the same results twice. An AI agent does not always give the same answer twice. The
+institutions' sites show only what they show today.</p>
+<p>What can be checked is each decision. Every answer has a quote that a script found in the saved text, or a reason when it says that something is absent. The rules are a script, so the same answers give the same verdict. Every search, result and decision is
+kept with its date, and every dropped document with its step and its reason.</p>
 <h3>What changed along the way</h3>
 <ul>
 <li>27 November 2026: the rules on country and on year were dropped.</li>
 <li>30 November: no review before entry; a study that passes enters, and the project lead can remove it.</li>
 <li>4 December: the two-citation rule for cited works. The second check became optional.</li>
-<li>5 December: every cited work that passes the title filter and has no verdict yet waits for its second citation,
-even when no census study cites it yet.</li>
-<li>8 December: the two rules on techniques (data centers, AI methods in finance); papers found only on SSRN enter
-with a copy saved in the project lead's browser; the citation loop was repeated until it found no new work.</li>
-<li>8 December: updates become monthly, and everything built so far is counted as one build.</li>
+<li>8 December: the two rules on techniques (data centers, AI methods in finance). The citation loop had been repeated until it found no new work. Updates
+become monthly, and everything built so far is counted as one build.</li>
+<li>11 December: the three single terms on arXiv, the research pages of the AI developers, the watch list, the comparison with a known reading list, and the wider pass for the titles of cited works.</li>
+<li>21 December: a study with no number must also be about the economy. arXiv and the publishers' listings, and the sites of 11 institutions, were searched again back to January 2023, which added about 700 studies.</li>
+<li>31 December: every cited work that has reached two citations is checked in the update of January, not in parts. The loop through the references runs to its end inside every update. For that update, what the rules leave out gets the second check.</li>
+</ul>
+</div>
+<h2 id="repeat">Repeat the work: the lists, the instructions and the rules</h2>
+<div class="prose">
+<p>These are the files that an update uses, in one folder. Start with the README: it gives the steps in order. The two scripts run alone, with Python and
+nothing else. Working notes and the dates of the rulings were taken out of these copies. The scripts that only move files between the tables of the project are not here.</p>
+<ul>
+<li><a href="method/README.md">README.md</a>: the order of the steps, with the input, the output, the model and the check of each.</li>
+<li><a href="method/arxiv-terms.csv">arxiv-terms.csv</a>: The arXiv searches: 18 pairs of terms and three single terms.</li>
+<li><a href="method/arxiv_search.py">arxiv_search.py</a>: the script that sends them.</li>
+<li><a href="method/publishers.csv">publishers.csv</a>: the 32 DOI prefixes of the publishers' listings.</li>
+<li><a href="method/title-keywords.txt">title-keywords.txt</a>: the keyword list for the titles of those listings.</li>
+<li><a href="method/institutions.csv">institutions.csv</a>: the institutions, with how each site is read.</li>
+<li><a href="method/web-searches.csv">web-searches.csv</a>: the 72 fixed web searches.</li>
+<li><a href="method/watch-list.csv">watch-list.csv</a>: the watch list.</li>
+<li><a href="method/brief-web-search.md">brief-web-search.md</a>: written instructions: the web searches.</li>
+<li><a href="method/brief-title-filter.md">brief-title-filter.md</a>: written instructions: the title filter.</li>
+<li><a href="method/brief-link-search.md">brief-link-search.md</a>: written instructions: the search for the link of a cited work.</li>
+<li><a href="method/brief-record.md">brief-record.md</a>: written instructions: the record and the headline numbers.</li>
+<li><a href="method/brief-coding.md">brief-coding.md</a>: written instructions: the nine coded answers, the month and the topic.</li>
+<li><a href="method/brief-topic.md">brief-topic.md</a>: written instructions: the topic.</li>
+<li><a href="method/brief-topic-settle.md">brief-topic-settle.md</a>: written instructions: settling a topic when two agents differ.</li>
+<li><a href="method/brief-reference-list.md">brief-reference-list.md</a>: written instructions: splitting a reference list into its cited works.</li>
+<li><a href="method/topics.csv">topics.csv</a>: the 15 topics, each with its definition.</li>
+<li><a href="method/rules.md">rules.md</a>: the four rules in full.</li>
+<li><a href="method/apply_rules.py">apply_rules.py</a>: the script that applies the rules, with its test cases.</li>
 </ul>
 </div>
 

@@ -1,0 +1,195 @@
+name,group,why_on_the_list,site,publications_page,how_it_is_read,feed
+Federal Reserve Board,US federal: Federal Reserve System,"USAGov agency index, and it published a study of the census",federalreserve.gov,https://www.federalreserve.gov/econres.htm,script: its publications page,
+Federal Reserve Bank of San Francisco,US federal: Federal Reserve System,"Federal Reserve System page, and it published a study of the census",frbsf.org,https://www.frbsf.org/research-and-insights/publications/,script: its feed,https://www.frbsf.org/feed/
+Federal Reserve Bank of Dallas,US federal: Federal Reserve System,"Federal Reserve System page, and it published a study of the census",dallasfed.org,https://www.dallasfed.org/research,script: its feed,https://www.dallasfed.org/rss/dallasfed.xml
+Federal Reserve Bank of Chicago,US federal: Federal Reserve System,"Federal Reserve System page, and it published a study of the census",chicagofed.org,,script: the publishers' listing by DOI,
+Federal Reserve Bank of Philadelphia,US federal: Federal Reserve System,"Federal Reserve System page, and it published a study of the census",philadelphiafed.org,https://www.philadelphiafed.org/search-results/all-work,"script: its list of pages, under the publications page",
+Federal Reserve Bank of St. Louis,US federal: Federal Reserve System,"Federal Reserve System page, and it published a study of the census",stlouisfed.org,https://www.stlouisfed.org/publications,"script: its list of pages, under the publications page",
+Federal Reserve Bank of Cleveland,US federal: Federal Reserve System,"Federal Reserve System page, and it published a study of the census",clevelandfed.org,https://www.clevelandfed.org/publications,"script: its list of pages, under the publications page",
+Federal Reserve Bank of Atlanta,US federal: Federal Reserve System,"Federal Reserve System page, and it published a study of the census",atlantafed.org,,script: the publishers' listing by DOI,
+Federal Reserve Bank of New York,US federal: Federal Reserve System,"Federal Reserve System page, and it published a study of the census",newyorkfed.org,https://www.newyorkfed.org/research,script: the publishers' listing by DOI,
+Federal Reserve Bank of Kansas City,US federal: Federal Reserve System,"Federal Reserve System page, and it published a study of the census",kansascityfed.org,https://www.kansascityfed.org/research/,"script: its list of pages, under the publications page",
+Federal Reserve Bank of Minneapolis,US federal: Federal Reserve System,"Federal Reserve System page, and it published a study of the census",minneapolisfed.org,https://www.minneapolisfed.org/research,"script: its list of pages, under the publications page",
+Federal Reserve Bank of Richmond,US federal: Federal Reserve System,"Federal Reserve System page, and it published a study of the census",richmondfed.org,https://www.richmondfed.org/publications,script: its feed,https://www.richmondfed.org/publications?cc_view=rss
+Fed in Print (all Federal Reserve publications),US federal: Federal Reserve System,it published a study of the census,fedinprint.org,,web searches only: no feed or list of pages found,
+Federal Reserve Bank of Boston,US federal: Federal Reserve System,Federal Reserve System page,bostonfed.org,https://www.bostonfed.org/publications.aspx,"script: its list of pages, under the publications page",https://www.bostonfed.org/feeds/rss_news.xml
+Census Bureau,US federal: agencies and offices,"USAGov agency index, and it published a study of the census",census.gov,https://www.census.gov/library/working-papers.html,"script: its list of pages, under the publications page",
+White House: Council of Economic Advisers and OSTP,US federal: agencies and offices,"USAGov agency index, and it published a study of the census",whitehouse.gov,https://www.whitehouse.gov/cea/,"script: its list of pages, under the publications page",
+Energy Information Administration,US federal: agencies and offices,"USAGov agency index, and it published a study of the census",eia.gov,https://www.eia.gov/reports/,script: its publications page,
+Government Accountability Office,US federal: agencies and offices,"USAGov agency index, and it published a study of the census",gao.gov,https://www.gao.gov/reports-testimonies,web searches only: the site refuses the script,
+Bureau of Economic Analysis,US federal: agencies and offices,"USAGov agency index, and it published a study of the census",bea.gov,https://www.bea.gov/research/papers,script: its feed,https://www.bea.gov/rss
+Bureau of Labor Statistics,US federal: agencies and offices,"USAGov agency index, and it published a study of the census",bls.gov,https://www.bls.gov/opub/,script: the publishers' listing by DOI,
+Congressional Budget Office,US federal: agencies and offices,"USAGov agency index, and it published a study of the census",cbo.gov,https://www.cbo.gov/most-recent,web searches only: the site refuses the script,
+Department of Energy,US federal: agencies and offices,"USAGov agency index, and it published a study of the census",energy.gov,https://www.energy.gov/newsroom,script: its feed,https://www.energy.gov/feed
+Congressional Research Service,US federal: agencies and offices,"USAGov agency index, and it published a study of the census",crsreports.congress.gov,https://crsreports.congress.gov/,web searches only: the site refuses the script,
+Department of Commerce,US federal: agencies and offices,"USAGov agency index, and it published a study of the census",commerce.gov,https://www.commerce.gov/news,web searches only: the site refuses the script,
+Department of the Treasury (incl. Office of Tax Analysis),US federal: agencies and offices,"USAGov agency index, and it published a study of the census",home.treasury.gov,https://home.treasury.gov/policy-issues/tax-policy/office-of-tax-analysis,"script: its list of pages, under the publications page",https://home.treasury.gov/rss.xml
+Senate HELP Committee,US federal: agencies and offices,it published a study of the census,help.senate.gov,,web searches only: the site refuses the script,
+US International Trade Commission,US federal: agencies and offices,it published a study of the census,usitc.gov,,web searches only: the site refuses the script,
+Department of Labor,US federal: agencies and offices,USAGov agency index,dol.gov,https://www.dol.gov/agencies/oasp/evaluation,web searches only: the site refuses the script,
+Federal Trade Commission,US federal: agencies and offices,USAGov agency index,ftc.gov,,web searches only: no feed or list of pages found,
+Joint Economic Committee,US federal: agencies and offices,added by hand,jec.senate.gov,https://www.jec.senate.gov/public/index.cfm/republicans/reports,web searches only: the site refuses the script,
+National Institute of Standards and Technology,US federal: agencies and offices,USAGov agency index,nist.gov,https://www.nist.gov/publications,"script: its list of pages, under the publications page",
+National Telecommunications and Information Administration,US federal: agencies and offices,USAGov agency index,ntia.gov,,script: its feed,https://www.ntia.gov/rss.xml
+Securities and Exchange Commission,US federal: agencies and offices,USAGov agency index,sec.gov,https://www.sec.gov/dera,script: its publications page,
+Lawrence Berkeley National Laboratory,US federal: national laboratories,"DOE national laboratories page, and it published a study of the census",lbl.gov,https://eta-publications.lbl.gov/publications,"script: its list of pages, under the publications page",https://datacenters.lbl.gov/rss.xml
+"DOE national laboratories (all 17, through OSTI)",US federal: national laboratories,"DOE national laboratories page, and it published a study of the census",osti.gov,https://www.osti.gov/search,"script: its list of pages, under the publications page",
+National Laboratory of the Rockies (formerly NREL),US federal: national laboratories,DOE national laboratories page,nlr.gov,,web searches only: no feed or list of pages found,
+ERCOT,US state and regional bodies,it published a study of the census,ercot.com,,web searches only: no feed or list of pages found,
+North American Electric Reliability Corporation,US state and regional bodies,it published a study of the census,nerc.com,,web searches only: no publications page on file,
+PJM Interconnection,US state and regional bodies,it published a study of the census,pjm.com,,web searches only: no publications page on file,
+Texas Workforce Investment Council,US state and regional bodies,it published a study of the census,gov.texas.gov,,web searches only: no feed or list of pages found,
+Virginia JLARC,US state and regional bodies,it published a study of the census,jlarc.virginia.gov,,web searches only: no feed or list of pages found,
+OECD,International bodies,"FSB members page, and it published a study of the census",oecd.org,https://www.oecd.org/en/publications.html,script: the publishers' listing by DOI,
+International Monetary Fund,International bodies,"UN System chart, and it published a study of the census",imf.org,https://www.imf.org/en/Publications,script: the publishers' listing by DOI,
+Bank for International Settlements,International bodies,"FSB members page, and it published a study of the census",bis.org,https://www.bis.org/research/index.htm,script: its feed,https://www.bis.org/doclist/bis_fsi_publs.rss
+International Labour Organization,International bodies,"UN System chart, and it published a study of the census",ilo.org,https://www.ilo.org/publications,"script: its list of pages, under the publications page",
+International Energy Agency,International bodies,it published a study of the census,iea.org,,web searches only: no publications page on file,
+World Bank,International bodies,"UN System chart, and it published a study of the census",worldbank.org,https://openknowledge.worldbank.org/,"script: its list of pages, under the publications page",
+IEA 4E Technology Collaboration Programme,International bodies,it published a study of the census,iea-4e.org,,web searches only: no publications page on file,https://www.iea-4e.org/feed/
+World Economic Forum,International bodies,it published a study of the census,weforum.org,,web searches only: the site refuses the script,
+International Telecommunication Union,International bodies,UN System chart,itu.int,https://www.itu.int/en/publications/Pages/default.aspx,script: the publishers' listing by DOI,
+UN Department of Economic and Social Affairs,International bodies,UN System chart,desapublications.un.org,https://desapublications.un.org/,"script: its list of pages, under the publications page",https://desapublications.un.org/rss.xml
+UN Development Programme,International bodies,UN System chart,undp.org,https://www.undp.org/publications,web searches only: the site refuses the script,
+UN Trade and Development (UNCTAD),International bodies,UN System chart,unctad.org,https://unctad.org/publications,"script: its list of pages, under the publications page",
+World Intellectual Property Organization,International bodies,UN System chart,wipo.int,https://www.wipo.int/publications/en/,"script: its list of pages, under the publications page",
+World Trade Organization,International bodies,UN System chart,wto.org,https://www.wto.org/english/res_e/reser_e.htm,script: the publishers' listing by DOI,
+Bank of Italy,Central banks and agencies outside the US,it published a study of the census,www.bancaditalia.it,,web searches only: no feed or list of pages found,
+National Bureau of Economic Research,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15, and it published a study of the census",nber.org,https://www.nber.org/papers,script: the publishers' listing by DOI,https://back.nber.org/rss/digest.xml
+Brookings Institution,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15, and it published a study of the census",brookings.edu,https://www.brookings.edu/research-commentary/,"script: its list of pages, under the publications page",
+Epoch AI,US think tanks and NGOs,it published a study of the census,epoch.ai,,script: its feed,https://epoch.ai/atom.xml
+Economic Policy Institute,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15, and it published a study of the census",epi.org,https://www.epi.org/research/,web searches only: the site refuses the script,
+Pew Research Center,US think tanks and NGOs,it published a study of the census,pewresearch.org,,script: its feed,https://www.pewresearch.org/feed/
+RAND Corporation,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15, and it published a study of the census",rand.org,https://www.rand.org/pubs.html,script: the publishers' listing by DOI,
+Center for Strategic and International Studies,US think tanks and NGOs,it published a study of the census,csis.org,,web searches only: no publications page on file,https://www.csis.org/rss.xml
+Coefficient Giving (formerly Open Philanthropy),US think tanks and NGOs,it published a study of the census,coefficientgiving.org,,web searches only: no publications page on file,https://coefficientgiving.org/feed
+Economic Innovation Group,US think tanks and NGOs,it published a study of the census,eig.org,,script: its feed,https://eig.org/feed/
+Electric Power Research Institute,US think tanks and NGOs,it published a study of the census,epri.com,,web searches only: no feed or list of pages found,
+Information Technology and Innovation Foundation,US think tanks and NGOs,it published a study of the census,itif.org,,script: its feed,https://itif.org/feed/rss.xml
+Tax Foundation,US think tanks and NGOs,it published a study of the census,taxfoundation.org,,script: its feed,https://taxfoundation.org/feed/
+The Conference Board (incl. Committee for Economic Development),US think tanks and NGOs,"Go To Think Tank Index 2020, table 15, and it published a study of the census",conference-board.org,https://www.conference-board.org/publications/,"script: its list of pages, under the publications page",
+Third Way,US think tanks and NGOs,it published a study of the census,thirdway.org,,web searches only: no publications page on file,
+W.E. Upjohn Institute,US think tanks and NGOs,it published a study of the census,upjohn.org,,script: its feed,https://www.upjohn.org/rss.xml
+Washington Center for Equitable Growth,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15, and it published a study of the census",equitablegrowth.org,,script: its feed,https://equitablegrowth.org/feed/
+ALEA Institute,US think tanks and NGOs,it published a study of the census,aleainstitute.ai,,web searches only: no feed or list of pages found,https://aleainstitute.ai/rss.xml
+Bipartisan Policy Center,US think tanks and NGOs,it published a study of the census,bipartisanpolicy.org,,script: its feed,https://bipartisanpolicy.org/feed/
+Burning Glass Institute,US think tanks and NGOs,it published a study of the census,burningglassinstitute.org,,web searches only: no publications page on file,
+Center for Climate and Energy Solutions,US think tanks and NGOs,it published a study of the census,c2es.org,,script: its feed,https://www.c2es.org/feed
+Computer and Communications Industry Association,US think tanks and NGOs,it published a study of the census,ccianet.org,,script: its feed,https://ccianet.org/feed/
+Forecasting Research Institute,US think tanks and NGOs,it published a study of the census,forecastingresearch.org,,web searches only: no publications page on file,
+Jobs for the Future,US think tanks and NGOs,it published a study of the census,jff.org,,web searches only: no publications page on file,
+Law and Economics Center,US think tanks and NGOs,it published a study of the census,laweconcenter.org,,script: its feed,https://laweconcenter.org/feed
+"National Academies of Sciences, Engineering, and Medicine",US think tanks and NGOs,it published a study of the census,nationalacademies.org,,web searches only: the site refuses the script,
+Northern Virginia Technology Council,US think tanks and NGOs,it published a study of the census,nvtc.org,,script: its feed,https://www.nvtc.org/feed
+Peterson Institute for International Economics,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15, and it published a study of the census",piie.com,https://www.piie.com/research,"script: its list of pages, under the publications page",
+SHRM,US think tanks and NGOs,it published a study of the census,shrm.org,,web searches only: no publications page on file,
+American Enterprise Institute,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15",aei.org,https://www.aei.org/research-products/,script: its feed,https://www.aei.org/feed
+Cato Institute,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15",cato.org,https://www.cato.org/research,web searches only: the site refuses the script,
+Center for American Progress,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15",americanprogress.org,https://www.americanprogress.org/topic/economy/,"script: its list of pages, under the publications page",
+Center for Economic and Policy Research,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15",cepr.net,https://cepr.net/publications/,web searches only: the site refuses the script,
+Center on Budget and Policy Priorities,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15",cbpp.org,https://www.cbpp.org/research,web searches only: the site refuses the script,
+Council on Foreign Relations,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15",cfr.org,,script: its feed,https://www.cfr.org/feed
+Heritage Foundation,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15",heritage.org,https://www.heritage.org/research,web searches only: the site refuses the script,
+Hoover Institution,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15",hoover.org,https://www.hoover.org/research,web searches only: no feed or list of pages found,https://www.hoover.org/feed
+Hudson Institute,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15",hudson.org,https://www.hudson.org/research,script: its feed,https://www.hudson.org/rss.xml
+Independent Institute,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15",independent.org,https://www.independent.org/publications/,script: its feed,https://www.independent.org/feed/
+Institute for New Economic Thinking,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15",ineteconomics.org,https://www.ineteconomics.org/research/research-papers,script: the publishers' listing by DOI,
+Levy Economics Institute,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15",levyinstitute.org,https://www.levyinstitute.org/publications/,"script: its list of pages, under the publications page",https://www.levyinstitute.org/feed
+Manhattan Institute,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15",manhattan.institute,,script: its feed,https://manhattan.institute/rss.xml
+Mercatus Center,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15",mercatus.org,https://www.mercatus.org/research,web searches only: the site refuses the script,
+National Center for Public Policy Research,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15",nationalcenter.org,https://nationalcenter.org/,script: its feed,https://nationalcenter.org/feed/
+Urban Institute,US think tanks and NGOs,"Go To Think Tank Index 2020, table 15",urban.org,https://www.urban.org/research,"script: its list of pages, under the publications page",
+IZA Institute of Labor Economics,Think tanks and research institutes outside the US,it published a study of the census,iza.org,,web searches only: no feed or list of pages found,
+"Centre for Economic Policy Research (CEPR, UK)",Think tanks and research institutes outside the US,it published a study of the census,cepr.org,,web searches only: the site refuses the script,
+Swiss Finance Institute,Think tanks and research institutes outside the US,it published a study of the census,sfi.ch,,web searches only: no feed or list of pages found,
+ASTRID,Think tanks and research institutes outside the US,it published a study of the census,astrid-online.it,,web searches only: no feed or list of pages found,
+Centre for International Governance Innovation,Think tanks and research institutes outside the US,it published a study of the census,cigionline.org,,web searches only: the site refuses the script,
+European Corporate Governance Institute,Think tanks and research institutes outside the US,it published a study of the census,ecgi.global,,web searches only: no publications page on file,
+ROCKWOOL Foundation Berlin,Think tanks and research institutes outside the US,it published a study of the census,rfberlin.com,,script: its feed,https://www.rfberlin.com/feed/
+ifo Institute,Think tanks and research institutes outside the US,it published a study of the census,ifo.de,,script: its feed,https://www.ifo.de/rss.xml
+Yale Budget Lab,Universities and university research centres,it published a study of the census,budgetlab.yale.edu,,web searches only: no publications page on file,
+Stanford Digital Economy Lab,Universities and university research centres,it published a study of the census,digitaleconomy.stanford.edu,,web searches only: no publications page on file,
+Boston University (faculty pages),Universities and university research centres,it published a study of the census,sites.bu.edu,,web searches only: no feed or list of pages found,https://sites.bu.edu/feed
+Duke Nicholas Institute,Universities and university research centres,it published a study of the census,nicholasinstitute.duke.edu,,web searches only: no publications page on file,
+Harvard Kennedy School,Universities and university research centres,it published a study of the census,hks.harvard.edu,,script: its feed,https://www.hks.harvard.edu/rss.xml
+MIT Sloan,Universities and university research centres,it published a study of the census,mitsloan.mit.edu,,web searches only: no publications page on file,
+Stanford Institute for Economic Policy Research,Universities and university research centres,it published a study of the census,siepr.stanford.edu,,web searches only: no publications page on file,
+California Policy Lab,Universities and university research centres,it published a study of the census,capolicylab.org,,script: its feed,https://capolicylab.org/feed/
+Cambridge Judge Business School,Universities and university research centres,it published a study of the census,jbs.cam.ac.uk,,script: its feed,https://www.jbs.cam.ac.uk/feed/
+Carnegie Mellon Scott Institute for Energy Innovation,Universities and university research centres,it published a study of the census,energy.cmu.edu,,web searches only: no publications page on file,
+Columbia Center on Global Energy Policy,Universities and university research centres,it published a study of the census,energypolicy.columbia.edu,,web searches only: no publications page on file,
+HEC Paris,Universities and university research centres,it published a study of the census,hec.edu,,web searches only: no publications page on file,
+Harvard Business School,Universities and university research centres,it published a study of the census,hbs.edu,,web searches only: no publications page on file,
+Harvard Electricity Law Initiative,Universities and university research centres,it published a study of the census,eelp.law.harvard.edu,,script: its feed,https://eelp.law.harvard.edu/feed/
+Harvard University (faculty pages),Universities and university research centres,it published a study of the census,sites.harvard.edu,,web searches only: no publications page on file,https://sites.harvard.edu/feed/
+INSEAD,Universities and university research centres,it published a study of the census,insead.edu,,web searches only: the site refuses the script,
+Kent A. Clark Center for Global Markets (Chicago Booth),Universities and university research centres,it published a study of the census,kentclarkcenter.org,,script: its feed,https://kentclarkcenter.org/feed/
+LMU Munich (Media Informatics),Universities and university research centres,it published a study of the census,medien.ifi.lmu.de,,web searches only: no feed or list of pages found,
+London School of Economics,Universities and university research centres,it published a study of the census,lse.ac.uk,,web searches only: no publications page on file,
+MIT Department of Economics,Universities and university research centres,it published a study of the census,economics.mit.edu,,script: its feed,https://economics.mit.edu/rss.xml
+MIT FutureTech,Universities and university research centres,it published a study of the census,futuretech.mit.edu,,web searches only: no publications page on file,
+MIT Initiative on the Digital Economy,Universities and university research centres,it published a study of the census,ide.mit.edu,,script: its feed,https://ide.mit.edu/feed
+Penn Wharton Budget Model,Universities and university research centres,it published a study of the census,budgetmodel.wharton.upenn.edu,,web searches only: no feed or list of pages found,
+Stanford HAI,Universities and university research centres,it published a study of the census,hai.stanford.edu,,web searches only: no publications page on file,
+Stanford University (faculty pages),Universities and university research centres,it published a study of the census,web.stanford.edu,,web searches only: no publications page on file,
+Tufts Digital Planet,Universities and university research centres,it published a study of the census,digitalplanet.tufts.edu,,script: its feed,https://digitalplanet.tufts.edu/feed/
+UC Berkeley Haas (Energy Institute),Universities and university research centres,it published a study of the census,haas.berkeley.edu,,web searches only: no publications page on file,https://haas.berkeley.edu/feed
+UCLA Anderson,Universities and university research centres,it published a study of the census,anderson.ucla.edu,,script: its feed,https://www.anderson.ucla.edu/rss.xml
+UNC Kenan Institute,Universities and university research centres,it published a study of the census,kenaninstitute.unc.edu,,web searches only: no publications page on file,https://kenaninstitute.unc.edu/feed
+Wharton AI and Analytics,Universities and university research centres,it published a study of the census,ai.wharton.upenn.edu,,script: its feed,https://ai.wharton.upenn.edu/feed/
+Yale Department of Economics,Universities and university research centres,it published a study of the census,economics.yale.edu,,web searches only: no publications page on file,
+McKinsey and Company,Companies,it published a study of the census,mckinsey.com,,script: its feed,https://mckinsey.com/rss
+Goldman Sachs,Companies,it published a study of the census,goldmansachs.com,,web searches only: no publications page on file,
+Anthropic,Companies,it published a study of the census,anthropic.com,https://www.anthropic.com/research/,"script: its list of pages, under the publications page",
+CBRE,Companies,it published a study of the census,cbre.com,,web searches only: the site refuses the script,
+Energy and Environmental Economics (E3),Companies,it published a study of the census,ethree.com,,script: its feed,https://www.ethree.com/feed
+Gallup,Companies,it published a study of the census,gallup.com,,web searches only: no feed or list of pages found,
+S&P Global,Companies,it published a study of the census,spglobal.com,,web searches only: the site refuses the script,
+BloombergNEF,Companies,it published a study of the census,about.bnef.com,,script: its feed,https://about.bnef.com/feed
+Boston Consulting Group,Companies,it published a study of the census,bcg.com,,web searches only: the site refuses the script,
+Indeed Hiring Lab,Companies,it published a study of the census,hiringlab.indeed.com,,script: its feed,https://hiringlab.indeed.com/feed
+OpenAI,Companies,it published a study of the census,openai.com,https://openai.com/signals/,"script: its list of pages, under the publications page",
+Oxford Economics,Companies,it published a study of the census,oxfordeconomics.com,,script: its feed,https://www.oxfordeconomics.com/feed/
+Revelio Labs,Companies,it published a study of the census,reveliolabs.com,,web searches only: no feed or list of pages found,
+Capital Economics,Companies,it published a study of the census,capitaleconomics.com,,script: its feed,https://www.capitaleconomics.com:443/rss.xml
+Koomey Analytics,Companies,it published a study of the census,koomey.com,,script: its feed,https://www.koomey.com/koomey_blog/rss/
+Moody's,Companies,it published a study of the census,moodys.com,,web searches only: no feed or list of pages found,
+Morgan Stanley,Companies,it published a study of the census,morganstanley.com,,web searches only: no feed or list of pages found,
+PwC,Companies,it published a study of the census,pwc.com,,web searches only: the site refuses the script,
+Rhodium Group,Companies,it published a study of the census,rhg.com,,web searches only: no publications page on file,https://rhg.com/feed
+SemiAnalysis,Companies,it published a study of the census,semianalysis.com,,script: its feed,https://newsletter.semianalysis.com/feed
+"TD Bank Group (TD Securities, TD Economics)",Companies,it published a study of the census,economics.td.com,,web searches only: no publications page on file,https://www.tdsecurities.com/rss
+The Brattle Group,Companies,it published a study of the census,brattle.com,,web searches only: no feed or list of pages found,
+Vanguard,Companies,it published a study of the census,investor.vanguard.com,,web searches only: no feed or list of pages found,
+Bain and Company,Companies,it published a study of the census,bain.com,,web searches only: no publications page on file,
+Bank of America,Companies,it published a study of the census,institute.bankofamerica.com,,web searches only: no publications page on file,
+Bridgewater Associates,Companies,it published a study of the census,bridgewater.com,,web searches only: no publications page on file,https://www.bridgewater.com/index.rss
+"Challenger, Gray and Christmas",Companies,it published a study of the census,challengergray.com,,script: its feed,https://www.challengergray.com/feed/
+Charles Schwab,Companies,it published a study of the census,schwabassetmanagement.com,,web searches only: the site refuses the script,
+Cognizant,Companies,it published a study of the census,cognizant.com,,web searches only: no publications page on file,
+Continuum Economics,Companies,it published a study of the census,continuumeconomics.com,,web searches only: no publications page on file,
+Cushman and Wakefield,Companies,it published a study of the census,cushmanwakefield.com,,web searches only: the site refuses the script,
+Deloitte,Companies,it published a study of the census,deloitte.com,,web searches only: no publications page on file,
+EY,Companies,it published a study of the census,ey.com,,web searches only: no publications page on file,
+FTI Consulting,Companies,it published a study of the census,fticonsulting.com,,web searches only: no publications page on file,
+FactSet,Companies,it published a study of the census,insight.factset.com,,script: its feed,https://insight.factset.com/rss.xml
+Google,Companies,it published a study of the census,ai.google,,web searches only: no publications page on file,
+Grid Strategies,Companies,it published a study of the census,gridstrategiesllc.com,,script: its feed,https://gridstrategiesllc.com/feed/
+Haver Analytics,Companies,it published a study of the census,haver.com,,web searches only: no feed or list of pages found,
+ING,Companies,it published a study of the census,think.ing.com,,script: its feed,https://think.ing.com/rss
+JLL,Companies,it published a study of the census,jll.com,,web searches only: no publications page on file,
+JPMorgan Chase,Companies,it published a study of the census,am.jpmorgan.com,,web searches only: no publications page on file,
+Jefferies,Companies,it published a study of the census,jefferies.com,,script: its feed,https://www.jefferies.com/feed/
+KPMG,Companies,it published a study of the census,kpmg.com,,web searches only: no publications page on file,
+Microsoft,Companies,it published a study of the census,microsoft.com,https://www.microsoft.com/en-us/corporate-responsibility/topics/ai-economy-institute,script: its publications page,
+PIMCO,Companies,it published a study of the census,pimco.com,,web searches only: no publications page on file,
+Ramp,Companies,it published a study of the census,ramp.com,,web searches only: no feed or list of pages found,
+ResumeBuilder.com,Companies,it published a study of the census,resumebuilder.com,,web searches only: no publications page on file,https://www.resumebuilder.com/feed
+Schneider Electric,Companies,it published a study of the census,se.com,,web searches only: no publications page on file,
+Synapse Energy Economics,Companies,it published a study of the census,synapse-energy.com,,web searches only: no publications page on file,https://www.synapse-energy.com/rss.xml
+Thomson Reuters,Companies,it published a study of the census,thomsonreuters.com,,web searches only: no publications page on file,
+Turner and Townsend,Companies,it published a study of the census,turnerandtownsend.com,,web searches only: no publications page on file,
+U.S. Bank,Companies,it published a study of the census,usbank.com,,web searches only: no publications page on file,
+Wellington Management,Companies,it published a study of the census,wellington.com,,web searches only: no publications page on file,
+Google DeepMind (research publications),Companies (AI developers' research groups),research group of an AI developer,deepmind.google,https://deepmind.google/research/publications/,"script: its list of pages, under the publications page",
+Google DeepMind Institute (essays),Companies (AI developers' research groups),research group of an AI developer,institute.deepmind.com,https://institute.deepmind.com/essays/,"script: its list of pages, under the publications page",

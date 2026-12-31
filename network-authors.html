@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <style>
-  /* the colours and the two fonts of the site (the project lead's yes of 24 December 2026); the canvas takes its colours from here too (cssvar below) */
+  
   :root { --ink: #18211e; --muted: #5a6964; --line: #d5dcd8; --bg: #f5f7f6; --panel: #eef2f0; --accent: #1d6b55; --kept: #1d6b55;
           --accent2: #e07b39; --full: #9aa4ae; --g1: #12483a; --g2: #3f9478; --g3: #93cbb7; --g4: #d3ebe2;
           --card: #ffffff; --hair: #e4e9e6; --soft: #18211e; --on: #ffffff; --veil: rgba(255,255,255,.88); --blue: #0969da; color-scheme: light dark;
@@ -547,7 +547,7 @@
       dragged(); e.preventDefault(); });
     svg.addEventListener("pointermove", e => { if (!mode) return; const k = kx(e);
       // In the cumulative count a press on a bar sets the end; moving to another bar with the button down picks a range,
-      // so the page goes back to "only studies in the window" (the project lead's choice, 17 December).
+      
       if (mode === "r") { if (CUM && k !== press) { CUM = false; setModeUI(); A = press; } if (!CUM) B = k; }
       else { const w = Math.abs(B - A), lo = clamp(k - grab, 0, NB - 1 - w); A = lo; B = lo + w; }
       dragged(); });

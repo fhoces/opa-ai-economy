@@ -1,0 +1,49 @@
+# The keyword list for the titles of the publishers' listings. It is used on nothing else.
+# A title passes when it holds any line below, as a whole word or phrase, in any case.
+# Each line is a fragment of a regular expression. Lines that start with # are comments.
+artificial intelligence
+a\.?i\.?
+machine learning
+large language models?
+llms?
+generative
+chatgpt
+gpt
+automation
+automat\w*
+robots?
+robotics
+algorithm\w*
+data cent(er|re)s?
+deep learning
+neural
+chatbots?
+copilot
+agi
+gen ?ai
+genai
+language models?
+agents?
+agentic
+anthropic
+openai
+nvidia
+datacenters?
+computeri[sz]ation
+computers?
+machines?
+singularity
+information technology
+technical change
+technological change
+technology
+load growth
+load forecasts?
+load reports?
+flexible loads?
+electricity demand
+electricity prices?
+power systems?
+productivity growth
+productivity boom
+productivity potential

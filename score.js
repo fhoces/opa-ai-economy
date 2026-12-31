@@ -61,7 +61,7 @@ function draw(){
  $("#st-count").textContent=R.length?("Showing "+NUM(page*PER+1)+" to "+NUM(page*PER+slice.length)+" of "+NUM(R.length)+" studies"+(R.length<ALL.length?" (of "+NUM(ALL.length)+" in the census)":"")):"";
  let p="";
  if(pages>1){p+="<button type=\"button\" data-p=\""+(page-1)+"\""+(page===0?" disabled":"")+">Previous</button>";
-  // a short row, as on the census list (the project lead, 30 December 2026, "Short row"); PROW is the census page's function, copied
+  
   PROW(page,pages,matchMedia("(max-width:600px)").matches?0:2).forEach(i=>{p+=i<0?"<span class=\"sar-gap\" aria-hidden=\"true\">\u2026</span>":"<button type=\"button\" data-p=\""+i+"\""+(i===page?" aria-current=\"page\"":"")+">"+(i+1)+"</button>";});
   p+="<button type=\"button\" data-p=\""+(page+1)+"\""+(page===pages-1?" disabled":"")+">Next</button>";}
  $("#st-pages").innerHTML=p;
