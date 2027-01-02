@@ -37,7 +37,7 @@ The loop ends when a round finds no new work that two or more census studies cit
 
 The first date of an update is two weeks before the update before it. For the update of 1 January 2027 the dates are 17 November 2026 and 1 January 2027.
 
-The update of 1 January 2027 was started one day early, on 31 December 2026. Its AI agents are expected to cost about 700, 1,400 or 2,700 dollars (low, middle and high case), the check of what the rules left out included. It stops at 1,400 dollars, and goes on only if the project lead says so.
+The update of 1 January 2027 was started one day early, on 31 December 2026. Its AI agents cost 1,102 dollars, the check of what the rules left out included, under a limit of 1,400 dollars. For the update of 5 February 2027 we expect about 150 to 430 dollars.
 
 ## The models
 

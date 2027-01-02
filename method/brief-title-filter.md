@@ -25,6 +25,22 @@ Your prompt names a batch file. Tab-separated, with a header:
 loaded; 403 or 0 is a site that refused the script, which says nothing about the document). `page_title` is the
 title of the page that the link returned, when it loaded.
 
+## First: cited works follow a wider rule
+
+Look at the `source` and the `text` of each line before you look for a reason to reject it. When the source starts
+with `C:` and the text says the work is cited by 2 or more census analyses, other studies of AI and the economy
+already rely on it. For these works a title that names no economic outcome is NOT a reason to reject. Pass it, also
+when the title is about attitudes, trust, skills, teams, ethics, law, management, robots, algorithms in an
+organization, or the history or the use of a technology. When unsure, pass it.
+Reject such a work only for one of these:
+- R1, not about AI and not about data centers.
+- R3, when it is news.
+- R4, the link shows another document.
+- R2, only when the title is plainly technical: an AI or machine-learning method, model, training or serving system,
+  benchmark or safety test, in finance or not.
+
+The reasons below apply in full to every other line.
+
 ## Reject, with one of these reasons
 
 - `R1 not AI`: not about artificial intelligence (AI, generative AI, large language models, AI agents, machine
@@ -52,10 +68,6 @@ title of the page that the link returned, when it loaded.
   the economy: pass it. Whether a post is an analysis is decided on its full text at coding. A news article about a study stays R3.
 - `R4 link shows another document`: `page_title` shows that the link leads to a different document than the
   title (a different paper, an error page, a login page). Write what the page title shows.
-
-A cited work (source starting `C:`) whose `text` says it is cited by 2 or more census analyses: do not reject it under R2 for naming no economic outcome in its title. R1, R4, R3 for news, and
-R2 for a title that is plainly technical still apply: any AI or machine-learning method, model, training or serving
-system, benchmark or safety test, in finance or not.
 
 Pass everything else, including: working papers, reports, staff notes, blog posts of an institution that read
 data, dashboards and trackers, surveys of firms, workers or experts on AI, experiments (randomized, field, or an
